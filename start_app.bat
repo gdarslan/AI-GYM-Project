@@ -1,7 +1,7 @@
 @echo off
-rem Starts the AI Gym Coach: the API in its own window, then the screens, then opens the browser.
-rem Double-click this file. Close both windows to stop the app.
+rem Starts the whole AI Gym Coach (AI model, API and screens) and opens it in the browser.
+rem Double-click this file. Close this window to stop the app. Details: launch.py
+title AI Gym Coach
 cd /d "%~dp0"
-start "Gym Coach API" python -m uvicorn app.main:app --reload
-start "" cmd /c "timeout /t 8 /nobreak >nul & start http://127.0.0.1:8501"
-python -m streamlit run app/streamlit_app.py
+python launch.py %*
+if errorlevel 1 pause

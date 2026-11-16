@@ -33,7 +33,7 @@ questions. A separate experiment tests whether a trained model predicts calories
 | `docs/model_card.md` | The calorie experiment: data, scores, Gym Members test, bias by gender and age, and why the app uses the MET formula |
 | `docs/database_schema.md` | All tables and columns, generated from the code |
 | `evaluation/` | Coach evaluation: 26 questions for 5 test users, a runner per prompt and model, scoring guide and summary (see its README) |
-| `start_app.bat` | Starts the API and the screens with one double-click (Windows) |
+| `launch.py`, `start_app.bat` | Start the whole app (AI model, API and screens) with one command or double-click |
 
 ## Setup
 
@@ -59,13 +59,20 @@ All commands are run from the project root.
 
 ## Run the app
 
-Needs `data/processed/free_exercise_db.csv` (see Data above). On Windows, double-click `start_app.bat`.
-Or open two terminals in the project root:
+Needs `data/processed/free_exercise_db.csv` (see Data above). On Windows, double-click `start_app.bat`; on any
+system, run `python launch.py`. One window starts everything and opens http://127.0.0.1:8501 when it is ready
+(about 30 seconds):
 
-```bash
-python -m uvicorn app.main:app --reload          # 1. the API, docs at http://localhost:8000/docs
-python -m streamlit run app/streamlit_app.py     # 2. the screens, opens in the browser
-```
+1. **Ollama** with the AI model, if installed and not running yet. The model is loaded straight away, so the
+   first coach answer does not wait. Without Ollama the coach gives template answers.
+2. **The API** (FastAPI): logins, the database and every calculation. Docs at http://127.0.0.1:8000/docs.
+3. **The screens** (Streamlit).
+
+Close the window to stop all three. Their output is in `logs/api.log` and `logs/screens.log`. Restart the app
+after changing code; `python launch.py --dev` restarts the API by itself on changes (not the screens).
+
+The screens never touch the database directly: everything goes through the API, which checks the login,
+validates the input and applies the privacy rules in one place, and which the tests in `tests/test_api.py` cover.
 
 The app opens on a login screen: create an account, log in, or **Try the demo** (a made-up user with 4 weeks of
 training, deleted at logout). The database is stored in `data/app.db` (not committed).

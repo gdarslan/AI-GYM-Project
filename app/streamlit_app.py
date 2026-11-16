@@ -1,4 +1,4 @@
-"""AI Gym Coach – screens. Double-click start_app.bat, or start the API first and then, from the project root:
+"""AI Gym Coach – screens. Double-click start_app.bat (or run python launch.py), or start the parts by hand from the project root:
 
     python -m uvicorn app.main:app --reload
     python -m streamlit run app/streamlit_app.py
@@ -78,7 +78,7 @@ def api(method: str, path: str, timeout: float = 30, **kwargs):
     try:
         r = http_client().request(method, path, timeout=timeout, **kwargs)
     except httpx.ConnectError:
-        st.error(f"Cannot reach the API at {API}. Start the app with start_app.bat, "
+        st.error(f"Cannot reach the API at {API}. Start the app with start_app.bat or python launch.py, "
                  "or run: `python -m uvicorn app.main:app --reload`")
         st.stop()
     except httpx.TimeoutException:
