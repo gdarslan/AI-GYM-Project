@@ -29,7 +29,7 @@ BODYWEIGHT_SHARE = 0.65      # a bodyweight rep moves roughly 65% of body weight
 def exercise_kind(name: str, category: str, equipment: str) -> str:
     """How an exercise is logged, from free-exercise-db's category and equipment.
 
-    "activity" is the app's own category for whole classes (yoga, Pilates, aerobics; app/activities.csv), which
+    "activity" is the app's own category for whole classes (yoga, Pilates, aerobics; data/activities.csv), which
     free-exercise-db does not have: logged in minutes, each with its own MET value.
     """
     if category == "activity":

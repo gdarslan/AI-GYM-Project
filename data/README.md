@@ -1,5 +1,13 @@
 # Data
 
+| Path | What it is | Committed? |
+|---|---|---|
+| `raw/` | Downloaded datasets, see below | No |
+| `processed/` | Cleaned files built from `raw/` by code, see below | No |
+| `activities.csv` | The app's own list of classes (yoga, Pilates, Zumba...) with their Compendium MET values | Yes |
+| `app.db` | The app's database: accounts, workouts, coach conversations | No (personal data) |
+| `backups/` | Old copies of the database | No |
+
 Raw files live in `data/raw/` and processed files in `data/processed/`. Neither is committed (see `.gitignore`):
 processed files are rebuilt from the raw files by code, and a raw dataset may only be committed once its licence
 is confirmed to allow redistribution. No raw files are committed yet, including the ones whose licence would allow it.
@@ -42,4 +50,4 @@ Run from the project root:
 | `free_exercise_db.csv` | free-exercise-db | 876 | The app's exercise library and muscle mapping for the progress analysis (primary and secondary muscles) |
 | `megagym_exercises.csv` | megaGym | 2,909 | Exercise descriptions in the app (190 library exercises with the same name) and backup muscle mapping |
 
-The cleaning choices are documented in `src/data_prep.py` and in `notebooks/Sprint-Docs-Notes/`.
+The cleaning choices are documented in `src/data_prep.py` and in `docs/sprint-notes/`.

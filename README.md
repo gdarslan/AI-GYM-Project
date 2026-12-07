@@ -6,34 +6,57 @@ questions. A separate experiment tests whether a trained model predicts calories
 
 ## Project structure
 
+```
+GYM Project Code/
+├── start_app.bat, launch.py   Start everything with one double-click (AI model, API, screens)
+├── README.md                  This file
+├── requirements.txt           Python packages
+│
+├── app/                       THE WEB APP
+│   ├── main.py                  API (FastAPI): every endpoint - login, workouts, progress, coach, admin
+│   ├── db.py                    Database tables (SQLite) and loading the exercise library
+│   ├── schemas.py               Input checks: impossible values are rejected
+│   ├── security.py              Password hashing, password rules, login tokens
+│   ├── create_admin.py          Command to create the first admin
+│   ├── streamlit_app.py         The screens (Streamlit)
+│   ├── ui.py, assets/           The look: theme, logo, muscle body map
+│
+├── src/                       THE LOGIC (plain Python, used by the app, tests and evaluation)
+│   ├── progress.py              Progress calculations: volume, neglected muscles, strength, next-session targets
+│   ├── calories.py              Calorie estimate with the MET formula
+│   ├── coach.py                 The AI coach: builds the summary, calls Ollama
+│   ├── personas.py              5 made-up test users with known training patterns
+│   ├── data_prep.py             Cleaning functions for each dataset
+│   ├── build_processed.py       Builds data/processed/ from data/raw/
+│   └── download_free_exercise_db.py
+│
+├── prompts/                   The coach's instructions, one file per version (v3 is used)
+├── evaluation/                How good is the AI coach: 26 questions, scores, summary (see its README)
+├── tests/                     pytest tests (python -m pytest)
+│
+├── data/                      Datasets, the app's database and activities.csv (see data/README.md)
+├── notebooks/                 Experiments: calorie model and coach feasibility test
+│   └── results/                 Their output tables
+├── docs/                      DOCUMENTATION
+│   ├── architecture.drawio      Architecture diagram (open with draw.io)
+│   ├── formulas.md              Every formula, with its source
+│   ├── model_card.md            The calorie experiment and why the app uses MET
+│   ├── database_schema.md       All tables and columns
+│   ├── reports/                 Project reports (Word)
+│   └── sprint-notes/            Sprint and data notes (Word)
+│
+└── logs/                      Output of the running app (not committed)
+```
+
+More detail per file:
+
 | Path | Contents |
 |---|---|
-| `app/main.py` | FastAPI backend: login, my account and data, workouts, progress, coach, admin |
-| `app/db.py` | SQLite tables: accounts, sessions, audit log, workouts, exercises, coach conversations, messages and feedback |
-| `app/security.py` | Password hashing (PBKDF2), password rules and session tokens |
-| `app/schemas.py` | Input validation (impossible values are rejected) |
-| `app/streamlit_app.py` | The screens: login, progress, log workout, history, coach, profile, privacy, admin |
-| `app/ui.py`, `app/assets/` | The look: red-and-black theme, logo, banner and the muscle body map (all drawn as SVG) |
-| `app/create_admin.py` | Command to create the first admin |
-| `src/progress.py` | Progress calculations (plain code, no AI): volume, neglected muscles, recovery, strength, next-session targets, weekly streak. Exercises are logged by kind, worked out from free-exercise-db's category and equipment: weights (sets × reps × kg), bodyweight (sets × reps, ≈65% of body weight counts as load), holds and stretches (sets × seconds) and cardio (minutes at a level) |
-| `src/coach.py` | The AI coach: builds the context, calls the local model (Ollama), logs every answer |
-| `prompts/` | Coach prompts, one file per version (v1 numbers only, v2 + key findings, v3 + next-session targets, consistency and a rule for users with little data; v3 is used) |
-| `src/calories.py` | Calorie estimate with the MET formula |
-| `src/personas.py` | Made-up test users with known training patterns |
-| `data/` | Raw and processed datasets (not committed), see [data/README.md](data/README.md) |
-| `src/download_free_exercise_db.py` | Downloads a pinned snapshot of free-exercise-db into `data/raw/` |
-| `src/data_prep.py` | Cleaning and conversion functions for each dataset |
-| `src/build_processed.py` | Rebuilds every file in `data/processed/` from `data/raw/` |
-| `notebooks/calorie_model_starter.ipynb` | Data inspection, MET baseline (sourced and fitted), Linear Regression and Random Forest on three feature sets, Gym Members test, bias check; results in `notebooks/model_results.csv` |
-| `notebooks/coach_feasibility.ipynb` | Feasibility test of the AI coach with a local model (Ollama) |
-| `notebooks/Sprint-Docs-Notes/` | Sprint notes and data notes (Word documents) |
-| `tests/` | pytest tests for the data pipeline, progress calculations, API, login, privacy rules and admin rights |
-| `documents/` | Project reports (Word) |
-| `docs/formulas.md` | Every formula the app calculates, with its inputs and source (Compendium 2024, ACSM 2009, Epley, Ebben) |
-| `docs/model_card.md` | The calorie experiment: data, scores, Gym Members test, bias by gender and age, and why the app uses the MET formula |
-| `docs/database_schema.md` | All tables and columns, generated from the code |
-| `evaluation/` | Coach evaluation: 26 questions for 5 test users, a runner per prompt and model, scoring guide and summary (see its README) |
-| `launch.py`, `start_app.bat` | Start the whole app (AI model, API and screens) with one command or double-click |
+| `src/progress.py` | Plain code, no AI. Exercises are logged by kind, worked out from free-exercise-db's category and equipment: weights (sets × reps × kg), bodyweight (sets × reps, ≈65% of body weight counts as load), holds and stretches (sets × seconds) and cardio (minutes at a level) |
+| `prompts/` | v1 numbers only, v2 + key findings, v3 + next-session targets, consistency and a rule for users with little data |
+| `notebooks/calorie_model_starter.ipynb` | Data inspection, MET baseline (sourced and fitted), Linear Regression and Random Forest on three feature sets, Gym Members test, bias check; results in `notebooks/results/model_results.csv` |
+| `notebooks/coach_feasibility.ipynb` | Feasibility test of the AI coach with a local model (Ollama); answers in `notebooks/results/feasibility_answers.csv` |
+| `docs/formulas.md` | Sources: Compendium 2024, ACSM 2009, Epley, Ebben |
 
 ## Setup
 

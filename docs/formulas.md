@@ -16,7 +16,7 @@ How an exercise is logged follows from free-exercise-db's own fields (`exercise_
 | timed | category = stretching, or the name contains plank, hold, wall sit or isometric | sets × seconds |
 | bodyweight | equipment = body only | sets × reps, optional extra kg |
 | weighted | everything else | sets × reps × kg |
-| activity | the app's own list of classes (`app/activities.csv`): yoga, Pilates, stretching routine, aerobics, step, Zumba | minutes; each class has its own MET |
+| activity | the app's own list of classes (`data/activities.csv`): yoga, Pilates, stretching routine, aerobics, step, Zumba | minutes; each class has its own MET |
 
 Design choice: the dataset has no "logged by time" field, so holds are found by name. free-exercise-db has no
 whole classes such as yoga (only single poses), so those are added from the Compendium as their own kind.

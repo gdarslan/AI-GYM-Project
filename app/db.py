@@ -19,7 +19,7 @@ from src.progress import exercise_kind
 ROOT = Path(__file__).resolve().parents[1]
 EXERCISES_CSV = ROOT / "data" / "processed" / "free_exercise_db.csv"
 DESCRIPTIONS_CSV = ROOT / "data" / "processed" / "megagym_exercises.csv"     # descriptions (CC0)
-ACTIVITIES_CSV = Path(__file__).resolve().parent / "activities.csv"   # classes such as yoga, with Compendium METs
+ACTIVITIES_CSV = ROOT / "data" / "activities.csv"  # classes such as yoga, with Compendium METs
 DB_URL = os.environ.get("GYM_DB_URL", f"sqlite:///{ROOT / 'data' / 'app.db'}")
 ROLES = ("user", "admin")
 
@@ -97,7 +97,7 @@ class Exercise(Base):
     level: Mapped[str] = mapped_column(String(20), default="")
     category: Mapped[str] = mapped_column(String(30), default="")
     description: Mapped[str | None] = mapped_column(Text, nullable=True)     # from megaGym where the name matches
-    met: Mapped[float | None] = mapped_column(Float, nullable=True)          # classes only (app/activities.csv)
+    met: Mapped[float | None] = mapped_column(Float, nullable=True)          # classes only (data/activities.csv)
 
     @property
     def kind(self) -> str:
