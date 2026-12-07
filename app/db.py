@@ -3,6 +3,7 @@
 The database file lives at data/app.db (not committed). Set GYM_DB_URL to use another database.
 """
 import os
+import datetime as dt
 from datetime import date, datetime, time
 from pathlib import Path
 
@@ -107,7 +108,7 @@ class Workout(Base):
     __tablename__ = "workouts"
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    date: Mapped[date] = mapped_column(Date)
+    date: Mapped[dt.date] = mapped_column(Date)      # dt.date: inside this class, "date" is the column
     start_time: Mapped[time | None] = mapped_column(Time, nullable=True)
     focus: Mapped[str | None] = mapped_column(String(80), nullable=True)      # e.g. "chest, arms"
     duration_min: Mapped[int | None] = mapped_column(Integer, nullable=True)

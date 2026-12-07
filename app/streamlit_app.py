@@ -6,8 +6,9 @@
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import altair as alt
 import httpx
@@ -71,8 +72,11 @@ def http_client() -> httpx.Client:
     return httpx.Client(base_url=API, timeout=30)
 
 
-def api(method: str, path: str, timeout: float = 30, **kwargs):
-    """Call the backend with the login token; show a readable error instead of a crash."""
+def api(method: str, path: str, timeout: float = 30, **kwargs) -> Any:
+    """Call the backend with the login token; show a readable error instead of a crash.
+
+    Returns the JSON answer (a dict or a list), True for a success without a body, or None after an error
+    (the error is already shown). Callers check for None with `if not result` or `... or []`."""
     if "token" in st.session_state:
         kwargs.setdefault("headers", {})["Authorization"] = f"Bearer {st.session_state.token}"
     try:
@@ -290,13 +294,13 @@ def progress_page():
         st.caption("Red: trained less than 48 hours ago, still recovering. Grey: ready. A general guideline, "
                    "not a prediction.")
         ui.section("Training calendar")
-        workouts = api("GET", "/me/workouts") or []
+        workouts: list[dict] = api("GET", "/me/workouts") or []
         trained = {}
         for w in workouts:
             d = date.fromisoformat(w["date"])
             trained[d] = ", ".join(filter(None, [trained.get(d), w.get("focus") or "workout"]))
         today = date.today()
-        prev = (today.replace(day=1) - pd.Timedelta(days=1))
+        prev = today.replace(day=1) - timedelta(days=1)   # a day in last month
         cal_a, cal_b = st.columns(2)
         cal_a.markdown(ui.month_calendar(prev.year, prev.month, trained, today), unsafe_allow_html=True)
         cal_b.markdown(ui.month_calendar(today.year, today.month, trained, today), unsafe_allow_html=True)
@@ -319,12 +323,12 @@ def progress_page():
                         for m, v in p["volume_share_pct"].items()]
                        + [{"muscle": m, "share": v, "period": "Last 2 weeks"}
                           for m, v in p["volume_share_pct_last_2_weeks"].items()])
-    red_bars(vol[vol["share"] > 0], "share", "muscle", color="period", height=330)
+    red_bars(vol.loc[vol["share"] > 0], "share", "muscle", color="period", height=330)
 
     ui.section("Strength per exercise")
     table = pd.DataFrame(trends).T
     if not table.empty:
-        table = table.assign(trend=table["trend"].map(TREND_LABEL))
+        table = table.assign(trend=table["trend"].map(lambda t: TREND_LABEL.get(t, t)))
         st.dataframe(table, width="stretch", column_config={
             "est_1rm_first_week_kg": st.column_config.NumberColumn("First (kg)", format="%.1f"),
             "est_1rm_last_week_kg": st.column_config.NumberColumn("Latest (kg)", format="%.1f"),
@@ -469,7 +473,7 @@ def log_workout_page():
             st.success(f"New personal best: {ex}", icon=":material/emoji_events:")
 
     library = exercise_library()
-    workouts = api("GET", "/me/workouts") or []
+    workouts: list[dict] = api("GET", "/me/workouts") or []
     targets = {t["exercise"]: t for t in api("GET", "/me/next-session") or []}
     times_done, last_sets = {}, {}
     for w in workouts:                                   # newest first
@@ -551,7 +555,7 @@ def log_workout_page():
             past = st.selectbox("Earlier workout", workouts, format_func=lambda w: (
                 f"{w['date']}{' ' + w['start_time'][:5] if w.get('start_time') else ''} · "
                 f"{w.get('focus') or 'no focus'} · {len({s['exercise'] for s in w['sets']})} exercises"))
-            if st.button("Copy its exercises", icon=":material/content_copy:"):
+            if past and st.button("Copy its exercises", icon=":material/content_copy:"):
                 rows: dict[str, list] = {}
                 for name in dict.fromkeys(s["exercise"] for s in past["sets"]):
                     sets = [s for s in past["sets"] if s["exercise"] == name]
@@ -663,7 +667,7 @@ def log_workout_page():
 
 def history_page():
     ui.page_header("Workout history", "Every session you logged. Calories are MET-formula estimates.")
-    workouts = api("GET", "/me/workouts") or []
+    workouts: list[dict] = api("GET", "/me/workouts") or []
     if not workouts:
         st.info("No workouts yet. Log your first one on the Log workout page.")
         return
@@ -878,6 +882,7 @@ def admin_page():
         st.info("There are no other accounts yet.")
     else:
         target = st.selectbox("Account", others, format_func=lambda u: f"{u['username']} ({u['role']})")
+        assert target is not None                    # the list is not empty, so something is always selected
         a, b, c = st.columns(3)
         new_role = "user" if target["role"] == "admin" else "admin"
         if a.button(f"Make {new_role}", width="stretch", icon=":material/manage_accounts:"):

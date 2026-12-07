@@ -8,6 +8,7 @@ resistance training.
 MET values: 2024 Adult Compendium of Physical Activities (Herrmann et al., 2024, Journal of Sport and Health
 Science; pacompendium.com). The code of each value is given next to it.
 """
+from collections.abc import Sequence
 
 # Resistance training, by how hard the session felt (RPE 1-10): (highest RPE in band, MET, Compendium code)
 MET_BY_RPE = [
@@ -39,7 +40,7 @@ def met_for_level(level: int | None) -> float:
 
 
 def estimate_kcal(weight_kg: float, duration_min: int | None, rpe: int | None,
-                  cardio: list[tuple[float, int | None]] = (), activities: list[tuple[float, float]] = (),
+                  cardio: Sequence[tuple[float, int | None]] = (), activities: Sequence[tuple[float, float]] = (),
                   lifting: bool = True) -> int | None:
     """kcal for a session: cardio and classes at their own MET, the remaining minutes as the rest of the session.
 

@@ -4,6 +4,7 @@ All pictures are drawn here as SVG, so the app needs no image files and no image
 """
 import calendar as _cal
 import html
+from collections.abc import Sequence
 from datetime import date
 
 import streamlit as st
@@ -151,8 +152,8 @@ def section(title: str):
     st.markdown(f'<div class="gc-section">{html.escape(title)}</div>', unsafe_allow_html=True)
 
 
-def cards(items: list[tuple[str, str, str, bool]]):
-    """KPI cards: (label, value, sub text, highlight in red)."""
+def cards(items: Sequence[tuple[str, object, str, bool]]):
+    """KPI cards: (label, value, sub text, highlight in red). The value can be a number or text."""
     body = "".join(
         f'<div class="gc-card"><div class="label">{html.escape(label)}</div>'
         f'<div class="value{" red" if red else ""}">{html.escape(str(value))}</div>'

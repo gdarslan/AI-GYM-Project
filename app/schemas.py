@@ -1,4 +1,5 @@
 """Request and response shapes. Input checks live here, so impossible values never reach the database."""
+import datetime as dt
 from datetime import date, datetime, time
 from typing import Literal
 
@@ -94,8 +95,8 @@ class WorkoutIn(BaseModel):
 
     @field_validator("date")
     @classmethod
-    def not_in_future(cls, v: date) -> date:
-        if v > date.today():
+    def not_in_future(cls, v: dt.date) -> dt.date:     # dt.date: inside this class, "date" is the field
+        if v > dt.date.today():
             raise ValueError("workout date cannot be in the future")
         return v
 
