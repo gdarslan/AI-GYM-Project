@@ -21,7 +21,6 @@ EXERCISES_CSV = ROOT / "data" / "processed" / "free_exercise_db.csv"
 DESCRIPTIONS_CSV = ROOT / "data" / "processed" / "megagym_exercises.csv"     # descriptions (CC0)
 ACTIVITIES_CSV = ROOT / "data" / "activities.csv"  # classes such as yoga, with Compendium METs
 DB_URL = os.environ.get("GYM_DB_URL", f"sqlite:///{ROOT / 'data' / 'app.db'}")
-ROLES = ("user", "admin")
 
 
 class Base(DeclarativeBase):

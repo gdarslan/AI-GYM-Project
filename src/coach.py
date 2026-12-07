@@ -22,7 +22,6 @@ PROMPT_VERSION = os.environ.get("GYM_COACH_PROMPT", "v3")
 # in answers (v2 sometimes said "according to the key_findings").
 WEEKLY_SUMMARY_QUESTION = ("Write my weekly summary: one sentence on what went well, one on what I skipped or should "
                            "watch, and one clear focus for next week. Use the numbers. At most 80 words.")
-LOG_FILE = ROOT / "logs" / "coach_log.jsonl"
 MAX_HISTORY_TURNS = 6          # earlier messages sent along, so follow-up questions make sense
 
 
@@ -99,7 +98,7 @@ def build_messages(question: str, context: dict, history: list[dict] | None = No
 
 
 def ask(question: str, context: dict, client: LLMClient, history: list[dict] | None = None,
-        version: str = PROMPT_VERSION, log_file: Path | None = LOG_FILE) -> str:
+        version: str = PROMPT_VERSION, log_file: Path | None = None) -> str:
     answer = client.chat(build_messages(question, context, history, version))
     if log_file:
         log_file.parent.mkdir(parents=True, exist_ok=True)

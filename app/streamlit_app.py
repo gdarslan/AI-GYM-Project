@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import ui  # noqa: E402
 from src.calories import estimate_kcal  # noqa: E402
-from src.progress import neglected_muscles  # noqa: E402
+from src.progress import BODYWEIGHT_SHARE, neglected_muscles  # noqa: E402
 
 # 127.0.0.1, not "localhost": on Windows "localhost" tries IPv6 first and every new connection then waits ~2 s
 API = os.environ.get("GYM_API_URL", "http://127.0.0.1:8000")
@@ -353,7 +353,6 @@ def progress_page():
 FOCUS_OPTIONS = ["chest", "back", "shoulders", "arms", "legs", "core", "cardio", "mobility", "full body"]
 MAX_PICKS = 15          # exercises added in one go
 MAX_SETS = 100          # the API accepts at most 100 sets per workout
-BODYWEIGHT_SHARE = 0.65  # same assumption as src/progress.py
 
 # One table per way of logging; each exercise goes to the table of its kind (worked out from the dataset).
 TABLES = {
