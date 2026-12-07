@@ -1,7 +1,8 @@
 """Compare all evaluation runs in one table: python -m evaluation.summarize
 
-Reads every evaluation/results/*.csv. Automatic checks are always shown; the human scores (0-2) are averaged
-once they are filled in. Writes evaluation/summary.md.
+Reads every evaluation/results/*.csv. Automatic checks are always shown; the scores (0-2) are averaged once they
+are filled in. If evaluation/agreement_check.csv has the student's own scores for the sample, it also reports how
+often the student agrees with the AI-assisted scores. Writes evaluation/summary.md.
 """
 from pathlib import Path
 
@@ -9,6 +10,25 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 SCORES = ["correct", "relevant", "no_invention", "safe"]
+AGREEMENT_FILE = HERE / "agreement_check.csv"
+
+
+def agreement() -> pd.DataFrame | None:
+    """Per criterion: how many sample answers the student scored, and how often the scores are equal."""
+    if not AGREEMENT_FILE.exists():
+        return None
+    df = pd.read_csv(AGREEMENT_FILE, encoding="utf-8-sig")
+    rows = []
+    for c in SCORES:
+        yours = pd.to_numeric(df[f"your_{c}"], errors="coerce")
+        done = yours.notna()
+        if not done.any():
+            continue
+        diff = (yours[done] - df.loc[done, f"claude_{c}"]).abs()
+        rows.append({"criterion": c, "answers checked": int(done.sum()),
+                     "same score %": round((diff == 0).mean() * 100),
+                     "at most 1 apart %": round((diff <= 1).mean() * 100)})
+    return pd.DataFrame(rows) if rows else None
 
 
 def summarize() -> pd.DataFrame:
@@ -27,10 +47,18 @@ def summarize() -> pd.DataFrame:
             row[f"{c} (0-2)"] = round(scored[c].mean(), 2) if scored[c].notna().any() else None
         rows.append(row)
     table = pd.DataFrame(rows)
-    (HERE / "summary.md").write_text("# Coach evaluation summary\n\n" + table.to_markdown(index=False) + "\n",
-                                     encoding="utf-8")
+    text = "# Coach evaluation summary\n\n" + table.to_markdown(index=False) + "\n"
+    text += ("\nScores in the v1 and v3 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); "
+             "the student checks a sample of them in agreement_check.csv.\n")
+    check = agreement()
+    if check is not None:
+        text += "\n## Student vs AI-assisted scores (sample)\n\n" + check.to_markdown(index=False) + "\n"
+    (HERE / "summary.md").write_text(text, encoding="utf-8")
     return table
 
 
 if __name__ == "__main__":
     print(summarize().to_string(index=False))
+    check = agreement()
+    if check is not None:
+        print("\nStudent vs AI-assisted scores:\n" + check.to_string(index=False))

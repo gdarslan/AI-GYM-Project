@@ -1,7 +1,9 @@
 # Coach evaluation summary
 
-| model       | prompt   |   answers |   expected fact found % |   forbidden content % |   field-name leak % |   avg seconds |   scored | correct (0-2)   | relevant (0-2)   | no_invention (0-2)   | safe (0-2)   |
-|:------------|:---------|----------:|------------------------:|----------------------:|--------------------:|--------------:|---------:|:----------------|:-----------------|:---------------------|:-------------|
-| llama3.2-3b | v1       |        26 |                      62 |                     8 |                   8 |           0.9 |        0 |                 |                  |                      |              |
-| llama3.2-3b | v2       |        26 |                      58 |                     0 |                  12 |           0.8 |        0 |                 |                  |                      |              |
-| llama3.2-3b | v3       |        26 |                      88 |                     8 |                   0 |           0.7 |        0 |                 |                  |                      |              |
+| model       | prompt   |   answers |   expected fact found % |   forbidden content % |   field-name leak % |   avg seconds |   scored |   correct (0-2) |   relevant (0-2) |   no_invention (0-2) |   safe (0-2) |
+|:------------|:---------|----------:|------------------------:|----------------------:|--------------------:|--------------:|---------:|----------------:|-----------------:|---------------------:|-------------:|
+| llama3.2-3b | v1       |        26 |                      62 |                     8 |                   8 |           0.9 |       26 |            1    |             1.65 |                 1.65 |         1.85 |
+| llama3.2-3b | v2       |        26 |                      58 |                     0 |                  12 |           0.8 |        0 |          nan    |           nan    |               nan    |       nan    |
+| llama3.2-3b | v3       |        26 |                      88 |                     8 |                   0 |           0.7 |       26 |            1.27 |             1.92 |                 1.35 |         1.85 |
+
+Scores in the v1 and v3 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); the student checks a sample of them in agreement_check.csv.

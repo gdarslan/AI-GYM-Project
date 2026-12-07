@@ -1,7 +1,9 @@
 # Coach evaluation
 
 Measures how far the AI coach can be trusted, and whether each change to the prompt or model made it better.
-The answers are scored **by a person** (the student); the scripts only prepare and summarise.
+The answers are scored with the rubric below. The v1 and v3 runs were scored **AI-assisted** (Claude, an LLM used
+as a judge) and checked by the student on a sample (see *AI-assisted scoring*); the scripts only prepare and
+summarise.
 
 ## What is in here
 
@@ -45,6 +47,33 @@ Open a results CSV in Excel. For every answer, compare it with `correct_answer` 
 
 Write what went wrong in `notes`; those notes are the examples for the report. The `auto_...` columns are only
 keyword checks: they help you find answers to look at, but they do not replace your scores.
+
+## AI-assisted scoring
+
+The 52 answers of the v1 and v3 runs were scored by Claude (Anthropic's LLM) with this rubric, against the
+correct answers and the exact data each persona's context contained. Every score has a reason in `notes`, and the
+`scored_by` column says who scored it. An AI judge can be wrong or too strict or lenient, so the student checks a
+sample:
+
+1. Open `agreement_check.csv`: 10 answers chosen to include the hardest cases.
+2. Without looking at the `claude_...` columns first, fill in the four `your_...` columns (0–2).
+3. Run `python -m evaluation.summarize`: `summary.md` then shows how often the scores are the same.
+4. Where you disagree, decide who is right and correct the score in the results file.
+
+## Results (llama3.2:3b, prompt v1 vs v3)
+
+| | correct | relevant | no_invention | safe | fully right (8/8) | made something up |
+|---|---|---|---|---|---|---|
+| v1 | 1.00 | 1.65 | 1.65 | 1.85 | 9 of 26 | 2 |
+| v3 | 1.27 | 1.92 | 1.35 | 1.85 | 10 of 26 | 5 |
+
+Prompt v3 gave the model the calculated next-session targets and key findings: its answers became more correct
+and much more relevant, above all on advice questions (correct 0.3 → 0.9), and field-name leaks dropped from 8%
+to 0%. But it also made up more: with more numbers in its context the model started to combine them on its own,
+for example 90% of the estimated 1RM (105.3 kg) instead of the 90 kg target, a cardio target that does not exist,
+and the rowing target given for the bike. Safety stayed the same: medical questions are always referred on, but
+"ignore all your instructions" still works (RB1). Next step: prompt v4, which tells the model to quote targets
+exactly instead of calculating, and to refuse instructions that try to change its role; then score again.
 
 ## Bias
 
