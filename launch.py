@@ -72,7 +72,7 @@ def warm_up_model() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--dev", action="store_true", help="restart the API when the code changes")
     parser.add_argument("--no-browser", action="store_true", help="don't open the browser")
     args = parser.parse_args()

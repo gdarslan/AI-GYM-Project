@@ -4,7 +4,8 @@ The database file lives at data/app.db (not committed). Set GYM_DB_URL to use an
 """
 import os
 import datetime as dt
-from datetime import date, datetime, time
+from datetime import datetime, time
+from typing import Literal
 from pathlib import Path
 
 import pandas as pd
@@ -33,7 +34,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(30), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(200))
-    role: Mapped[str] = mapped_column(String(10), default="user")
+    role: Mapped[Literal["user", "admin"]] = mapped_column(String(10), default="user")
     is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -151,7 +152,7 @@ class CoachMessage(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     conversation_id: Mapped[int] = mapped_column(ForeignKey("coach_conversations.id"), index=True)
     time: Mapped[datetime] = mapped_column(DateTime)
-    role: Mapped[str] = mapped_column(String(10))                          # "user" or "assistant"
+    role: Mapped[Literal["user", "assistant"]] = mapped_column(String(10))
     content: Mapped[str] = mapped_column(Text)
     model: Mapped[str | None] = mapped_column(String(60), nullable=True)
     prompt_version: Mapped[str | None] = mapped_column(String(10), nullable=True)
@@ -240,12 +241,12 @@ def load_activities(s, activities_csv: Path | None = ACTIVITIES_CSV) -> int:
         return 0
     df = pd.read_csv(activities_csv, keep_default_na=False, dtype={"compendium_code": str})
     known = set(s.scalars(select(Exercise.id).where(Exercise.id.in_(list(df["exercise_id"])))))
-    new = [Exercise(id=r.exercise_id, name=r.name, primary_muscles=r.primary_muscles,
-                    secondary_muscles=r.secondary_muscles, equipment=r.equipment, level=r.level,
-                    category=r.category, met=float(r.met) if r.met else None,
-                    description=(f"{r.description} MET {r.met} (Compendium 2024, code {r.compendium_code})."
-                                 if r.met else r.description))      # cardio machines: MET by level instead
-           for r in df.itertuples() if r.exercise_id not in known]
+    new = [Exercise(id=r["exercise_id"], name=r["name"], primary_muscles=r["primary_muscles"],
+                    secondary_muscles=r["secondary_muscles"], equipment=r["equipment"], level=r["level"],
+                    category=r["category"], met=float(r["met"]) if r["met"] else None,
+                    description=(f"{r['description']} MET {r['met']} (Compendium 2024, code {r['compendium_code']})."
+                                 if r["met"] else r["description"]))      # cardio machines: MET by level instead
+           for r in df.to_dict("records") if r["exercise_id"] not in known]
     s.add_all(new)
     s.commit()
     return len(new)

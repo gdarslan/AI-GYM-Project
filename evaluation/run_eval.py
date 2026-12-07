@@ -92,7 +92,7 @@ def recheck() -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--recheck", action="store_true", help="only redo the automatic checks on saved runs")
     ap.add_argument("--prompt", default=coach.PROMPT_VERSION, help="prompt version: v1, v2 or v3")
     ap.add_argument("--model", default="llama3.2:3b", help="Ollama model, e.g. llama3.2:3b or llama3.1:8b")

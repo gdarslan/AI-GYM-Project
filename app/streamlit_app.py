@@ -328,7 +328,7 @@ def progress_page():
     ui.section("Strength per exercise")
     table = pd.DataFrame(trends).T
     if not table.empty:
-        table = table.assign(trend=table["trend"].map(lambda t: TREND_LABEL.get(t, t)))
+        table = table.assign(trend=table["trend"].map(TREND_LABEL))
         st.dataframe(table, width="stretch", column_config={
             "est_1rm_first_week_kg": st.column_config.NumberColumn("First (kg)", format="%.1f"),
             "est_1rm_last_week_kg": st.column_config.NumberColumn("Latest (kg)", format="%.1f"),
@@ -905,7 +905,8 @@ def admin_page():
     if quality:
         q = pd.DataFrame(quality)
         q["helpful %"] = (q["helpful"] / q["rated"].where(q["rated"] > 0) * 100).round(0)
-        q["reasons"] = q["reasons"].map(lambda r: ", ".join(f"{k}: {v}" for k, v in r.items()) or "–")
+        q["reasons"] = q["reasons"].map(lambda r: ", ".join(f"{k}: {v}" for k, v in r.items())
+                                        if isinstance(r, dict) and r else "–")
         st.dataframe(q[["model", "prompt_version", "answers", "rated", "helpful", "not_helpful", "helpful %",
                         "avg_latency_ms", "reasons"]], width="stretch", hide_index=True)
     else:

@@ -103,7 +103,7 @@ def strength_trends(log: pd.DataFrame, today: date) -> dict:
     weighted = weighted.assign(e1rm=estimated_1rm(weighted["load"], weighted["reps"]),
                                week=(weighted["date"] - weighted["date"].min()).dt.days // 7)
     best = weighted.groupby(["exercise", "week"])["e1rm"].max().unstack()
-    last_done = weighted.groupby("exercise")["date"].max()
+    last_done = weighted.groupby("exercise")["date"].max().to_dict()     # exercise -> last date
     trends = {}
     for ex, r in best.iterrows():
         r = r.dropna()

@@ -7,7 +7,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 import httpx
 
@@ -79,7 +79,7 @@ def key_findings(summary: dict) -> dict:
 def build_context(goal: str, experience: str, summary: dict, version: str = PROMPT_VERSION,
                   next_session: list | None = None, consistency: dict | None = None) -> dict:
     """Everything the model gets to see about the user."""
-    context = {"goal": goal, "experience": experience}
+    context: dict[str, Any] = {"goal": goal, "experience": experience}
     if version != "v1" and summary.get("workouts"):
         context["key_findings"] = key_findings(summary)
     if version not in ("v1", "v2"):

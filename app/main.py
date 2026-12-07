@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import func, or_, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app import security
@@ -23,7 +23,7 @@ from app.db import (ACTIVITIES_CSV, DB_URL, DESCRIPTIONS_CSV, EXERCISES_CSV, Aud
                     CoachMessage, Exercise, User, Workout, WorkoutSet, init_db, make_engine)
 from app.schemas import (CONSENT_VERSION, AccountOut, AuditOut, CoachIn, CoachOut, CoachQualityOut, ConsentIn,
                          ConversationOut, ExerciseOut, FeedbackIn, FeedbackOut, LoginIn, MeOut, MessageOut,
-                         PasswordChangeIn, PasswordConfirmIn, ProfileIn, RegisterIn, RoleIn, SetOut, TokenOut, WorkoutIn,
+                         PasswordChangeIn, PasswordConfirmIn, ProfileIn, RegisterIn, RoleIn, SetIn, SetOut, TokenOut, WorkoutIn,
                          WorkoutOut)
 from src import coach
 from src.calories import estimate_kcal
@@ -117,7 +117,7 @@ def check_new_password(password: str, username: str) -> None:
 
 
 def admin_count(s: Session) -> int:
-    return s.scalar(select(func.count()).select_from(User).where(User.role == "admin"))
+    return s.scalar(select(func.count()).select_from(User).where(User.role == "admin")) or 0
 
 
 def delete_account(s: Session, user: User) -> None:
@@ -266,7 +266,7 @@ def add_routes(api: FastAPI) -> None:
                 s.commit()
             raise HTTPException(401, "Wrong username or password.")
         user.failed_logins, user.locked_until = 0, None
-        s.execute(AuthSession.__table__.delete().where(AuthSession.expires_at < now()))   # tidy up old sessions
+        s.execute(delete(AuthSession).where(AuthSession.expires_at < now()))   # tidy up old sessions
         return start_session(s, user)
 
     @api.post("/auth/demo", response_model=TokenOut, status_code=201)
@@ -283,17 +283,18 @@ def add_routes(api: FastAPI) -> None:
             add_workout(s, user, WorkoutIn(
                 date=w["date"], start_time=w.get("start_time"), focus=w.get("focus"),
                 duration_min=w["duration_min"], rpe=w["rpe"],
-                sets=[{"exercise_id": ids[st["exercise"]], "reps": st["reps"], "weight_kg": st["weight_kg"],
-                       "duration_s": st.get("duration_s"), "level": st.get("level")} for st in w["sets"]]))
+                sets=[SetIn(exercise_id=ids[st["exercise"]], reps=st["reps"], weight_kg=st["weight_kg"],
+                            duration_s=st.get("duration_s"), level=st.get("level")) for st in w["sets"]]))
         return start_session(s, user)
 
     @api.post("/auth/logout", status_code=204)
     def logout(creds: HTTPAuthorizationCredentials | None = Depends(bearer), user: User = Depends(current_user),
                s: Session = Depends(get_session)):
+        assert creds is not None                 # current_user has already checked the token
         if user.is_demo:
             s.delete(user)                       # demo accounts leave nothing behind
         else:
-            s.execute(AuthSession.__table__.delete().where(
+            s.execute(delete(AuthSession).where(
                 AuthSession.token_hash == security.token_hash(creds.credentials)))
         s.commit()
 
@@ -319,7 +320,8 @@ def add_routes(api: FastAPI) -> None:
         check_new_password(data.new_password, user.username)
         user.password_hash = security.hash_password(data.new_password)
         # sign out every other session, e.g. a forgotten login on another computer
-        s.execute(AuthSession.__table__.delete().where(
+        assert creds is not None                 # current_user has already checked the token
+        s.execute(delete(AuthSession).where(
             AuthSession.user_id == user.id, AuthSession.token_hash != security.token_hash(creds.credentials)))
         audit(s, user.username, "password_changed")
         s.commit()
@@ -397,6 +399,7 @@ def add_routes(api: FastAPI) -> None:
     def run_coach(request: Request, s: Session, user: User, question: str, conv: CoachConversation | None,
                   history: list, title: str | None = None) -> CoachOut:
         require_profile(user)
+        assert user.goal and user.experience     # require_profile has checked the profile is complete
         if not user.consent_ai_coach:
             raise HTTPException(403, "You have not agreed to use the AI coach. You can switch it on under Privacy.")
         summary = user_progress(s, user)
@@ -474,15 +477,15 @@ def add_routes(api: FastAPI) -> None:
         return user
 
     def workout_counts(s: Session) -> dict:
-        return dict(s.execute(select(Workout.user_id, func.count()).group_by(Workout.user_id)).all())
+        return {user_id: n for user_id, n in s.execute(select(Workout.user_id, func.count()).group_by(Workout.user_id))}
 
-    @api.get("/admin/users", response_model=list[AccountOut])
-    def admin_users(admin: User = Depends(current_admin), s: Session = Depends(get_session)):
+    @api.get("/admin/users", response_model=list[AccountOut], dependencies=[Depends(current_admin)])
+    def admin_users(s: Session = Depends(get_session)):
         counts = workout_counts(s)
         return [account_out(u, counts.get(u.id, 0)) for u in s.scalars(select(User).order_by(User.id))]
 
-    @api.get("/admin/stats")
-    def admin_stats(admin: User = Depends(current_admin), s: Session = Depends(get_session)):
+    @api.get("/admin/stats", dependencies=[Depends(current_admin)])
+    def admin_stats(s: Session = Depends(get_session)):
         def count(model, *where):
             return s.scalar(select(func.count()).select_from(model).where(*where))
         return {"accounts": count(User), "admins": count(User, User.role == "admin"),
@@ -491,8 +494,8 @@ def add_routes(api: FastAPI) -> None:
                 "coach_answers": count(CoachMessage, CoachMessage.role == "assistant"),
                 "rated_answers": count(CoachFeedback)}
 
-    @api.get("/admin/coach-quality", response_model=list[CoachQualityOut])
-    def admin_coach_quality(admin: User = Depends(current_admin), s: Session = Depends(get_session)):
+    @api.get("/admin/coach-quality", response_model=list[CoachQualityOut], dependencies=[Depends(current_admin)])
+    def admin_coach_quality(s: Session = Depends(get_session)):
         """How the coach is rated, per model and prompt version. Totals only: an admin never sees questions,
         answers or who asked them."""
         rows = s.execute(select(CoachMessage.model, CoachMessage.prompt_version, CoachMessage.latency_ms,
@@ -544,9 +547,8 @@ def add_routes(api: FastAPI) -> None:
         audit(s, admin.username, "delete_account", user.username)
         s.commit()
 
-    @api.get("/admin/audit", response_model=list[AuditOut])
-    def admin_audit(limit: int = Query(100, ge=1, le=500), admin: User = Depends(current_admin),
-                    s: Session = Depends(get_session)):
+    @api.get("/admin/audit", response_model=list[AuditOut], dependencies=[Depends(current_admin)])
+    def admin_audit(limit: int = Query(100, ge=1, le=500), s: Session = Depends(get_session)):
         return s.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(limit)).all()
 
 
