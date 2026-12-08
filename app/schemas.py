@@ -10,7 +10,7 @@ Goal = Literal["build muscle", "get stronger", "lose fat", "general fitness"]
 Experience = Literal["beginner", "intermediate", "advanced"]
 Role = Literal["user", "admin"]
 USERNAME_PATTERN = r"^[A-Za-z0-9_.-]{3,30}$"
-CONSENT_VERSION = "1.0"          # bump when the privacy notice changes, so users can be asked again
+CONSENT_VERSION = "1.1"          # bump when the privacy notice changes, so users can be asked again
 
 
 # ---------------- profile and accounts ----------------

@@ -21,3 +21,4 @@ streamlit==1.65.0
 notebook==7.6.2
 ipykernel==7.3.0
 pytest>=8.0
+tabulate==0.10.0   # pandas .to_markdown() in evaluation/summarize.py

@@ -33,7 +33,8 @@ PRIVACY_NOTICE = """
 **What is stored:** a username you choose, your password as a one-way hash (it cannot be read back), your training
 profile (age, gender, height, weight, goal, experience) and the workouts you log. No name or e-mail address.
 
-**Why:** to calculate your progress and coach you. Workout and body data can count as health data under the GDPR,
+**Why:** to calculate your progress and coach you. Your experience level and age also decide which exercises are
+suggested: from age 50 the hardest ones are left out (you can still search for them). Workout and body data can count as health data under the GDPR,
 so the app only stores it with your explicit consent (GDPR art. 9(2)(a)).
 
 **The AI coach (optional, separate consent):** only your goal, experience level and the progress numbers the app

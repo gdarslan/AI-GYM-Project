@@ -100,6 +100,12 @@ validates the input and applies the privacy rules in one place, and which the te
 The app opens on a login screen: create an account, log in, or **Try the demo** (a made-up user with 4 weeks of
 training, deleted at logout). The database is stored in `data/app.db` (not committed).
 
+**Exercise suggestions** (*Log workout* page) follow the experience level in the profile: beginners get only easy
+exercises, intermediate users easy and medium ones, advanced users all levels including powerlifting and Olympic
+lifts (difficulty from free-exercise-db). From age 50 the hardest (expert) exercises are left out of the
+suggestions, as a cautious default rather than a medical rule; the search still finds every exercise
+(`suggested_levels` in `src/progress.py`).
+
 **Admin:** there is no way to become admin through the website. Create the first admin on this computer with
 `python -m app.create_admin` (it can also promote an existing account); admins can then promote others on the
 Admin page. Admins manage accounts but cannot see anyone's workouts or body data.
