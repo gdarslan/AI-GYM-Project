@@ -30,7 +30,7 @@
         <mxCell id="calc" value="&lt;b&gt;Calculations&lt;/b&gt;&lt;br&gt;plain Python, tested&lt;br&gt;&lt;br&gt;progress.py · calories.py" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="880" y="150" width="250" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="coach" value="&lt;b&gt;AI coach&lt;/b&gt;&lt;br&gt;builds the summary and prompt&lt;br&gt;&lt;br&gt;coach.py · prompts/coach_v3.txt" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="coach" value="&lt;b&gt;AI coach&lt;/b&gt;&lt;br&gt;builds the summary and prompt&lt;br&gt;&lt;br&gt;coach.py · prompts/coach_v4.txt" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="880" y="300" width="250" height="110" as="geometry" />
         </mxCell>
         <mxCell id="ollama" value="&lt;b&gt;Ollama&lt;/b&gt;&lt;br&gt;llama3.2:3b, local model&lt;br&gt;port 11434" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">

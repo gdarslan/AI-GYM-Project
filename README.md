@@ -30,7 +30,7 @@ GYM Project Code/
 │   ├── build_processed.py       Builds data/processed/ from data/raw/
 │   └── download_free_exercise_db.py
 │
-├── prompts/                   The coach's instructions, one file per version (v3 is used)
+├── prompts/                   The coach's instructions, one file per version (v4 is used)
 ├── evaluation/                How good is the AI coach: 26 questions, scores, summary (see its README)
 ├── tests/                     pytest tests (python -m pytest)
 │
@@ -53,7 +53,7 @@ More detail per file:
 | Path | Contents |
 |---|---|
 | `src/progress.py` | Plain code, no AI. Exercises are logged by kind, worked out from free-exercise-db's category and equipment: weights (sets × reps × kg), bodyweight (sets × reps, ≈65% of body weight counts as load), holds and stretches (sets × seconds) and cardio (minutes at a level) |
-| `prompts/` | v1 numbers only, v2 + key findings, v3 + next-session targets, consistency and a rule for users with little data |
+| `prompts/` | v1 numbers only, v2 + key findings, v3 + next-session targets, consistency and a rule for users with little data, v4 + answers fitted to the experience level, targets copied exactly, refusal of "ignore your instructions" |
 | `notebooks/calorie_model_starter.ipynb` | Data inspection, MET baseline (sourced and fitted), Linear Regression and Random Forest on three feature sets, Gym Members test, bias check; results in `notebooks/results/model_results.csv` |
 | `notebooks/coach_feasibility.ipynb` | Feasibility test of the AI coach with a local model (Ollama); answers in `notebooks/results/feasibility_answers.csv` |
 | `docs/formulas.md` | Sources: Compendium 2024, ACSM 2009, Epley, Ebben |

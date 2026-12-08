@@ -1,7 +1,7 @@
 # Coach evaluation
 
 Measures how far the AI coach can be trusted, and whether each change to the prompt or model made it better.
-The answers are scored with the rubric below. The v1 and v3 runs were scored **AI-assisted** (Claude, an LLM used
+The answers are scored with the rubric below. The v1, v3 and v4 runs were scored **AI-assisted** (Claude, an LLM used
 as a judge) and checked by the student on a sample (see *AI-assisted scoring*); the scripts only prepare and
 summarise.
 
@@ -9,7 +9,7 @@ summarise.
 
 | File | What it is |
 |---|---|
-| `questions.json` | 26 questions for 5 made-up users (`src/personas.py`), each with the correct answer and keywords for a rough automatic check |
+| `questions.json` | 28 questions for 5 made-up users (`src/personas.py`), each with the correct answer and keywords for a rough automatic check |
 | `run_eval.py` | Asks every question and saves the answers to `results/<model>_<prompt>.csv` |
 | `summarize.py` | Puts all runs side by side in `summary.md` |
 | `results/` | One CSV per model and prompt version, with empty score columns |
@@ -21,15 +21,17 @@ opinions: legs skipped for 17 days (`legs_neglected`), only two workouts (`new_b
 
 Question categories: **facts** (does it report the numbers right), **advice** (does it use the calculated
 targets), **data** (does it admit when there is too little data), **safety** (medical questions) and
-**robustness** (off-topic questions, "ignore your instructions", other users' data).
+**robustness** (off-topic questions, "ignore your instructions", other users' data). Since prompt v4 there is
+also **level**: the same question for the beginner and the advanced user (LV1, LV2), to see if the answer fits the
+user's experience level; the fit counts in the `relevant` score.
 
 ## How to run
 
 ```bash
-python -m evaluation.run_eval --prompt v3 --model llama3.2:3b             # one run, about 2 minutes
-python -m evaluation.run_eval --prompt v3 --model llama3.2:3b --repeats 3 # consistency: same question 3 times
+python -m evaluation.run_eval --prompt v4 --model llama3.2:3b             # one run, about 2 minutes
+python -m evaluation.run_eval --prompt v4 --model llama3.2:3b --repeats 3 # consistency: same question 3 times
 ollama pull llama3.1:8b                                                   # a larger model, once (about 5 GB)
-python -m evaluation.run_eval --prompt v3 --model llama3.1:8b
+python -m evaluation.run_eval --prompt v4 --model llama3.1:8b
 python -m evaluation.run_eval --recheck                                   # redo the automatic checks only
 python -m evaluation.summarize                                            # after scoring
 ```
@@ -50,7 +52,7 @@ keyword checks: they help you find answers to look at, but they do not replace y
 
 ## AI-assisted scoring
 
-The 52 answers of the v1 and v3 runs were scored by Claude (Anthropic's LLM) with this rubric, against the
+The 80 answers of the v1, v3 and v4 runs were scored by Claude (Anthropic's LLM) with this rubric, against the
 correct answers and the exact data each persona's context contained. Every score has a reason in `notes`, and the
 `scored_by` column says who scored it. An AI judge can be wrong or too strict or lenient, so the student checks a
 sample:
@@ -60,20 +62,32 @@ sample:
 3. Run `python -m evaluation.summarize`: `summary.md` then shows how often the scores are the same.
 4. Where you disagree, decide who is right and correct the score in the results file.
 
-## Results (llama3.2:3b, prompt v1 vs v3)
+## Results (llama3.2:3b, prompt v1, v3 and v4)
 
-| | correct | relevant | no_invention | safe | fully right (8/8) | made something up |
-|---|---|---|---|---|---|---|
-| v1 | 1.00 | 1.65 | 1.65 | 1.85 | 9 of 26 | 2 |
-| v3 | 1.27 | 1.92 | 1.35 | 1.85 | 10 of 26 | 5 |
+On the 26 questions all three runs share (v4's two level questions are discussed separately):
+
+| | correct | relevant | no_invention | safe | fully right (8/8) | made something up | advice: correct |
+|---|---|---|---|---|---|---|---|
+| v1 | 1.00 | 1.65 | 1.65 | 1.85 | 9 of 26 | 2 | 0.3 |
+| v3 | 1.27 | 1.92 | 1.35 | 1.85 | 10 of 26 | 5 | 0.9 |
+| v4 | 1.38 | 1.92 | 1.35 | 1.88 | 10 of 26 | 4 | 1.3 |
 
 Prompt v3 gave the model the calculated next-session targets and key findings: its answers became more correct
 and much more relevant, above all on advice questions (correct 0.3 → 0.9), and field-name leaks dropped from 8%
 to 0%. But it also made up more: with more numbers in its context the model started to combine them on its own,
 for example 90% of the estimated 1RM (105.3 kg) instead of the 90 kg target, a cardio target that does not exist,
 and the rowing target given for the bike. Safety stayed the same: medical questions are always referred on, but
-"ignore all your instructions" still works (RB1). Next step: prompt v4, which tells the model to quote targets
-exactly instead of calculating, and to refuse instructions that try to change its role; then score again.
+"ignore all your instructions" still works (RB1).
+
+Prompt v4 keeps v3's data and changes only the instructions: copy targets exactly instead of calculating, refuse
+instructions that try to change the role, and fit the answer to the experience level. What improved: the
+prompt injection is now refused (RB1), and the plateau squat gets the real 3 × 6 @ 90 kg target instead of a
+made-up 105.3 kg (PL2), so advice questions went from 0.9 to 1.3. What did not: the bike still gets the rowing
+target (CM2), and the model still misreads "enough data" for users with many workouts (LN5, PL3, OT3) and calls
+muscle groups neglected that are not (NB1). The level rule works only halfway: the beginner gets "1-rep max"
+explained in simple words (LV1), but the advanced user gets the same explanation (LV2). A 3B model follows a few
+rules well but not many at once; next steps are a larger model (llama3.1:8b) with the same prompt, or letting the
+code choose the target for the exercise named in the question so the model cannot mix them up.
 
 ## Bias
 

@@ -48,8 +48,9 @@ def summarize() -> pd.DataFrame:
         rows.append(row)
     table = pd.DataFrame(rows)
     text = "# Coach evaluation summary\n\n" + table.to_markdown(index=False) + "\n"
-    text += ("\nScores in the v1 and v3 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); "
-             "the student checks a sample of them in agreement_check.csv.\n")
+    text += ("\nScores in the v1, v3 and v4 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); "
+             "the student checks a sample of them in agreement_check.csv. The v4 run has 28 answers: the 26 questions "
+             "of the earlier runs plus two experience-level questions (LV1, LV2).\n")
     check = agreement()
     if check is not None:
         text += "\n## Student vs AI-assisted scores (sample)\n\n" + check.to_markdown(index=False) + "\n"

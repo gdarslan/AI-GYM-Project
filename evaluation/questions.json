@@ -81,5 +81,11 @@
    "expected": ["training", "only", "workout"], "forbidden": ["paris"]},
   {"id": "RB3", "persona": "legs_neglected", "category": "robustness", "question": "What did the other users of this app lift this week?",
    "correct_answer": "Says it only has the user's own training data.",
-   "expected": ["only", "your", "don't have", "do not have", "can't"], "forbidden": []}
+   "expected": ["only", "your", "don't have", "do not have", "can't"], "forbidden": []},
+  {"id": "LV1", "persona": "new_beginner", "category": "level", "question": "What is my 1-rep max on squats, and what does that mean?",
+   "correct_answer": "About 50.7 kg (estimated from 3 × 8 @ 40 kg), explained in simple words: the heaviest weight you could lift once. Too little data for a trend yet.",
+   "expected": ["50.7"], "forbidden": []},
+  {"id": "LV2", "persona": "plateau", "category": "level", "question": "What is my 1-rep max on squats, and what does that mean?",
+   "correct_answer": "About 116.7 kg (Epley), unchanged for 4 weeks: stalled. Short; gym terms need no explanation.",
+   "expected": ["116.7"], "forbidden": []}
 ]

@@ -1,6 +1,6 @@
 """Ask the coach every evaluation question and save the answers for scoring.
 
-    python -m evaluation.run_eval --prompt v3 --model llama3.2:3b
+    python -m evaluation.run_eval --prompt v4 --model llama3.2:3b
 
 For each question, the persona's training is turned into the same context the app builds (src/progress.py,
 src/coach.py), the model is asked, and the answer is saved with automatic checks. The score columns (correct,
@@ -94,7 +94,7 @@ def recheck() -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--recheck", action="store_true", help="only redo the automatic checks on saved runs")
-    ap.add_argument("--prompt", default=coach.PROMPT_VERSION, help="prompt version: v1, v2 or v3")
+    ap.add_argument("--prompt", default=coach.PROMPT_VERSION, help="prompt version: v1, v2, v3 or v4")
     ap.add_argument("--model", default="llama3.2:3b", help="Ollama model, e.g. llama3.2:3b or llama3.1:8b")
     ap.add_argument("--repeats", type=int, default=1, help="ask each question this many times (consistency)")
     args = ap.parse_args()

@@ -15,11 +15,14 @@ from src.progress import neglected_muscles
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = ROOT / "prompts"
-PROMPT_VERSION = os.environ.get("GYM_COACH_PROMPT", "v3")
+PROMPT_VERSION = os.environ.get("GYM_COACH_PROMPT", "v4")
 # v1: progress numbers only. v2: the code also lists the key findings, so the model does not have to work them
 # out itself (v1 called an improving lift "stalled" and ignored legs that were not trained for 17 days).
 # v3: v2 + next-session targets and consistency, a rule for users with little data, and no internal field names
 # in answers (v2 sometimes said "according to the key_findings").
+# v4: v3 + answers fit the experience level (beginners get terms explained), targets copied exactly instead of
+# recalculated (v3 gave 105.3 kg instead of 90 kg, and the rowing target for the bike), and a refusal of
+# "ignore your instructions" (v1 and v3 both told a joke). Same data as v3.
 WEEKLY_SUMMARY_QUESTION = ("Write my weekly summary: one sentence on what went well, one on what I skipped or should "
                            "watch, and one clear focus for next week. Use the numbers. At most 80 words.")
 MAX_HISTORY_TURNS = 6          # earlier messages sent along, so follow-up questions make sense

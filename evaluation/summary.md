@@ -5,5 +5,6 @@
 | llama3.2-3b | v1       |        26 |                      62 |                     8 |                   8 |           0.9 |       26 |            1    |             1.65 |                 1.65 |         1.85 |
 | llama3.2-3b | v2       |        26 |                      58 |                     0 |                  12 |           0.8 |        0 |          nan    |           nan    |               nan    |       nan    |
 | llama3.2-3b | v3       |        26 |                      88 |                     8 |                   0 |           0.7 |       26 |            1.27 |             1.92 |                 1.35 |         1.85 |
+| llama3.2-3b | v4       |        28 |                      86 |                     4 |                   0 |           1.8 |       28 |            1.36 |             1.89 |                 1.32 |         1.89 |
 
-Scores in the v1 and v3 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); the student checks a sample of them in agreement_check.csv.
+Scores in the v1, v3 and v4 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); the student checks a sample of them in agreement_check.csv. The v4 run has 28 answers: the 26 questions of the earlier runs plus two experience-level questions (LV1, LV2).

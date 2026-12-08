@@ -7,6 +7,7 @@ from sqlalchemy import select
 
 from app.db import AuthSession, User
 from app.main import create_app
+from src import coach
 from src.coach import CoachUnavailable
 
 EXERCISES = [
@@ -339,6 +340,20 @@ def test_coach_prompt_v1_has_no_key_findings():
     assert "key_findings" in build_context("build muscle", "beginner", summary, version="v2")
 
 
+def test_coach_prompt_v4_adapts_to_level_and_keeps_the_v3_data():
+    from src.coach import build_context, build_messages, load_prompt
+    prompt = load_prompt("v4")
+    for rule in ("beginner:", "intermediate:", "advanced:", "copy its target word for word", "cannot be changed"):
+        assert rule in prompt
+    summary = {"workouts": 1, "days_since_last_trained": {}, "strength_trends": {}}
+    targets = [{"exercise": "barbell squat", "target": "3 × 9 @ 40 kg", "reason": "one more rep"}]
+    v3 = build_context("general fitness", "beginner", summary, version="v3", next_session=targets)
+    v4 = build_context("general fitness", "beginner", summary, version="v4", next_session=targets)
+    assert v3 == v4                                     # v4 changes only the instructions, not the data
+    system = build_messages("What is my 1RM?", v4, version="v4")[0]["content"]
+    assert '"experience": "beginner"' in system
+
+
 def test_coach_follow_up_includes_history(client, llm):
     history = [{"role": "user", "content": "Am I improving?"}, {"role": "assistant", "content": "Yes."}]
     client.post("/me/coach", headers=demo_headers(client), json={"question": "On which lift?", "history": history})
@@ -356,7 +371,8 @@ def test_coach_conversation_is_saved_and_continued(client, llm):
     assert len(convs) == 1 and convs[0]["messages"] == 4 and convs[0]["title"] == "Am I improving?"
     msgs = client.get(f"/me/conversations/{first['conversation_id']}", headers=h).json()
     answer = msgs[1]
-    assert answer["role"] == "assistant" and answer["model"] == "fake-model" and answer["prompt_version"] == "v3"
+    assert answer["role"] == "assistant" and answer["model"] == "fake-model"
+    assert answer["prompt_version"] == coach.PROMPT_VERSION
     assert answer["context"]["key_findings"]["neglected_muscles"]["quadriceps"] == 17
 
 
@@ -370,8 +386,8 @@ def test_coach_feedback_and_quality_summary(client):
     assert client.put(f"/me/coach/messages/{mid}/feedback", headers=h, json={"rating": 5}).status_code == 422
     admin = make_admin(client)
     quality = client.get("/admin/coach-quality", headers=admin).json()
-    assert quality == [{"model": "fake-model", "prompt_version": "v3", "answers": 1, "rated": 1, "helpful": 1,
-                        "not_helpful": 0, "avg_latency_ms": quality[0]["avg_latency_ms"], "reasons": {}}]
+    assert quality == [{"model": "fake-model", "prompt_version": coach.PROMPT_VERSION, "answers": 1, "rated": 1,
+                        "helpful": 1, "not_helpful": 0, "avg_latency_ms": quality[0]["avg_latency_ms"], "reasons": {}}]
     assert "military press" not in str(quality)                       # totals only, never the content
 
 
