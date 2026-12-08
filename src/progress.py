@@ -43,6 +43,19 @@ def exercise_kind(name: str, category: str, equipment: str) -> str:
     return "weighted"
 
 
+# Exercise difficulty (free-exercise-db's "level") offered in the suggestions per experience level, mixed with no
+# preference: beginners only get easy exercises (no deadlift or front squat), intermediate users easy and medium
+# ones, advanced users all of them, from easy to the hardest.
+SUGGESTED_LEVELS = {"beginner": ["beginner"],
+                    "intermediate": ["beginner", "intermediate"],
+                    "advanced": ["beginner", "intermediate", "expert"]}
+
+
+def suggested_levels(experience: str | None) -> list[str]:
+    """Exercise difficulties to suggest for the user's experience level (none set: intermediate)."""
+    return SUGGESTED_LEVELS.get(experience or "", SUGGESTED_LEVELS["intermediate"])
+
+
 def prepare(log: pd.DataFrame, exercises: pd.DataFrame, body_weight_kg: float | None = None) -> pd.DataFrame:
     """Adds the columns the calculations need: kind, duration_s, level, and load (kg moved per rep).
 

@@ -6,7 +6,7 @@ import pytest
 from src.personas import legs_neglected
 from src.calories import estimate_kcal, met_for_rpe
 from src.progress import (consistency, estimated_1rm, exercise_history, exercise_kind, neglected_muscles,
-                          new_records, next_session_targets, progress_summary, recovery_status)
+                          new_records, next_session_targets, progress_summary, recovery_status, suggested_levels)
 
 TODAY = date(2026, 11, 9)
 
@@ -215,3 +215,10 @@ def test_classes_and_sessions_without_weights():
     assert estimate_kcal(66, 60, 7) == round(5.0 * 66)                     # with weights: RPE 7 -> MET 5.0
     # 30 min Zumba (6.5) inside a 45 min session with weights at RPE 7: the other 15 min at MET 5.0
     assert estimate_kcal(66, 45, 7, activities=[(30, 6.5)]) == round(6.5 * 66 * 0.5 + 5.0 * 66 * 0.25)
+
+
+def test_suggested_exercise_levels_follow_experience():
+    assert suggested_levels("beginner") == ["beginner"]                      # no deadlift or front squat yet
+    assert set(suggested_levels("intermediate")) == {"beginner", "intermediate"}
+    assert set(suggested_levels("advanced")) == {"beginner", "intermediate", "expert"}   # easy ones too
+    assert suggested_levels(None) == suggested_levels("intermediate")        # no level set in the profile

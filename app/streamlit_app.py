@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import ui  # noqa: E402
 from src.calories import estimate_kcal  # noqa: E402
-from src.progress import BODYWEIGHT_SHARE, neglected_muscles  # noqa: E402
+from src.progress import BODYWEIGHT_SHARE, neglected_muscles, suggested_levels  # noqa: E402
 
 # 127.0.0.1, not "localhost": on Windows "localhost" tries IPv6 first and every new connection then waits ~2 s
 API = os.environ.get("GYM_API_URL", "http://127.0.0.1:8000")
@@ -516,16 +516,21 @@ def log_workout_page():
                     return "mobility" in focus
                 return any(m in muscles for m in e["primary_muscles"].split("; "))
             yours = sorted((n for n in times_done if n in library and fits(library[n])), key=lambda n: -times_done[n])
+            # exercise difficulty follows the experience level in the profile; advanced users also get
+            # powerlifting and Olympic lifts
+            levels = suggested_levels(me.get("experience"))
+            lifts = ("strength", "powerlifting", "olympic weightlifting") if "expert" in levels else ("strength",)
             common = [n for n, e in library.items() if fits(e) and n not in yours and (
                 e["kind"] in ("cardio", "activity", "timed")
-                or (e["category"] == "strength" and e["level"] in ("beginner", "intermediate")
-                                          and e["equipment"] in ("barbell", "dumbbell", "cable", "machine",
-                                                                 "body only")))]
+                or (e["category"] in lifts and e["level"] in levels
+                    and e["equipment"] in ("barbell", "dumbbell", "cable", "machine", "body only")))]
             # whole classes first (yoga, Zumba), then cardio machines, then single exercises and stretches
             common.sort(key=lambda n: {"activity": 0, "cardio": 1}.get(library[n]["kind"], 2))
             picks = st.multiselect("Exercises for " + ", ".join(focus), yours + common,
-                                   format_func=lambda n: f"★ {n}" if n in yours else n,
-                                   placeholder="Choose one or more (★ = you did it before)",
+                                   format_func=lambda n: f"★ {n}" if n in yours else (
+                                       f"{n}  ·  {library[n]['level']}" if library[n].get("level") else n),
+                                   placeholder=f"Choose one or more (★ = you did it before; suited to your "
+                                               f"{me.get('experience') or 'intermediate'} level)",
                                    key=f"suggest_{st.session_state.get('add_round', 0)}")
             if len(picks) > MAX_PICKS:
                 st.warning(f"That is {len(picks)} exercises. Add at most {MAX_PICKS} at a time.")
