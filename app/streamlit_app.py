@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import ui  # noqa: E402
 from src.calories import estimate_kcal  # noqa: E402
-from src.progress import BODYWEIGHT_SHARE, neglected_muscles, suggested_levels  # noqa: E402
+from src.progress import BODYWEIGHT_SHARE, CAREFUL_AGE, neglected_muscles, suggested_levels  # noqa: E402
 
 # 127.0.0.1, not "localhost": on Windows "localhost" tries IPv6 first and every new connection then waits ~2 s
 API = os.environ.get("GYM_API_URL", "http://127.0.0.1:8000")
@@ -517,8 +517,11 @@ def log_workout_page():
                 return any(m in muscles for m in e["primary_muscles"].split("; "))
             yours = sorted((n for n in times_done if n in library and fits(library[n])), key=lambda n: -times_done[n])
             # exercise difficulty follows the experience level in the profile; advanced users also get
-            # powerlifting and Olympic lifts
-            levels = suggested_levels(me.get("experience"))
+            # powerlifting and Olympic lifts, unless they are 50 or older (no expert exercises then)
+            levels = suggested_levels(me.get("experience"), me.get("age"))
+            if me.get("experience") == "advanced" and "expert" not in levels:
+                st.caption(f"From age {CAREFUL_AGE} the suggestions leave out the hardest (expert) exercises, "
+                           "to be careful. You can still find them under Search.")
             lifts = ("strength", "powerlifting", "olympic weightlifting") if "expert" in levels else ("strength",)
             common = [n for n, e in library.items() if fits(e) and n not in yours and (
                 e["kind"] in ("cardio", "activity", "timed")

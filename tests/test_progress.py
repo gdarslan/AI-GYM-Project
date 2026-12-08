@@ -222,3 +222,9 @@ def test_suggested_exercise_levels_follow_experience():
     assert set(suggested_levels("intermediate")) == {"beginner", "intermediate"}
     assert set(suggested_levels("advanced")) == {"beginner", "intermediate", "expert"}   # easy ones too
     assert suggested_levels(None) == suggested_levels("intermediate")        # no level set in the profile
+
+
+def test_no_expert_suggestions_from_age_50():
+    assert "expert" in suggested_levels("advanced", age=49)
+    assert suggested_levels("advanced", age=50) == ["beginner", "intermediate"]     # careful from 50 on
+    assert suggested_levels("beginner", age=70) == ["beginner"]

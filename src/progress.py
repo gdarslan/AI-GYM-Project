@@ -51,9 +51,19 @@ SUGGESTED_LEVELS = {"beginner": ["beginner"],
                     "advanced": ["beginner", "intermediate", "expert"]}
 
 
-def suggested_levels(experience: str | None) -> list[str]:
-    """Exercise difficulties to suggest for the user's experience level (none set: intermediate)."""
-    return SUGGESTED_LEVELS.get(experience or "", SUGGESTED_LEVELS["intermediate"])
+CAREFUL_AGE = 50             # from this age the suggestions leave out the hardest (expert) exercises
+
+
+def suggested_levels(experience: str | None, age: int | None = None) -> list[str]:
+    """Exercise difficulties to suggest for the user's experience level (none set: intermediate).
+
+    From CAREFUL_AGE on, expert exercises are left out whatever the level: a cautious default of the app, not medical
+    advice. They are only left out of the suggestions; the search still finds every exercise.
+    """
+    levels = SUGGESTED_LEVELS.get(experience or "", SUGGESTED_LEVELS["intermediate"])
+    if age is not None and age >= CAREFUL_AGE:
+        levels = [lv for lv in levels if lv != "expert"]
+    return levels
 
 
 def prepare(log: pd.DataFrame, exercises: pd.DataFrame, body_weight_kg: float | None = None) -> pd.DataFrame:
