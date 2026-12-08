@@ -3,7 +3,7 @@ import datetime as dt
 from datetime import date, datetime, time
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 
 Gender = Literal["male", "female", "other"]
 Goal = Literal["build muscle", "get stronger", "lose fat", "general fitness"]
@@ -66,6 +66,12 @@ class MeOut(BaseModel):
     goal: Goal | None
     experience: Experience | None
     weekly_target: int | None = None
+
+    @computed_field
+    @property
+    def consent_current(self) -> bool:
+        """False if the user agreed to an older privacy notice: the app then asks again."""
+        return self.consent_version == CONSENT_VERSION
 
 
 class TokenOut(BaseModel):

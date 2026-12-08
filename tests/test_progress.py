@@ -228,3 +228,12 @@ def test_no_expert_suggestions_from_age_50():
     assert "expert" in suggested_levels("advanced", age=49)
     assert suggested_levels("advanced", age=50) == ["beginner", "intermediate"]     # careful from 50 on
     assert suggested_levels("beginner", age=70) == ["beginner"]
+
+
+def test_target_judges_stalling_over_the_last_four_weeks_only():
+    bench = "barbell bench press - medium grip"
+    # big gain months ago (60 -> 80 kg), then 4 weeks at the same 80 kg: stalled now, so a lighter week
+    rows = [("2026-07-01", bench, 8, 60)] + [(d, bench, 8, 80) for d in
+                                              ("2026-10-15", "2026-10-19", "2026-10-26", "2026-11-02", "2026-11-06")]
+    t = targets_for(rows)
+    assert "Stalled" in t[bench]["reason"] and t[bench]["weight_kg"] == 72.5

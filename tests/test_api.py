@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import pandas as pd
 import pytest
@@ -622,3 +622,48 @@ def test_air_bike_cardio_machine_is_logged_as_cardio(client):
     w = client.post("/me/workouts", headers=h, json=workout(duration_min=20, rpe=8, sets=[
         {"exercise_id": "Cardio_Air_Bike", "duration_s": 1200, "level": 9}])).json()
     assert w["estimated_kcal"] == round(10.8 * 78 * 20 / 60)             # level 9: MET 10.8
+
+
+def test_old_privacy_notice_must_be_accepted_again(client):
+    from app.schemas import CONSENT_VERSION
+    h = auth(client)
+    assert client.get("/me", headers=h).json()["consent_current"] is True
+    with client.app.state.Session() as s:
+        s.scalar(select(User).where(User.username == "alice")).consent_version = "0.9"     # agreed to an old notice
+        s.commit()
+    assert client.get("/me", headers=h).json()["consent_current"] is False
+    me = client.post("/me/consent/privacy-notice", headers=h).json()
+    assert me["consent_current"] is True and me["consent_version"] == CONSENT_VERSION
+
+
+def test_abandoned_demo_accounts_are_deleted(client):
+    first = client.post("/auth/demo").json()["token"]
+    with client.app.state.Session() as s:                    # the visitor left without logging out: session expired
+        for session in s.scalars(select(AuthSession)):
+            session.expires_at = datetime(2000, 1, 1)
+        s.commit()
+    client.post("/auth/demo")                                # the next demo tidies up
+    with client.app.state.Session() as s:
+        demos = s.scalars(select(User).where(User.is_demo)).all()
+    assert len(demos) == 1
+    assert client.get("/me", headers={"Authorization": f"Bearer {first}"}).status_code == 401
+
+
+def test_demo_account_cannot_become_admin(client):
+    admin = make_admin(client)
+    client.post("/auth/demo")
+    with client.app.state.Session() as s:
+        demo_id = s.scalar(select(User.id).where(User.is_demo))
+    r = client.put(f"/admin/users/{demo_id}/role", headers=admin, json={"role": "admin"})
+    assert r.status_code == 409
+
+
+def test_eval_refuses_to_overwrite_scores(tmp_path, monkeypatch):
+    from evaluation import run_eval
+    monkeypatch.setattr(run_eval, "HERE", tmp_path)
+    (tmp_path / "results").mkdir()
+    path = run_eval.result_path("m:1b", "v9")
+    pd.DataFrame({"id": ["A"], "correct": [2], "relevant": [None], "no_invention": [None], "safe": [None],
+                  "notes": [""]}).to_csv(path, index=False)
+    with pytest.raises(SystemExit, match="already has scores"):
+        run_eval.run("v9", "m:1b")

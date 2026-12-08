@@ -55,8 +55,12 @@ class OllamaClient:
             raise CoachUnavailable(f"Ollama is not reachable at {self.url}. Is it running? ({e})") from e
         if r.status_code == 404:
             raise CoachUnavailable(f"Model '{self.model}' is not installed. Run: ollama pull {self.model}")
-        r.raise_for_status()
-        return r.json()["message"]["content"].strip()
+        if not r.is_success:            # e.g. 500 when the model cannot be loaded (not enough memory)
+            raise CoachUnavailable(f"Ollama answered with an error ({r.status_code}): {r.text[:200]}")
+        try:
+            return r.json()["message"]["content"].strip()
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            raise CoachUnavailable(f"Ollama sent an answer the app could not read ({e})") from e
 
 
 def load_prompt(version: str = PROMPT_VERSION) -> str:

@@ -65,8 +65,13 @@ def start(name: str, command: list[str], log_name: str | None = None) -> subproc
 def warm_up_model() -> None:
     """Loads the model into memory in the background; otherwise the first coach answer waits ~50 s."""
     try:
-        httpx.post(f"{OLLAMA}/api/generate", json={"model": MODEL, "keep_alive": "30m"}, timeout=180)
-        print(f"  AI model {MODEL} is loaded: the coach answers quickly now.")
+        r = httpx.post(f"{OLLAMA}/api/generate", json={"model": MODEL, "keep_alive": "30m"}, timeout=180)
+        if r.status_code == 404:
+            print(f"  ! AI model {MODEL} is not installed. Run: ollama pull {MODEL}")
+        elif r.is_success:
+            print(f"  AI model {MODEL} is loaded: the coach answers quickly now.")
+        else:
+            print(f"  ! AI model {MODEL} could not be loaded ({r.status_code}). The coach may give template answers.")
     except httpx.HTTPError:
         pass
 
@@ -79,13 +84,15 @@ def main() -> None:
 
     print("AI Gym Coach\n")
     started: list[subprocess.Popen] = []
+    ollama_process: subprocess.Popen | None = None      # optional: if it stops, only the coach falls back
     try:
         # 1. Ollama, the local AI model. Optional: without it the coach gives template answers.
         if is_up(f"{OLLAMA}/api/version"):
             print("  Ollama is already running.")
         elif ollama := find_ollama():
-            started.append(start("Ollama (AI model)", [ollama, "serve"]))
-            if not wait_for(f"{OLLAMA}/api/version", 30, started[-1]):
+            ollama_process = start("Ollama (AI model)", [ollama, "serve"])
+            started.append(ollama_process)
+            if not wait_for(f"{OLLAMA}/api/version", 30, ollama_process):
                 print("  ! Ollama did not start. The coach will give template answers.")
         else:
             print("  ! Ollama is not installed (ollama.com). The coach will give template answers.")
@@ -117,7 +124,13 @@ def main() -> None:
         if not started:
             return                                          # everything was already running
         print("Keep this window open while you use the app. Close it (or press Ctrl+C) to stop.\n")
-        while all(p.poll() is None for p in started):
+        # only the API and the screens end the session; Ollama stopping just means template answers
+        needed = [p for p in started if p is not ollama_process] or started
+        ollama_noted = False
+        while all(p.poll() is None for p in needed):
+            if ollama_process and ollama_process.poll() is not None and not ollama_noted:
+                print("  ! Ollama stopped. The coach will give template answers.")
+                ollama_noted = True
             time.sleep(1)
         print("  A part of the app stopped unexpectedly. See the files in logs/.")
     except KeyboardInterrupt:

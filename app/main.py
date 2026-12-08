@@ -49,8 +49,11 @@ def create_app(db_url: str = DB_URL, exercises_csv: Path = EXERCISES_CSV, llm: c
     engine = make_engine(db_url)
 
     @asynccontextmanager
-    async def lifespan(_):
+    async def lifespan(app_: FastAPI):
         init_db(engine, exercises_csv, descriptions_csv, activities_csv)   # tables + exercise library, on startup
+        with app_.state.Session() as s:
+            remove_abandoned_demos(s)
+            s.commit()
         yield
 
     api = FastAPI(title="AI Gym Coach", lifespan=lifespan)
@@ -118,6 +121,16 @@ def check_new_password(password: str, username: str) -> None:
 
 def admin_count(s: Session) -> int:
     return s.scalar(select(func.count()).select_from(User).where(User.role == "admin")) or 0
+
+
+def remove_abandoned_demos(s: Session) -> None:
+    """Delete demo accounts whose sessions have all expired: the visitor left without logging out.
+
+    The privacy notice promises demo data does not stay; a demo account cannot log in again (random password).
+    """
+    active = select(AuthSession.user_id).where(AuthSession.expires_at >= now())
+    for user in s.scalars(select(User).where(User.is_demo, User.id.not_in(active))):
+        s.delete(user)
 
 
 def delete_account(s: Session, user: User) -> None:
@@ -267,11 +280,13 @@ def add_routes(api: FastAPI) -> None:
             raise HTTPException(401, "Wrong username or password.")
         user.failed_logins, user.locked_until = 0, None
         s.execute(delete(AuthSession).where(AuthSession.expires_at < now()))   # tidy up old sessions
+        remove_abandoned_demos(s)
         return start_session(s, user)
 
     @api.post("/auth/demo", response_model=TokenOut, status_code=201)
     def demo_login(s: Session = Depends(get_session)):
         """A throwaway account with 4 weeks of made-up training (src/personas.py). Deleted at logout."""
+        remove_abandoned_demos(s)
         persona = legs_neglected()
         user = User(username=f"demo-{secrets.token_hex(3)}", password_hash=security.hash_password(security.new_token()),
                     is_demo=True, consent_health_at=now(), consent_ai_coach=True, consent_version=CONSENT_VERSION,
@@ -330,6 +345,15 @@ def add_routes(api: FastAPI) -> None:
     def change_consent(data: ConsentIn, user: User = Depends(current_user), s: Session = Depends(get_session)):
         user.consent_ai_coach = data.ai_coach
         audit(s, user.username, "ai_coach_consent_" + ("given" if data.ai_coach else "withdrawn"))
+        s.commit()
+        return user
+
+    @api.post("/me/consent/privacy-notice", response_model=MeOut)
+    def accept_privacy_notice(user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Agree to the current privacy notice after it changed (the old consent was for an older version)."""
+        user.consent_version = CONSENT_VERSION
+        user.consent_health_at = now()
+        audit(s, user.username, f"privacy_notice_{CONSENT_VERSION}_accepted")
         s.commit()
         return user
 
@@ -526,6 +550,8 @@ def add_routes(api: FastAPI) -> None:
         user = target_user(s, user_id)
         if user.role == "admin" and data.role != "admin" and admin_count(s) == 1:
             raise HTTPException(409, "There must always be at least one admin.")
+        if user.is_demo and data.role == "admin":       # demo accounts are deleted at logout
+            raise HTTPException(409, "A demo account cannot be made admin.")
         user.role = data.role
         audit(s, admin.username, f"set_role_{data.role}", user.username)
         s.commit()

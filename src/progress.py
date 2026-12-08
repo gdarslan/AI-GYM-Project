@@ -253,15 +253,19 @@ def _target(ex, kind, last, last_day, target, why, sets=None, reps=None, weight=
 
 
 def next_session_targets(log: pd.DataFrame, exercises: pd.DataFrame, goal: str, today: date | None = None,
-                         body_weight_kg: float | None = None) -> list:
-    """Per exercise done recently: what to aim for next time, and why."""
+                         body_weight_kg: float | None = None, weeks: int = 4) -> list:
+    """Per exercise done recently: what to aim for next time, and why.
+
+    Stalled or improving is judged over the same last `weeks` weeks as progress_summary, so the target never
+    contradicts the progress page (over the whole history an old gain would hide a recent plateau).
+    """
     today = today or date.today()
     log = prepare(log.assign(date=pd.to_datetime(log["date"])), exercises, body_weight_kg)
     log = log[log["date"] <= pd.Timestamp(today)]
     if log.empty:
         return []
     lo, hi = REP_RANGES.get(goal, (8, 12))
-    trends = strength_trends(log, today)
+    trends = strength_trends(log[log["date"] >= pd.Timestamp(today) - pd.Timedelta(weeks=weeks)], today)
     primary = dict(zip(exercises["name"], exercises["primary_muscles"]))
     targets = []
     for ex, rows in log.groupby("exercise"):

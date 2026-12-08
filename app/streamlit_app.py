@@ -3,6 +3,7 @@
     python -m uvicorn app.main:app --reload
     python -m streamlit run app/streamlit_app.py
 """
+import html
 import json
 import os
 import sys
@@ -210,6 +211,29 @@ if not me:
     st.stop()
 st.session_state.me = me
 
+if not me.get("consent_current", True):
+    # the privacy notice changed since this user agreed to it: ask again before using the app
+    ui.page_header("The privacy notice has changed", "Please read it and agree again to keep using the app.")
+    st.markdown(PRIVACY_NOTICE)
+    if st.button("I agree", type="primary", icon=":material/check:"):
+        if api("POST", "/me/consent/privacy-notice"):
+            st.rerun()
+    with st.expander("I don't agree", icon=":material/close:"):
+        st.write("Then the app cannot keep your training data. You can download it first, then delete your account.")
+        st.download_button("Download my data (JSON)", json.dumps(api("GET", "/me/export") or {}, indent=1),
+                           file_name="my_gym_data.json", mime="application/json", icon=":material/download:")
+        with st.form("delete_after_notice"):
+            password = st.text_input("Type your password to delete your account", type="password")
+            if st.form_submit_button("Delete my account and all my data"):
+                if api("POST", "/me/delete", json={"password": password}):
+                    log_out_locally("Your account and all your data have been deleted.")
+                    st.rerun()
+        if st.button("Log out without deciding", icon=":material/logout:"):
+            api("POST", "/auth/logout")
+            log_out_locally("You are logged out.")
+            st.rerun()
+    st.stop()
+
 
 # ---------------- pages ----------------
 TREND_LABEL = {"improving": "↑ Improving", "stalled": "→ Stalled",
@@ -232,8 +256,10 @@ def weekly_summary_panel(p: dict):
         return
     summary = latest_weekly_summary(api("GET", "/me/conversations") or [])
     if summary:
-        st.markdown(f'<div class="gc-panel"><div class="gc-muted" style="margin-bottom:6px;">{summary["title"]}</div>'
-                    f'{summary["text"]}</div>', unsafe_allow_html=True)
+        # the text comes from the language model: escaped, so it can never inject HTML into the page
+        text = html.escape(summary["text"]).replace("\n", "<br>")
+        st.markdown(f'<div class="gc-panel"><div class="gc-muted" style="margin-bottom:6px;">'
+                    f'{html.escape(summary["title"])}</div>{text}</div>', unsafe_allow_html=True)
     else:
         st.caption("No summary yet. The coach reads this page's numbers and writes three sentences about your week.")
     label = "Write a new summary" if summary else "Write my weekly summary"

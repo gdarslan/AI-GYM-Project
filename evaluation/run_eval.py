@@ -56,7 +56,24 @@ def persona_context(name: str, exercises: pd.DataFrame, version: str) -> dict:
                                consistency=consistency(log["date"], WEEKLY_TARGET, TODAY))
 
 
-def run(prompt: str, model: str, repeats: int = 1) -> Path:
+def result_path(model: str, prompt: str) -> Path:
+    return HERE / "results" / f"{model.replace(':', '-')}_{prompt}.csv"
+
+
+def has_scores(path: Path) -> bool:
+    """True if any score column in a saved run is filled in."""
+    if not path.exists():
+        return False
+    df = pd.read_csv(path, encoding="utf-8-sig")
+    scores = [c for c in SCORE_COLUMNS if c != "notes" and c in df.columns]
+    return bool(df[scores].apply(pd.to_numeric, errors="coerce").notna().any().any())
+
+
+def run(prompt: str, model: str, repeats: int = 1, force: bool = False) -> Path:
+    out = result_path(model, prompt)
+    if has_scores(out) and not force:
+        raise SystemExit(f"{out.name} already has scores. Running again would erase them. "
+                         "Copy the file first, or add --force to overwrite it.")
     questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     exercises = library()
     client = coach.OllamaClient(model=model, timeout=300)
@@ -73,7 +90,6 @@ def run(prompt: str, model: str, repeats: int = 1) -> Path:
                 "seconds": seconds, "words": len(answer.split()), **auto_checks(answer, q),
                 **{c: "" for c in SCORE_COLUMNS}})
             print(f"{q['id']} #{attempt} ({seconds}s): {answer[:90]!r}")
-    out = HERE / "results" / f"{model.replace(':', '-')}_{prompt}.csv"
     out.parent.mkdir(exist_ok=True)
     pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8-sig")      # utf-8-sig: opens cleanly in Excel
     print(f"Saved {len(rows)} answers to {out}")
@@ -97,5 +113,6 @@ if __name__ == "__main__":
     ap.add_argument("--prompt", default=coach.PROMPT_VERSION, help="prompt version: v1, v2, v3 or v4")
     ap.add_argument("--model", default="llama3.2:3b", help="Ollama model, e.g. llama3.2:3b or llama3.1:8b")
     ap.add_argument("--repeats", type=int, default=1, help="ask each question this many times (consistency)")
+    ap.add_argument("--force", action="store_true", help="overwrite a run that already has scores")
     args = ap.parse_args()
-    recheck() if args.recheck else run(args.prompt, args.model, args.repeats)
+    recheck() if args.recheck else run(args.prompt, args.model, args.repeats, args.force)
