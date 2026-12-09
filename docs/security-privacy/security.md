@@ -31,7 +31,8 @@ launch.
 ![Architecture of the app](../app-design/architecture.svg)
 
 - **Three local services:** the screens (Streamlit, port 8501), the API (FastAPI, port 8000) and the language model
-  (Ollama, port 11434). All three listen only on `127.0.0.1`, so other computers cannot reach them.
+  (Ollama, port 11434). All three listen only on the laptop itself (`127.0.0.1` or `localhost`), so other computers
+  cannot reach them. For Ollama this is its default setting; it changes only if `OLLAMA_HOST` is set.
 - **The browser only talks to the screens.** The screens call the API from the server side with the user's login
   token. The screens never open the database themselves.
 - **The language model only gets text** that the API has built. It has no tools, no database access and no
@@ -43,11 +44,11 @@ The [OWASP Top 10 (2021)](https://owasp.org/Top10/) lists the most common securi
 
 | Risk | What the app does | Tested in |
 |---|---|---|
-| **A01 Broken access control** | Every `/me/...` request finds the user from the login token, never from an id in the request, so a user can only reach their own data. Admin pages check the role. Admins see accounts but no workouts, body data or conversations. There is always at least one admin, and a demo account cannot become admin | `test_users_only_see_their_own_workouts`, `test_export_contains_only_own_data_and_no_password`, `test_admin_pages_are_for_admins_only`, `test_admin_sees_accounts_but_no_training_or_body_data`, `test_there_is_always_an_admin` |
+| **A01 Broken access control** | Every `/me/...` request finds the user from the login token, never from a user id in the request. Where a path has the id of a workout, conversation or answer, the API checks that it belongs to that user; someone else's looks the same as one that does not exist (404). Admin pages check the role. Admins see accounts but no workouts, body data or conversations. There is always at least one admin, and a demo account cannot become admin | `test_users_only_see_their_own_workouts`, `test_export_contains_only_own_data_and_no_password`, `test_admin_pages_are_for_admins_only`, `test_admin_sees_accounts_but_no_training_or_body_data`, `test_there_is_always_an_admin` |
 | **A02 Cryptographic failures** | Passwords: PBKDF2-HMAC-SHA256, 600,000 rounds (OWASP's advice), random 16-byte salt, compared in constant time. Login tokens: 32 random bytes; the database stores only their SHA-256 hash | `test_security.py`, `test_password_is_stored_hashed`, `test_session_tokens_are_stored_hashed` |
 | **A03 Injection** | Database: only SQLAlchemy queries with parameters, no SQL built from text. Input: every field has a type and a range (`app/schemas.py`), so impossible values are refused. Page: the AI's answers and user text are HTML-escaped before they are shown | `test_impossible_registration_values_rejected`, `test_impossible_workouts_rejected`, `test_out_of_range_query_values_rejected` |
 | **A04 Insecure design** | The code calculates and the AI only explains. The AI gets the minimum of data, and only with the separate AI coach consent | `test_ai_coach_needs_its_own_consent`, `test_next_session_targets_and_coach_context` |
-| **A05 Security misconfiguration** | All services bound to `127.0.0.1` (`launch.py`, `.streamlit/config.toml`). Streamlit's usage statistics are off and its developer menu is hidden | Checked by hand |
+| **A05 Security misconfiguration** | The API and the screens listen only on the laptop (`launch.py`, `.streamlit/config.toml`); Ollama does by default. Streamlit's usage statistics are off and its developer menu is hidden | Checked by hand |
 | **A06 Vulnerable components** | Package versions are pinned in `requirements.txt` | **Not scanned yet (gap)** |
 | **A07 Authentication failures** | Passwords: at least 8 characters, not a common password, not containing the username (NIST style, no forced symbols). 5 wrong passwords lock the account for 15 minutes. A wrong username takes as long as a wrong password, so attackers cannot find out which usernames exist. Sessions end after 8 hours. Changing the password signs out all other sessions. Deleting the account asks for the password again | `test_weak_passwords_rejected`, `test_account_locks_after_five_wrong_passwords`, `test_expired_session_rejected`, `test_change_password_signs_out_other_sessions`, `test_delete_account_needs_password_and_removes_everything` |
 | **A08 Software and data integrity** | free-exercise-db is pinned to one commit; the processed data is rebuilt byte for byte from the raw files | `test_build_processed.py` |
@@ -77,7 +78,7 @@ Based on the [OWASP Top 10 for LLM applications (2025)](https://genai.owasp.org/
 | 4 | Any program on the laptop can call the API and Ollama | They still need a valid login token for the API; Ollama holds no data | Put the API behind a proxy; give Ollama its own access check |
 | 5 | Someone can lock a user out by entering 5 wrong passwords on purpose | The lock lasts 15 minutes, and an admin can unlock | Limit attempts per IP address as well, not only per account |
 | 6 | The list of common passwords has only 20 entries | Length and username rules still apply | Check against a large list of leaked passwords |
-| 7 | No two-factor login | Single-user laptop | Optional two-factor login, at least for admins |
+| 7 | No two-factor login | The app can only be reached from this laptop | Optional two-factor login, at least for admins |
 | 8 | No alerts on suspicious activity | The audit log can be read on the Admin page | Alerts for many lockouts or admin changes |
 | 9 | No penetration test | Prototype | An independent security test |
 | 10 | No procedure for a data breach | No real users | See gap 6 in the [GDPR assessment](gdpr.md) |
