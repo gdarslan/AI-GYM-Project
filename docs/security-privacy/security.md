@@ -40,6 +40,12 @@ launch.
 
 ## 3. Measures, by OWASP Top 10
 
+![The checks every request passes, and the extra checks for a coach question](security-layers.svg)
+
+Every request passes checks 1 to 4 before it reaches the database; a coach question also passes 5 to 7. A request
+that fails a check stops there. Editable version: [security-layers.drawio](security-layers.drawio).
+
+
 The [OWASP Top 10 (2021)](https://owasp.org/Top10/) lists the most common security risks in web applications.
 
 | Risk | What the app does | Tested in |

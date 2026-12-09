@@ -61,6 +61,22 @@ so I corrected it. That overclaim is a responsibility problem: users and teacher
 - [Decision log](decisions.md): consent v1.1, injury field, the 50+ rule, the corrected claim.
 - [Impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR) (in progress, written by me).
 
+### Figures
+
+Screenshots of the app were taken on 2026-12-09 with the current code, on a test database: the demo account (made-up user) and a test account. 
+
+![Figure 1. Sign-up: the required consent for training data and the separate, optional consent for the AI coach. No name or e-mail.](figures/lo1-signup-consent.png)
+*Figure 1. Sign-up: the required consent for training data and the separate, optional consent for the AI coach. No name or e-mail.*
+
+![Figure 2. Privacy & account: consent with the notice version, switching the AI coach off, downloading all data (right of access) and deleting the account (right to erasure).](figures/lo1-privacy-account.png)
+*Figure 2. Privacy & account: consent with the notice version, switching the AI coach off, downloading all data (right of access) and deleting the account (right to erasure).*
+
+![Figure 3. Injured or painful areas: left out of suggestions and targets, never seen by the AI, no medical advice.](figures/lo1-injured-areas.png)
+*Figure 3. Injured or painful areas: left out of suggestions and targets, never seen by the AI, no medical advice.*
+
+![Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers.](figures/lo1-lo3-coach-answers.png)
+*Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers.*
+
 ### Level
 
 **[fill in: my level and why.]** Still open at the time of writing: the proposal promised a written data-protection
@@ -109,6 +125,17 @@ chart. The calorie notebook has the plots from Phase 2.
 - [Formulas and sources](../app-design/formulas.md), `data/activities.csv`.
 - `src/data_prep.py`, `tests/test_build_processed.py`.
 - Progress page of the app (charts); `notebooks/calorie_model_starter.ipynb`.
+
+### Figures
+
+![Figure 5. Progress page: key numbers, muscle groups not trained for 10+ days, the muscle map and the training calendar.](figures/lo2-progress-overview.png)
+*Figure 5. Progress page: key numbers, muscle groups not trained for 10+ days, the muscle map and the training calendar.*
+
+![Figure 6. Volume per muscle group, last 2 weeks against last 4 weeks.](figures/lo2-volume-per-muscle.png)
+*Figure 6. Volume per muscle group, last 2 weeks against last 4 weeks.*
+
+![Figure 7. Strength per exercise (estimated 1-rep max, Epley formula) and its trend over time.](figures/lo2-strength-over-time.png)
+*Figure 7. Strength per exercise (estimated 1-rep max, Epley formula) and its trend over time.*
 
 ### Level
 
@@ -170,6 +197,17 @@ simple baselines. Planned, not built yet.
 - [AI coach model card](../ai-models/model-card-coach.md), [calorie model card](../ai-models/model-card-calories.md).
 - [Learning model plan](../ai-models/learning-model/README.md).
 
+### Figures
+
+![Figure 8. Coach evaluation: scores (0 to 2) for prompt v1, v3 and v4 on the same 26 questions.](figures/lo3-evaluation-results.png)
+*Figure 8. Coach evaluation: scores (0 to 2) for prompt v1, v3 and v4 on the same 26 questions.*
+
+![Figure 9. Next-session targets calculated by the code (double progression); the coach copies these instead of calculating.](figures/lo3-next-session-targets.png)
+*Figure 9. Next-session targets calculated by the code (double progression); the coach copies these instead of calculating.*
+
+![Figure 10. All 127 automated tests pass (2026-12-09).](figures/lo3-lo4-tests-passing.png)
+*Figure 10. All 127 automated tests pass (2026-12-09).*
+
 ### Level
 
 **[fill in: my level and why.]** Still open at the time of writing: the agreement check (5 of 10), and a model that learns
@@ -226,6 +264,14 @@ report (Achtse Barrier).
 - [Decision log](decisions.md), [project guide](../README.md), [Phase 3 report](reports/).
 - [Coach evaluation](../../evaluation/README.md), [data quality assessment](../data-quality/data-quality.md).
 - `python -m pytest`: 127 passed (2026-12-09). Git history.
+
+### Figures
+
+![Figure 11. Decision log: every main choice with date, reason and evidence.](figures/lo4-decision-log.png)
+*Figure 11. Decision log: every main choice with date, reason and evidence.*
+
+![Figure 12. Git history of Phase 3 (commit messages cut at 95 characters).](figures/lo4-git-history.png)
+*Figure 12. Git history of Phase 3 (commit messages cut at 95 characters).*
 
 ### Level
 

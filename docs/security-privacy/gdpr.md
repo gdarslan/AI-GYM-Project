@@ -19,6 +19,12 @@ the app does not use, no retention period for the audit log, and no data-breach 
 
 ## 2. What personal data is processed
 
+![Where personal data goes: stored in the local database, only a calculated summary to the AI coach, nothing to other companies](data-flow.svg)
+
+The picture shows where the data goes; the table lists each kind of data. Editable version:
+[data-flow.drawio](data-flow.drawio).
+
+
 | Data | Kind | Why | Legal basis | Stored | Kept until | Who sees it |
 |---|---|---|---|---|---|---|
 | Username, password hash, role, sign-up and last-login time, failed logins | Account data | Logging in, security | Consent (art. 6(1)(a)); security part: legitimate interest (art. 6(1)(f)) | `users` table | Account deleted | User; admins see username, role, dates, number of workouts, locked or not |
