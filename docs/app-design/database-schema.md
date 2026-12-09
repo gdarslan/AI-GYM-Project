@@ -16,7 +16,8 @@ erDiagram
 
 ## audit_log
 
-Account events and admin actions. Usernames only, never training data.
+Account events and admin actions. Usernames only, never training data. When an account is deleted, its username is
+replaced by "deleted account".
 
 | Column | Type | Required | Notes |
 |---|---|---|---|

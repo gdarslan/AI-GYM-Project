@@ -479,9 +479,45 @@ def test_admin_can_promote_unlock_and_delete_with_audit_trail(client):
 
     assert client.put(f"/admin/users/{alice_id}/role", headers=admin, json={"role": "admin"}).json()["role"] == "admin"
     assert client.delete(f"/admin/users/{alice_id}", headers=admin).status_code == 204
-    actions = [(a["action"], a["target"]) for a in client.get("/admin/audit", headers=admin).json()]
-    assert ("delete_account", "alice") in actions and ("unlock", "alice") in actions
-    assert ("set_role_admin", "alice") in actions and ("account_locked", "") in actions
+    log = client.get("/admin/audit", headers=admin).json()
+    actions = [(a["action"], a["target"]) for a in log]
+    # the trail stays, but the deleted user's name is gone from it (right to erasure)
+    assert ("delete_account", "deleted account") in actions and ("unlock", "deleted account") in actions
+    assert ("set_role_admin", "deleted account") in actions and ("account_locked", "") in actions
+    assert "alice" not in str(log)
+
+
+def test_gender_and_height_are_optional(client):
+    profile = {k: v for k, v in PROFILE.items() if k not in ("gender", "height_cm")}
+    r = client.post("/auth/register", json={"username": "alice", "password": PASSWORD, "consent_health_data": True,
+                                            **profile})
+    assert r.status_code == 201
+    me = r.json()["user"]
+    assert me["gender"] is None and me["height_cm"] is None
+    h = {"Authorization": f"Bearer {r.json()['token']}"}
+    assert client.post("/me/workouts", headers=h, json=workout()).status_code == 201    # the app still works
+
+
+def test_export_contains_own_security_log_without_admin_names(client):
+    admin = make_admin(client)
+    h = auth(client, "alice")
+    alice_id = next(u["id"] for u in client.get("/admin/users", headers=admin).json() if u["username"] == "alice")
+    client.post(f"/admin/users/{alice_id}/unlock", headers=admin)
+    log = client.get("/me/export", headers=h).json()["security_log"]
+    assert {"action": "account_created", "by": "you"}.items() <= log[0].items()
+    assert any(e["action"] == "unlock" and e["by"] == "an admin" for e in log)
+    admin_name = client.get("/me", headers=admin).json()["username"]
+    assert admin_name not in str(log)
+
+
+def test_deleting_an_account_removes_its_name_from_the_audit_log(client):
+    admin = make_admin(client)
+    h = auth(client, "alice")
+    client.put("/me/consent", headers=h, json={"ai_coach": False})
+    assert client.post("/me/delete", headers=h, json={"password": PASSWORD}).status_code == 204
+    log = client.get("/admin/audit", headers=admin).json()
+    assert "alice" not in str(log)
+    assert ("deleted account", "account_deleted_by_user") in [(a["actor"], a["action"]) for a in log]
 
 
 def test_there_is_always_an_admin(client):

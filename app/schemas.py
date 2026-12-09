@@ -13,14 +13,16 @@ Role = Literal["user", "admin"]
 InjuryArea = Literal["shoulder", "elbow / arm", "wrist / hand", "chest", "neck / upper back", "lower back", "hip",
                      "knee", "ankle / calf"]
 USERNAME_PATTERN = r"^[A-Za-z0-9_.-]{3,30}$"
-CONSENT_VERSION = "1.1"          # bump when the privacy notice changes, so users can be asked again
+CONSENT_VERSION = "1.2"          # bump when the privacy notice changes, so users can be asked again
+# 1.2: gender and height optional; usernames removed from the audit log on deletion; audit entries in the export
 
 
 # ---------------- profile and accounts ----------------
 class ProfileIn(BaseModel):
     age: int = Field(ge=16, le=100)
-    gender: Gender
-    height_cm: float = Field(ge=100, le=250)
+    # optional (data minimisation): no calculation uses gender or height, so the app does not require them
+    gender: Gender | None = None
+    height_cm: float | None = Field(default=None, ge=100, le=250)
     weight_kg: float = Field(ge=30, le=300)
     goal: Goal
     experience: Experience

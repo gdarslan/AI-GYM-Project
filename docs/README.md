@@ -36,6 +36,7 @@ Updated 2026-12-09.
 | [Security](security-privacy/security.md) | Threats, measures by OWASP Top 10 (web and LLM), the tests that check them, known weaknesses |
 | [Data README](../data/README.md) | Datasets, licences, and why ExerciseDB was dropped |
 | [Decision log](process/decisions.md) | The main choices, when and why, with evidence |
+| [Feedback log](process/feedback-log.md) | Every teacher's feedback, what I did with it, and the evidence (draft) |
 | [Phase 3 record](process/reflection-phase3.md) | LO1 to LO6 for Phase 3, AI-use log and reflection (draft) |
 | [Sprint notes](data-quality/sprint-notes/) | Data notes from Phase 2 (Word) |
 | [Phase 3 report](process/reports/) | Development report (Word); needs an update for the work since 2026-12-08 |
@@ -62,6 +63,6 @@ Updated 2026-12-09.
 | 5 | Phase 3 record: LO1 to LO6, reflection and AI-use log | Claude drafted on request, you finish | Draft done ([reflection-phase3.md](process/reflection-phase3.md)); 24 [fill in] parts left (incl. your level per LO) |
 | 6 | Learning model | Claude builds, you learn how it works | Planned for 2026-12-10 |
 | 7 | Update the Phase 3 report | You | Not started |
-| 8 | GDPR and security gaps that can be fixed in the prototype: delete `logs/coach_log.jsonl`; make gender and height optional; anonymise the username in the audit log when an account is deleted; add the user's audit entries to the export | Claude fixes, you decide | Open ([gdpr.md](security-privacy/gdpr.md) section 9, gaps 2, 3, 4, 7) |
+| 8 | GDPR and security gaps that can be fixed in the prototype: delete `logs/coach_log.jsonl`; make gender and height optional; anonymise the username in the audit log when an account is deleted; add the user's audit entries to the export | Claude | **Done 2026-12-09** ([gdpr.md](security-privacy/gdpr.md) section 9; privacy notice v1.2, 130 tests pass) |
 | 9 | Ask Mara the 5 legal questions (health data, legal basis, 50+ rule, OpenPowerlifting, audit log) | You | Open ([gdpr.md](security-privacy/gdpr.md) section 10) |
 | 10 | Only before a real launch: HTTPS, database encryption, package scan (`pip-audit`), data-breach procedure, full DPIA | Not for this prototype | Written down as known weaknesses ([security.md](security-privacy/security.md) section 5, [gdpr.md](security-privacy/gdpr.md) gaps 5 and 6) |

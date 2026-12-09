@@ -2,11 +2,12 @@
 
 LO1 to LO6 for Phase 3, from 2026-11-13 to 2026-12-09, with the AI-use log and the reflection. Each learning
 outcome starts with its official description; the text follows the parts of that description in order. Per
-outcome: explanation, evidence, my level, next step. Dates come from the commit history and the
-[decision log](decisions.md).
+outcome: explanation, the teachers' feedback and what I did with it, evidence, my level, next step. Dates come
+from the commit history and the [decision log](decisions.md); all feedback, also from before Phase 3, is in the
+[feedback log](feedback-log.md).
 
-> **Draft.** Claude drafted this text at my request from the commit history, the decision log and the project
-> documents (see the [AI-use log](#ai-use-log)). Parts marked **[fill in]** are things only I can answer.
+> **Draft.** Claude drafted this text at my request from the commit history, the decision log, my FeedPulse
+> checkpoints and the project documents (see the [AI-use log](#ai-use-log)). Parts marked **[fill in]** are things only I can answer.
 > I still have to read it and rewrite it in my own words.
 
 ## LO1: Responsible AI for Society
@@ -52,8 +53,20 @@ are no costs.
 so I corrected it. That overclaim is a responsibility problem: users and teachers trust what I say the AI does.
 **[fill in: one choice I would make differently, and why. For example: is a 50+ rule fair to fit older lifters?]**
 
+### Feedback and what I did with it
+
+| Date | From | Feedback | What I did | Evidence |
+|---|---|---|---|---|
+| 2026-11-13 | Hans | "The idea of a personal coach addition does sound interesting but also something that is privacy sensitive in data. Check your idea with the legal consultants." | Built privacy in from the start: explicit consent, a separate AI consent, a local model, no name or e-mail. Wrote a GDPR assessment and a security document, with 5 questions for Mara | [GDPR assessment](../security-privacy/gdpr.md), [security](../security-privacy/security.md) |
+| 2026-12-08 | Hans (demo) | Suggested an injury selection | Injured-areas field the next day: left out of suggestions and targets, never sent to the AI, no diagnosis | Figure 3; [decision log](decisions.md) |
+| 2026-12-08 | Hans (demo) | Discuss the legal and privacy aspects with Mara; next step for LO1: societal impact, privacy, sustainability | Questions for Mara are ready; impact statement started | [GDPR assessment](../security-privacy/gdpr.md) section 10; [impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR) |
+
+Not done yet: the meeting with Mara. Hans asked for the legal check twice, so it is my first next step.
+
 ### Evidence
 
+- [GDPR assessment](../security-privacy/gdpr.md) (draft): data, legal basis, users' rights, risks, open gaps.
+- [Security](../security-privacy/security.md): threats, measures, tests, known weaknesses.
 - [README](../../README.md#run-the-app): privacy and security features.
 - `tests/test_api.py`: no personal fields in the coach context; delete removes all data.
 - [AI coach model card](../ai-models/model-card-coach.md): what the AI gets and never gets; limitations.
@@ -79,8 +92,9 @@ Screenshots of the app were taken on 2026-12-09 with the current code, on a test
 
 ### Level
 
-**[fill in: my level and why.]** Still open at the time of writing: the proposal promised a written data-protection
-assessment and a bias check on the coach's answers. Neither is done yet. The impact statement has 2 of 11 sections.
+**[fill in: my level and why.]** Still open at the time of writing: the data-protection assessment is a draft that
+has not been checked with Mara, the bias check on the coach's answers is not done, and the impact statement has 2
+of 11 sections.
 
 ### Next step
 
@@ -117,6 +131,12 @@ are rebuilt by code and tested, input validation rejects impossible values, and 
 
 **Visualising.** The app shows volume per muscle group as bar charts and the estimated 1-rep max over time as a line
 chart. The calorie notebook has the plots from Phase 2.
+
+### Feedback and what I did with it
+
+| Date | From | Feedback | What I did | Evidence |
+|---|---|---|---|---|
+| 2026-12-08 | Hans (demo) | Next step for LO2: align the data quality assessment with ISO/IEC 5259-2:2024 | Data quality assessment per ISO characteristic: a quality model per ML task, 15 measures with targets, all 23 characteristics | [Data quality assessment](../data-quality/data-quality.md) |
 
 ### Evidence
 
@@ -189,6 +209,14 @@ never sent, careful exercise levels. Compliance: GDPR consent and erasure, datas
 **Next: a learning model.** A Kalman filter per user and exercise, trained on OpenPowerlifting and compared with
 simple baselines. Planned, not built yet.
 
+### Feedback and what I did with it
+
+| Date | From | Feedback | What I did | Evidence |
+|---|---|---|---|---|
+| 2026-11-13 | Hans | Is AI really needed for something a formula can calculate (calories)? | Made the AI coach the main AI feature and tested feasibility first: the code calculates, the AI explains. Calories use the MET formula | [Feasibility notebook](../../notebooks/coach_feasibility.ipynb); [calorie model card](../ai-models/model-card-calories.md) |
+| 2026-12-08 | Hans (demo) | Long discussion on how the AI learns and adapts; next step: finish the coach validation and look into learning from each user's workouts | Corrected my claim that "the AI learns from every workout"; prompt v4 measured; agreement check started; a learning model planned (Kalman filter) | [Coach evaluation](../../evaluation/README.md); [learning model plan](../ai-models/learning-model/README.md) |
+| 2026-12-09 | Hans | "Nice front end by the way! Still, it's the AI model in the back that matters most for us on technical terms and its valuable to test and be able to explain that the best." | No new screens. The learning model is tested on real lifters (OpenPowerlifting) against four baselines, and I wrote notes so I can explain it without help | [Learning model plan](../ai-models/learning-model/README.md); [the learning model, explained](../../personal/learning-model-explained.md) |
+
 ### Evidence
 
 - [Feasibility notebook](../../notebooks/coach_feasibility.ipynb).
@@ -236,7 +264,7 @@ the MoSCoW scope. I updated it after the teacher's feedback, with a revision not
   back matters most) changed the priorities.
 - Teachers at the demo (2026-12-08): their question about learning led to the learning model; their suggestion led
   to the injury field.
-- Mara: legal and privacy points (planned).
+- Mara: legal and privacy points (planned; Hans asked for this on 2026-11-13 and 2026-12-08).
 - Gym-goers: not involved yet. **[fill in: who I will ask, and when.]**
 
 **Applied research.** The feasibility test, the coach evaluation with known answers, the calorie model against a
@@ -258,9 +286,20 @@ report (Achtse Barrier).
 
 **Quality of the work.** 127 automated tests, versioned prompts, raw data and secrets kept out of git.
 
+### Feedback and what I did with it
+
+| Date | From | Feedback | What I did | Evidence |
+|---|---|---|---|---|
+| 2026-09-18 | Martijn | My first idea (a voice remote) had no suitable dataset to train on | Changed the project goal to a gym tracker, where data is available and I am a user myself | FeedPulse checkpoint 1 |
+| 2026-10-05 | Niek (portfolio) | Also include client or peer feedback | Not yet: only teachers have given feedback on this project. Planned: a user test with 1–2 gym-goers | Next step below |
+| 2026-11-06 | Hans | Writing feedback in STARR form is a good idea | Used STARR in the next checkpoints | FeedPulse checkpoints 4 and 5 |
+| 2026-11-13 | Hans | Is AI needed for calories? | Updated the goal and the MoSCoW scope (proposal v3, with a revision note) | Proposal v3; [decision log](decisions.md) |
+| 2026-11-24 | Niek | Finishing technical work is only part of working professionally: communicate progress and make the work visible | A project guide with status and open items, a decision log and a feedback log | [Project guide](../README.md); [decision log](decisions.md); [feedback log](feedback-log.md) |
+
 ### Evidence
 
 - Proposal v3 and MoSCoW v3 (portfolio folder).
+- [Feedback log](feedback-log.md): every teacher's feedback, what I did with it, and the evidence.
 - [Decision log](decisions.md), [project guide](../README.md), [Phase 3 report](reports/).
 - [Coach evaluation](../../evaluation/README.md), [data quality assessment](../data-quality/data-quality.md).
 - `python -m pytest`: 127 passed (2026-12-09). Git history.
@@ -323,9 +362,18 @@ I also changed direction when the evidence asked for it: from a calorie predicto
 from a straight line to a learning model (2026-12-09). After Hans's latest feedback, the plan now cuts the screens
 first and keeps the learning model and its tests.
 
+### Feedback and what I did with it
+
+| Date | From | Feedback | What I did | Evidence |
+|---|---|---|---|---|
+| 2026-09-25 | Niek | My checkpoint was too generic: how does the hourglass method help my topic specifically? Tell him when a checkpoint is done | **[fill in: what I changed. Did I use the hourglass method, and where?]** My later checkpoints name the concrete change after each piece of feedback | FeedPulse checkpoints 3 to 7 |
+| 2026-11-24 | Niek | Personal leadership also means stepping forward and making my contribution visible, not only delivering reliable results | After the demo I corrected my own claim in writing, and I keep the project status visible in one place | [Talking points](../../personal/talking-points.md); [project guide](../README.md) |
+| 2026-10-05, 2026-11-12 | Niek (portfolio) | Add teachers' feedback to support my self-assessment, explain why each document is evidence, show how I processed the feedback, give an argued level per LO | Gathered feedback in five checkpoints after his first remark (four after his second); this record now gives the feedback per LO with what I did. **[fill in: the argued level per LO, using the rubric]** | This record; [feedback log](feedback-log.md) |
+
 ### Evidence
 
 - [Decision log](decisions.md): every change of direction, with date, reason and evidence.
+- [Feedback log](feedback-log.md): what I did with each piece of feedback.
 - Sprint 2 record: the three goals.
 - [Talking points](../../personal/talking-points.md): the corrected claim about learning.
 - [Learning model plan](../ai-models/learning-model/README.md): powerlifters vs app users; the cut order.

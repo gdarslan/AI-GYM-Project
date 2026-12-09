@@ -58,7 +58,7 @@ The [OWASP Top 10 (2021)](https://owasp.org/Top10/) lists the most common securi
 | **A06 Vulnerable components** | Package versions are pinned in `requirements.txt` | **Not scanned yet (gap)** |
 | **A07 Authentication failures** | Passwords: at least 8 characters, not a common password, not containing the username (NIST style, no forced symbols). 5 wrong passwords lock the account for 15 minutes. A wrong username takes as long as a wrong password, so attackers cannot find out which usernames exist. Sessions end after 8 hours. Changing the password signs out all other sessions. Deleting the account asks for the password again | `test_weak_passwords_rejected`, `test_account_locks_after_five_wrong_passwords`, `test_expired_session_rejected`, `test_change_password_signs_out_other_sessions`, `test_delete_account_needs_password_and_removes_everything` |
 | **A08 Software and data integrity** | free-exercise-db is pinned to one commit; the processed data is rebuilt byte for byte from the raw files | `test_build_processed.py` |
-| **A09 Logging and monitoring** | Account and admin events go to an audit log (who, what, when; never training data) | `test_admin_can_promote_unlock_and_delete_with_audit_trail` |
+| **A09 Logging and monitoring** | Account and admin events go to an audit log (who, what, when; never training data). When an account is deleted, its username is replaced, so the trail stays without naming anyone | `test_admin_can_promote_unlock_and_delete_with_audit_trail`, `test_deleting_an_account_removes_its_name_from_the_audit_log` |
 | **A10 Server-side request forgery** | Not applicable: the only outgoing request goes to the Ollama address from the settings, never to an address a user gives | — |
 
 ## 4. Risks specific to the language model

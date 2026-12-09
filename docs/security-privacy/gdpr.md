@@ -5,8 +5,9 @@ assessment, not legal advice; the open questions at the end are for the meeting 
 
 **In short:** the app processes workout and body data, which can count as health data, so it relies on explicit
 consent (GDPR art. 9(2)(a)). Everything runs on one laptop: no data goes to another company or outside the EU. The
-users' rights (access, correction, erasure, portability) are built in and tested. Open gaps: two profile fields
-the app does not use, no retention period for the audit log, and no data-breach procedure.
+users' rights (access, correction, erasure, portability) are built in and tested. Four gaps found in this
+assessment were fixed on 2026-12-09 (section 9). Still open: an unencrypted database file and no data-breach
+procedure, both needed only before a real launch.
 
 ## 1. Roles
 
@@ -28,13 +29,13 @@ The picture shows where the data goes; the table lists each kind of data. Editab
 | Data | Kind | Why | Legal basis | Stored | Kept until | Who sees it |
 |---|---|---|---|---|---|---|
 | Username, password hash, role, sign-up and last-login time, failed logins | Account data | Logging in, security | Consent (art. 6(1)(a)); security part: legitimate interest (art. 6(1)(f)) | `users` table | Account deleted | User; admins see username, role, dates, number of workouts, locked or not |
-| Age, gender, height, weight, goal, experience, weekly target | Profile; can be health data | Progress, suggestions (age and experience), bodyweight load and calories (weight) | Explicit consent (art. 9(2)(a)) | `users` table | Account deleted | User only |
+| Age, weight, goal, experience, weekly target; gender and height only if the user fills them in (optional since 2026-12-09) | Profile; can be health data | Progress, suggestions (age and experience), bodyweight load and calories (weight) | Explicit consent (art. 9(2)(a)) | `users` table | Account deleted | User only |
 | Injured areas (optional) | **Health data** | Leave exercises out of suggestions and targets | Explicit consent (art. 9(2)(a)) | `users.injured_areas` | User removes them, or account deleted | User only; never sent to the AI |
 | Workouts and sets | Can be health data | Progress, targets, coach | Explicit consent (art. 9(2)(a)) | `workouts`, `workout_sets` | User deletes them, or account deleted | User only |
 | Consent records (time, version, AI coach on/off) | Account data | Proof of consent | Legal obligation to prove consent (art. 6(1)(c) with art. 7(1)) | `users` table | Account deleted | User |
 | Coach conversations, the context the model saw, ratings | Can be health data | Read back, rate answers, check the AI | Separate, explicit consent for the AI coach (art. 9(2)(a)) | `coach_*` tables | User deletes the conversation, or account deleted | User; admins see only totals |
 | Login sessions | Technical | Staying logged in | Consent (part of using the app) | `sessions`: only a hash of the token | Valid 8 hours; expired rows removed at the next login | Nobody |
-| Audit log (username, action, time) | Account data | Security and accountability | Legitimate interest (art. 6(1)(f)) | `audit_log` | **No limit set (gap)** | Admins |
+| Audit log (username, action, time) | Account data | Security and accountability | Legitimate interest (art. 6(1)(f)) | `audit_log` | While the account exists; on deletion the username is replaced by "deleted account" | Admins; the user's own entries are in their export |
 | API log (`logs/api.log`) | Technical: address 127.0.0.1, requested paths | Finding errors | Legitimate interest (art. 6(1)(f)) | Local file | Overwritten at every start | Whoever uses the laptop |
 
 **Not personal data of users:**
@@ -51,11 +52,11 @@ The picture shows where the data goes; the table lists each kind of data. Editab
 
 | Principle | How the app meets it | Gap |
 |---|---|---|
-| Lawfulness, fairness, transparency | Privacy notice shown at sign-up and on the Privacy page, with a version number; users must agree again when it changes (v1.1) | — |
+| Lawfulness, fairness, transparency | Privacy notice shown at sign-up and on the Privacy page, with a version number; users must agree again when it changes (now v1.2) | — |
 | Purpose limitation | Data is used only for the user's own progress and coach. No advertising, no sharing, no training of the language model | — |
-| Data minimisation | No name or e-mail. The AI coach gets only goal, experience and calculated numbers (tested). Injured areas never reach the AI | **Gender and height are required at sign-up but no calculation uses them** |
+| Data minimisation | No name or e-mail. The AI coach gets only goal, experience and calculated numbers (tested). Injured areas never reach the AI | Fixed: gender and height were required but no calculation uses them; now optional |
 | Accuracy | Impossible values are refused (`app/schemas.py`); users can correct their profile and delete workouts | — |
-| Storage limitation | Everything goes with the account; demo accounts are deleted at logout; sessions end after 8 hours | **The audit log keeps usernames with no time limit, also after the account is deleted** |
+| Storage limitation | Everything goes with the account; demo accounts are deleted at logout; sessions end after 8 hours | Fixed: the audit log kept usernames after deletion; now the username is replaced |
 | Integrity and confidentiality | See section 6 | — |
 | Accountability | This document, the audit log, consent version and time per user, tests that check the privacy rules | — |
 
@@ -83,7 +84,8 @@ The picture shows where the data goes; the table lists each kind of data. Editab
 | Withdraw consent (art. 7(3)) | AI coach switch; account deletion | Privacy page |
 | Automated decisions (art. 22) | Not applicable: exercise suggestions by level and age (50+) have no legal or similarly significant effect, and every exercise can still be found by search | `suggested_levels` in `src/progress.py` |
 
-Gap: the export does not include the user's own audit log entries, which are also personal data (art. 15).
+The export also contains the user's own audit log entries (`security_log`), which are personal data too (art. 15).
+It says whether the user or "an admin" did something, without the admin's username.
 
 ## 6. Security (art. 32) and privacy by design (art. 25)
 
@@ -110,7 +112,7 @@ version.
 | Someone else reads a user's health data | Low | High | Login, hashed passwords, lockout, local only, admins without access | Low |
 | The AI coach gives harmful advice | Medium | Medium | Medical questions referred to a doctor (tested); injuries never sent; safety score 1.88 of 2 | Medium: a 3B model still makes mistakes |
 | Data used for something else | Low | Medium | Local model, no processors, no sharing | Low |
-| Data kept longer than needed | Medium | Low | Deletion of account, workouts and conversations | Low; the audit log has no limit yet |
+| Data kept longer than needed | Medium | Low | Deletion of account, workouts and conversations; username removed from the audit log | Low |
 | Laptop lost or stolen | Low | High | Passwords hashed | **Medium: the database file is not encrypted** |
 | Unfair treatment by age (50+ rule) | Low | Low | Only suggestions change; search finds every exercise; stated in the privacy notice | Low; discussed in the impact statement |
 
@@ -128,12 +130,12 @@ version.
 | # | Gap | Action | Status |
 |---|---|---|---|
 | 1 | AI coach consent pre-ticked at sign-up | Checkbox starts empty (`app/streamlit_app.py`) | **Fixed 2026-12-09** |
-| 2 | Gender and height collected but not used | Make them optional or remove them | Open |
-| 3 | Audit log kept without a limit, also after deletion. The privacy notice says data is kept "until you delete your account", which is then not fully true | Set a retention period (for example 12 months), or anonymise the username on deletion; or say it in the privacy notice | Open |
-| 4 | Export does not include the user's audit entries | Add them to `GET /me/export` | Open |
+| 2 | Gender and height collected but not used | Made optional ("prefer not to say", empty height) | **Fixed 2026-12-09** |
+| 3 | Audit log kept without a limit, also after deletion. The privacy notice says data is kept "until you delete your account", which is then not fully true | The username is replaced by "deleted account" on deletion, and the privacy notice (v1.2) says so | **Fixed 2026-12-09** |
+| 4 | Export does not include the user's audit entries | Added to `GET /me/export` as `security_log` | **Fixed 2026-12-09** |
 | 5 | Database file not encrypted | Acceptable for a local prototype; for a launch: disk or database encryption | Open, before a launch |
 | 6 | No procedure for a data breach (art. 33: report within 72 hours) | A short procedure: who checks, who reports to the Dutch DPA (Autoriteit Persoonsgegevens), how users are told | Open, before a launch |
-| 7 | `logs/coach_log.jsonl` from the 2026-11-13 tests still holds coach contexts | Delete the file; the app no longer writes it (evaluation runs only) | Open |
+| 7 | `logs/coach_log.jsonl` from the 2026-11-13 tests still holds coach contexts | File deleted; the app no longer writes it | **Fixed 2026-12-09** |
 | 8 | Learning model and OpenPowerlifting (planned) | Separate consent off by default; names dropped; check the legal basis for reusing public data | Planned |
 
 ## 10. Questions for Mara
@@ -143,4 +145,5 @@ version.
 3. Is the 50+ rule direct discrimination by age, or justified as a cautious default?
 4. Which legal basis allows reusing OpenPowerlifting's public data of real lifters to train a model (art. 6(1)(f),
    or research under art. 89)?
-5. How long may the audit log keep usernames after an account is deleted?
+5. The audit log keeps usernames while an account exists and anonymises them on deletion. Is that enough, or does it
+   also need a fixed retention period?
