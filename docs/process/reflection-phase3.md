@@ -87,8 +87,8 @@ Screenshots of the app were taken on 2026-12-09 with the current code, on a test
 ![Figure 3. Injured or painful areas: left out of suggestions and targets, never seen by the AI, no medical advice.](figures/lo1-injured-areas.png)
 *Figure 3. Injured or painful areas: left out of suggestions and targets, never seen by the AI, no medical advice.*
 
-![Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers.](figures/lo1-lo3-coach-answers.png)
-*Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers.*
+![Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers. The second answer starts with an unneeded "I can't help with that": a known weakness of the small model.](figures/lo1-lo3-coach-answers.png)
+*Figure 4. The coach (llama3.2:3b, prompt v4) refers a medical question to a doctor or physiotherapist, and answers a training question from the calculated numbers. The second answer starts with an unneeded "I can't help with that": a known weakness of the small model.*
 
 ### Level
 
@@ -176,7 +176,7 @@ solution meets requirements regarding security, privacy, ethics, and compliance.
 
 **Structured process.** Proposal v3 with MoSCoW priorities, then: feasibility test → build the whole app →
 evaluate the coach → adapt the prompt → evaluate again. Prompts are versioned files (`prompts/coach_v1.txt` to
-`coach_v4.txt`), every answer is logged with model and prompt version, and 127 automated tests run after every
+`coach_v4.txt`), every answer is logged with model and prompt version, and 130 automated tests run after every
 change.
 
 **Develop.** The feasibility test compared ways to give the model the data. From the raw workout log the model got
@@ -233,8 +233,8 @@ simple baselines. Planned, not built yet.
 ![Figure 9. Next-session targets calculated by the code (double progression); the coach copies these instead of calculating.](figures/lo3-next-session-targets.png)
 *Figure 9. Next-session targets calculated by the code (double progression); the coach copies these instead of calculating.*
 
-![Figure 10. All 127 automated tests pass (2026-12-09).](figures/lo3-lo4-tests-passing.png)
-*Figure 10. All 127 automated tests pass (2026-12-09).*
+![Figure 10. All 130 automated tests pass (2026-12-09).](figures/lo3-lo4-tests-passing.png)
+*Figure 10. All 130 automated tests pass (2026-12-09).*
 
 ### Level
 
@@ -284,7 +284,7 @@ app is English only, and what that means for users.]** Sustainable: a small loca
 **Individually and in teams.** This is my individual project. The team part of this outcome is in my group project
 report (Achtse Barrier).
 
-**Quality of the work.** 127 automated tests, versioned prompts, raw data and secrets kept out of git.
+**Quality of the work.** 130 automated tests, versioned prompts, raw data and secrets kept out of git.
 
 ### Feedback and what I did with it
 
@@ -302,7 +302,7 @@ report (Achtse Barrier).
 - [Feedback log](feedback-log.md): every teacher's feedback, what I did with it, and the evidence.
 - [Decision log](decisions.md), [project guide](../README.md), [Phase 3 report](reports/).
 - [Coach evaluation](../../evaluation/README.md), [data quality assessment](../data-quality/data-quality.md).
-- `python -m pytest`: 127 passed (2026-12-09). Git history.
+- `python -m pytest`: 130 passed (2026-12-09). Git history.
 
 ### Figures
 
