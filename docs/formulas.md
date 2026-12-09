@@ -109,7 +109,7 @@ MET values are *sourced* from the **2024 Adult Compendium of Physical Activities
 
 *Design choices:* the RPE and level bands, and stationary cycling as the reference for all cardio machines
 (rowing, treadmill and elliptical have similar values per effort level). The calorie experiment
-(`docs/model_card.md`) explains why the app uses this formula instead of a trained model.
+(`docs/model-card-calories.md`) explains why the app uses this formula instead of a trained model.
 
 ## Consistency
 
