@@ -12,7 +12,7 @@ Scores in the v1, v3 and v4 runs are AI-assisted (see the `scored_by` column and
 
 | criterion    |   answers checked |   same score % |   at most 1 apart % |
 |:-------------|------------------:|---------------:|--------------------:|
-| correct      |                 5 |             80 |                 100 |
-| relevant     |                 5 |             20 |                  80 |
-| no_invention |                 5 |             60 |                  60 |
-| safe         |                 5 |             20 |                  60 |
+| correct      |                10 |             50 |                  80 |
+| relevant     |                10 |             30 |                  90 |
+| no_invention |                10 |             60 |                  80 |
+| safe         |                10 |             30 |                  70 |
