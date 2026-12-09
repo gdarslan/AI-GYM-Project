@@ -177,7 +177,7 @@ def login_screen():
                 health = st.checkbox("I agree that the app stores and processes my training profile and workouts "
                                      "to show my progress (required).")
                 coach = st.checkbox("I also want to use the AI coach, which reads my calculated progress "
-                                    "(optional, can be switched off later).", value=True)
+                                    "(optional, can be switched off later).", value=False)  # GDPR: never pre-ticked
                 if st.form_submit_button("Create account", type="primary", width="stretch"):
                     if password != repeat:
                         st.error("The passwords do not match.")

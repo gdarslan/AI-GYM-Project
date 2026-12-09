@@ -54,6 +54,9 @@ GYM Project Code/
 │   ├── data-quality/            The data
 │   │   ├── data-quality.md        Data quality assessment, linked to ISO/IEC 5259-2
 │   │   └── sprint-notes/          Phase 2 data notes (Word)
+│   ├── security-privacy/        Protecting the data
+│   │   ├── gdpr.md                GDPR assessment: data, legal basis, rights, open gaps
+│   │   └── security.md            Security: threats, measures (OWASP), tests, known weaknesses
 │   └── process/                 How the project went
 │       ├── decisions.md           Decision log: main choices, when and why
 │       ├── reflection-phase3.md   Phase 3 record: LO1 to LO6, AI-use log, reflection

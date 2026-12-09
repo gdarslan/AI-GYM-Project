@@ -17,6 +17,7 @@ Updated 2026-12-09.
 | [app-design/](app-design/) | How the app is built: architecture diagram, database schema, formulas with sources |
 | [ai-models/](ai-models/) | The AI parts: model cards for the coach and the calorie experiment, the learning model plan |
 | [data-quality/](data-quality/) | The data: quality assessment (ISO/IEC 5259-2) and the Phase 2 data notes |
+| [security-privacy/](security-privacy/) | GDPR assessment and security: data, legal basis, rights, threats, measures, open gaps |
 | [process/](process/) | How the project went: decision log, Phase 3 record and reflection, reports |
 
 ## Important documents
@@ -31,6 +32,8 @@ Updated 2026-12-09.
 | [Database schema](app-design/database-schema.md) | What is stored, per table and column |
 | [Architecture](app-design/architecture.svg) | How the parts of the current app connect (editable: [architecture.drawio](app-design/architecture.drawio)) |
 | [Data quality assessment](data-quality/data-quality.md) | LO2: every data check linked to the ISO/IEC 5259-2 characteristics |
+| [GDPR assessment](security-privacy/gdpr.md) | What personal data is processed, on which legal basis, the users' rights, risks and open gaps |
+| [Security](security-privacy/security.md) | Threats, measures by OWASP Top 10 (web and LLM), the tests that check them, known weaknesses |
 | [Data README](../data/README.md) | Datasets, licences, and why ExerciseDB was dropped |
 | [Decision log](process/decisions.md) | The main choices, when and why, with evidence |
 | [Phase 3 record](process/reflection-phase3.md) | LO1 to LO6 for Phase 3, AI-use log and reflection (draft) |
@@ -42,7 +45,7 @@ Updated 2026-12-09.
 
 | Learning outcome | Evidence | Still to do |
 |---|---|---|
-| **LO1** Responsible AI for Society | [Impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR); privacy and security in the [README](../README.md#run-the-app); [AI coach model card](ai-models/model-card-coach.md) (what the AI never gets, bias); injury field and the 50+ rule in the [decision log](process/decisions.md); bias check in the [calorie model card](ai-models/model-card-calories.md#bias-check-test-set-app-only-random-forest-vs-met-formula) | Finish the impact statement; check legal and privacy points with Mara |
+| **LO1** Responsible AI for Society | [Impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR); [GDPR assessment](security-privacy/gdpr.md); [security](security-privacy/security.md); privacy and security in the [README](../README.md#run-the-app); [AI coach model card](ai-models/model-card-coach.md) (what the AI never gets, bias); injury field and the 50+ rule in the [decision log](process/decisions.md); bias check in the [calorie model card](ai-models/model-card-calories.md#bias-check-test-set-app-only-random-forest-vs-met-formula) | Finish the impact statement; check legal and privacy points with Mara |
 | **LO2** Data and Knowledge Stewardship | [Data quality assessment](data-quality/data-quality.md) (ISO/IEC 5259-2); [data README](../data/README.md) (sources, licences); [sprint notes](data-quality/sprint-notes/); cleaning in `src/data_prep.py`, reproducible build tested in `tests/test_build_processed.py`; [formulas with sources](app-design/formulas.md) | Check the data quality draft; align it with the full standard if the school gives access |
 | **LO3** Model Interaction and Adaptation | [Coach evaluation](../evaluation/README.md) (prompt v1 → v4); [AI coach model card](ai-models/model-card-coach.md); [feasibility notebook](../notebooks/coach_feasibility.ipynb); [calorie experiment](ai-models/model-card-calories.md); [learning model plan](ai-models/learning-model/README.md) | Finish the agreement check; build and test the learning model |
 | **LO4** Professional Standard | 127 automated tests; [decision log](process/decisions.md); model cards; versioned prompts; git history; [Phase 3 record](process/reflection-phase3.md#lo4-professional-standard) | Let 1–2 people test the app and write down what they did and what changed |
