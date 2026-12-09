@@ -1,4 +1,4 @@
-am by# The learning model, explained
+# The learning model, explained
 
 How the planned learning model works, in plain words with small examples, so I can explain it without notes.
 The technical plan is in [docs/learning-model/README.md](../docs/learning-model/README.md).
@@ -31,21 +31,29 @@ gets the learned numbers and puts them into words.
 | **How it learns** | **Online** (incremental): updated after every single workout, no separate training run | Not at all in our app: the weights are frozen |
 | **Bayesian?** | Yes: starts from a prior (a guess by experience level) and updates it with data; gives an uncertainty range | No |
 | **Personalised?** | Yes: one model per user and exercise, learning only from that user's data | No: the same model for everyone; personal only through the data in its prompt |
-| **How we adapt it** | Its settings (how noisy a session is, how fast the gain may change, the prior) are tuned on made-up training histories, then tested on other data | Prompt engineering: we change its instructions (prompt v1 → v4) and give it the calculated numbers |
-| **How we validate it** | Walk-forward test, learning curve against 4 baselines, coverage of the 80% range | 26 test questions scored with a rubric (correct, relevant, no invention, safe) |
+| **How we train it** | One shared setting, how fast progress may change (*Q*), is learned by maximum likelihood on real lifters' histories (OpenPowerlifting). The other two (how noisy a gym session is, the starting guess) are assumptions I check | Prompt engineering: we change its instructions (prompt v1 → v4) and give it the calculated numbers |
+| **How we validate it** | Walk-forward test on real lifters it was never trained on, plus my own training: learning curve against 4 baselines, coverage of the 80% range | 26 test questions scored with a rubric (correct, relevant, no invention, safe) |
 
-**Is it really machine learning, or just a formula?** It is machine learning: its parameters (level and weekly
-gain) are not set by me but *estimated from data*, they change as new data arrives, and its predictions get better
-with more data, which the learning curve shows. A fixed formula, like the Epley 1RM or the "+2.5 kg a week" rule,
-never changes, whatever the user does.
+**Is it really machine learning, or just a formula?** It is machine learning, in two ways:
+
+1. **Trained once:** how fast progress may change over time (*Q*) is not chosen by me but learned from real data
+   (maximum likelihood on thousands of lifters' histories): the value that makes the real histories most probable
+   wins.
+2. **Learns online, per user:** its two numbers per exercise (level and weekly gain, technically the model's
+   *state*) are estimated from that user's workouts and change with every new one.
+
+Its predictions get better with more data, which the learning curve shows. A fixed formula, like the Epley 1RM or
+the "+2.5 kg a week" rule, never changes, whatever the user does.
 
 **Training, validation, test, in this model:**
 
-- **Training** happens per user, live: every workout updates that user's model.
-- **Tuning (validation):** the few settings that are the same for everyone (noise levels, the prior) are chosen on
-  made-up histories.
-- **Test:** the walk-forward evaluation on other histories and on my own real training, which the settings were
-  never tuned on.
+- **Training:** *Q*, the same for everyone, is learned on about 70% of the OpenPowerlifting lifters. The other two
+  shared settings cannot be learned there (competitions measure a real 1RM, and there is no experience level), so
+  they are assumptions that the test checks.
+- **Online learning:** per user, live: every workout updates that user's level and gain.
+- **Test:** the walk-forward evaluation on the other 30% of the lifters (people it has never seen): does the
+  method work on real progress? Then my own logged training: does it work on app data? (One person, so a first
+  check, not proof.)
 
 ## The question it answers
 
@@ -96,7 +104,7 @@ After every workout it does two things:
 2. **Correct:** "You actually did 100 kg. So you are a bit weaker than I thought, and probably gaining less." It
    moves both numbers towards what really happened.
 
-**How far it moves** depends on how sure it is (the "Kalman gain"):
+**How far it moves** depends on how sure it is (the "Kalman gain"; not the same thing as the weekly gain):
 
 - **Early on** (few workouts) it is unsure, so one workout moves its numbers a lot.
 - **Later** (many workouts) it is surer, so one bad day hardly changes anything. One great day does not either.
@@ -135,7 +143,14 @@ user little. 80% is a common choice for forecasts shown to people. And I don't j
 
 ## Step 6: how I prove it learns
 
-I replay workout histories one session at a time, and after each session the model predicts four weeks ahead.
+I replay strength histories one session at a time, and after each one the model predicts the next result. Two
+kinds of histories:
+
+- **Real lifters** from OpenPowerlifting (public competition results) that the model was not trained on. This
+  shows whether the method works on real progress. It does not show how it works in the app: competitions are
+  months apart and give a real 1RM.
+- **My own training** logged in the app, with weekly sessions and estimated 1RMs, predicting four weeks ahead.
+
 Then I check:
 
 - **Learning curve:** does the error get smaller as it sees more workouts? And is it smaller than four simple
@@ -149,13 +164,18 @@ Then I check:
 - **Train the language model on my data?** Impossible on a laptop, and my data could never be taken out again
   (GDPR right to be forgotten).
 - **A neural network?** One person has maybe 20 sessions of an exercise: far too little.
-- **One model for all users together?** It would mix people's health data, and the app has few users.
+- **One model for all users together?** It would mix people's health data, and the app has few users. (The shared
+  settings are trained on public OpenPowerlifting data, never on other app users; my level and gain come only from
+  my own workouts.)
 
 ## The one-minute version
+
+Until the model is built, say "I will use" instead of "I use".
 
 "Every workout gives an estimated 1-rep max. I first planned a straight line through those numbers, but strength
 gains slow down, so a straight line keeps predicting progress during a plateau. Instead I use a Kalman filter: it
 keeps two numbers per exercise, my current level and my weekly gain, and after every workout it predicts, compares
 with what I really lifted, and corrects itself. It starts from a guess based on my experience level and trusts my
-own data more with every workout. It predicts four weeks ahead with a range. I prove it learns with a learning
-curve against four methods that don't learn. The language model doesn't learn; it only explains these numbers."
+own data more with every workout. How fast progress may change is learned from real lifters' histories
+(OpenPowerlifting). It predicts four weeks ahead with a range. I test it with a learning curve against four methods
+that don't learn: on real lifters it has never seen, and on my own training in the app. The language model doesn't learn; it only explains these numbers."

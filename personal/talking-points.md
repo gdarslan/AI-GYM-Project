@@ -37,14 +37,18 @@ every workout. The language model does not learn; it only explains these learned
   plateau.
 - **Why not train the language model?** Not possible on my laptop, and one user's data can never be removed from
   it again, which conflicts with the GDPR right to erasure.
-- **Why not one model for all users?** It would mix people's health data, and I don't have many users.
+- **Why not one model for all users?** It would mix people's health data, and I don't have many users. The shared
+  settings are trained on public OpenPowerlifting data, never on other app users.
 - **My design changed:** I first planned a straight line. Then I realised strength gains slow down, so a straight
   line misses plateaus. The straight line is now one of the baselines the Kalman filter has to beat.
 - **GDPR:** a separate consent, off by default. Each model uses only that user's data, and switching it off or
   deleting the account removes it.
-- **Proof that it learns:** a learning curve. Its prediction error should drop as it sees more workouts and end
-  below four baselines that do not learn. I also check that its 80% range really contains the result about 80% of
-  the time.
+- **Trained on real data:** how fast progress may change is learned by maximum likelihood on real strength
+  histories from OpenPowerlifting (public competition results). Two other settings (how noisy a gym session is,
+  the starting guess per level) are assumptions, because competition data cannot show them; the test checks them.
+- **Proof that it learns:** a learning curve on real lifters it was never trained on, and on my own training. Its prediction error should drop
+  as it sees more sessions and end below four baselines that do not learn. I also check that its 80% range really
+  contains the result about 80% of the time.
 
 Details: [the learning model, explained](learning-model-explained.md) and the [plan with the C4 diagram](../docs/learning-model/README.md).
 
@@ -74,12 +78,24 @@ agree. (5 of the 10 are done.)
 It does not diagnose or advise treatment. The user marks an area, and the app only stops suggesting exercises for
 it and tells them to see a doctor or physiotherapist. I want to check this with Mara.
 
+**"Why OpenPowerlifting and not your own made-up users?"**
+Made-up users follow the patterns I wrote myself, so a good score on them proves little; that was the problem with
+the synthetic calorie data. OpenPowerlifting has real lifters' progress over years, so it shows whether the method
+works on real progress. It does not show how well the app works: competitions are months apart, give a real 1RM
+and are mostly done by experienced lifters. That part I check on my own training, which is one person, so a first
+check and not proof.
+
+**"But your users are not powerlifters?"**
+Right, so I only take the general shape of progress from them (how fast gains slow down). Each user's own level and
+weekly gain are learned from their own workouts. I also report the results for early-career lifters, for women and
+men and for under and over 50 separately, and if the learned setting is not better than a simple default on
+app-like data, the app uses the default.
+
 **"Why a Kalman filter and not a neural network?"**
 One user has maybe 20 sessions per exercise, which is far too little for a neural network. The Kalman filter
 learns from very little data, gives a range, and can be explained with two numbers.
 
 ## 6. Questions to ask the teacher
 
-- Is the learning model the depth you want for LO3?
 - Is the TICT format right for the impact statement, and when is it due?
 - Can I get access to ISO/IEC 5259-2 through the school? (It is a paid standard.)

@@ -14,7 +14,7 @@ explains them.
 |---|---|---|
 | **Progression model** (new, `src/learning.py`) | **Yes**, from the user's own workouts | Tracks each exercise's current strength level and weekly gain; predicts the 1RM in 4 weeks, with a range |
 | Calculations (`src/progress.py`) | No, fixed formulas | Estimated 1RM per session (Epley), volume, neglected muscles, targets, "stalled" or "improving" |
-| AI coach (llama3.2:3b via Ollama) | No, the model is frozen | Explains the numbers it is given; remembers only the last 6 messages of the open conversation |
+| AI coach (llama3.2:3b via Ollama) | No, the model is frozen | Explains the numbers it is given; remembers only the last 6 questions and answers of the open conversation |
 
 ## How it learns: a Bayesian trend model (Kalman filter), per user and per exercise
 
@@ -57,8 +57,27 @@ $$
   little data it says little to a user. 80% is
   a common choice for forecasts shown to people (Prophet, a widely used forecasting library, uses it by default).
   Whether the 80% is honest is measured, not assumed (coverage, below).
-- *R* (how noisy one session's 1RM estimate is) and *Q* (how fast the gain may change) are set on the made-up
-  training histories, never on the test data.
+- **The shared settings, and where each comes from.** Besides each user's state, the model has three settings that
+  are the same for everyone. They cannot all come from the same place:
+
+  | Setting | What it means | Where it comes from |
+  |---|---|---|
+  | *Q* | How fast the level and the weekly gain may change over time | **Learned** from real lifters (OpenPowerlifting, training lifters only) by maximum likelihood |
+  | *R* | How far one gym session's estimated 1RM is from the true level (good day, bad day, Epley error) | **Assumption** (a few % of the 1RM), checked with coverage on my own training. Competitions measure a real 1RM, so they cannot show how noisy an estimate from a gym session is |
+  | Prior gain per level | The starting guess before any data (1%, 0.5%, 0.25% a week) | **Assumption**, source still to find. OpenPowerlifting has no experience level, and its lifters are mostly not beginners |
+
+  Maximum likelihood: for every competition, the filter gives the probability of the result that really came next;
+  the *Q* that makes the real histories most probable wins (`scipy.optimize.minimize` on the negative
+  log-likelihood). The noise of a competition result is learned with it, but only used for this data:
+
+$$
+\log L(Q) = -\frac{1}{2} \sum_t \left( \log 2\pi S_t + \frac{v_t^2}{S_t} \right), \qquad
+v_t = y_t - H x_{t|t-1}, \qquad S_t = H P_{t|t-1} H^\top + R
+$$
+
+  So there are two kinds of learning: **training** (once, offline, on many real lifters: how fast progress
+  changes) and **online learning** (live, per user: that user's level and weekly gain). The test lifters are never
+  used for training.
 - The model is recalculated from the user's workouts when needed (milliseconds, plain numpy), so no extra model
   file is stored.
 
@@ -111,11 +130,47 @@ carry data when the user has given the consent they need. Editable version: [arc
 ## How we prove that it learns (LO3)
 
 A notebook (`notebooks/progression_model.ipynb`) replays workout histories session by session (a walk-forward
-evaluation: the model never sees the future). After every session it predicts the 1RM 4 weeks later.
+evaluation: the model never sees the future). After every session it predicts the next 1RM: 4 weeks later for app data, the next competition for
+OpenPowerlifting.
 
-**Test data that does not follow the model's own assumptions:** made-up users whose progress slows down over
-time, with a plateau, with deload weeks and with gaps of several weeks, plus random noise; then the student's own
-logged training.
+**Real data: OpenPowerlifting.** Made-up users follow patterns I wrote myself, so a good score on them proves
+little (the same problem as the synthetic calorie data).
+[OpenPowerlifting](https://www.openpowerlifting.org/data) has millions of results from powerlifting competitions,
+released into the public domain (exact numbers and licence to be checked and noted in `data/README.md` on the
+download date).
+Each competition gives a real, lifted 1RM for squat, bench press and deadlift, with the date: real strength
+histories with plateaus, slow-downs and long, irregular gaps.
+
+- Used: lifters with at least 5 competitions in the same category (raw, full power). Names are dropped on loading
+  and replaced by a number (data minimisation), even though the data is public.
+- Left out: failed lifts (stored as negative numbers), lifters who were disqualified or did not show up (`Place`
+  DQ, DD or NS) and results without a date. Otherwise the model would learn drops that never happened.
+- **Split by lifter**, not by date: about 70% of the lifters to learn *Q*, 30% for the test. No lifter is in both,
+  so the test shows how the model does on people it has never seen. The prediction here is "the next competition".
+
+**What this data can and cannot show:**
+
+- It **can** show whether the method works on real strength progress: does a model whose gain may change predict
+  real lifters' next results better than a straight line or a fixed rule, and are its ranges honest?
+- It **cannot** show how well the app works for its users: competitions are months apart, measure a real 1RM and
+  are mostly done by experienced lifters, while the app has weekly sessions, an estimated 1RM, and beginners too.
+  That is checked on my own logged training (one person: a first check, not proof) and on made-up users, for
+  example a beginner, someone with deload weeks, and someone with typos (does the typo check work?).
+
+**Powerlifters are not the app's users: what we do about it.** The app is for ordinary gym-goers, and powerlifters
+are stronger, train more regularly, and are mostly men. So the data is used only for what does carry over:
+
+- **Only the general shape of progress comes from it** (*Q*: fast gains at first, slowing down, plateaus). Each
+  user's own level and weekly gain are never taken from powerlifters: they are learned online from that user's
+  own workouts.
+- **Closest to ordinary gym-goers: the start of a career.** The test results are also given separately for each
+  lifter's first competitions (the first two years), when they are least like elite lifters.
+- **Safety check:** on the app-like data (my own training and the made-up users), the *Q* learned from
+  OpenPowerlifting is compared with a simple default *Q*. If the learned one is not better there, the app uses the
+  default, and that is reported as a result.
+- **Bias check:** the notebook reports the share of women and of lifters aged 50+ in the data, and the test
+  results for women and men and for under and over 50 separately (the app already treats 50+ users more carefully).
+  A clear difference is written down as a limitation in the model card and the impact statement.
 
 **Compared with four baselines:**
 
@@ -134,17 +189,23 @@ logged training.
 ## Build plan
 
 - [ ] `src/learning.py`: Kalman filter, prior per experience level, set filter and typo check, prediction with range, tests (3 h)
-- [ ] Notebook: realistic made-up users, walk-forward learning curve, coverage, four baselines, written up as evidence (2.5 h)
+- [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out), split by lifter (1.5 h)
+- [ ] Training: learn *Q* by maximum likelihood on the training lifters (1.5 h)
+- [ ] Notebook: walk-forward learning curve and coverage on the test lifters, four baselines, plus made-up users and my own training; results for early-career lifters, by sex and by age (50+); learned vs default *Q* on app-like data; written up as evidence (3 h)
 - [ ] Database and API: consent `consent_learning` (off by default), `GET /me/predictions`, export (1.5 h)
 - [ ] Screens: switch on the Privacy page, predictions with range on the Progress page (1.5 h)
 - [ ] AI coach: predictions for the asked exercise, prompt v5, two evaluation questions (1.5 h)
 - [ ] Model card for the progression model, README, architecture diagram updated (1 h)
 
-About 11 hours in total.
+About 14.5 hours in total. If time runs out, cut the screens and prompt v5 first, never `src/learning.py`, the
+training or the notebook: the teacher's focus is the model and its testing.
 
 ## Open questions
 
-- Prior values (1%, 0.5%, 0.25% a week): find a source, or tune them on data.
+- Prior values (1%, 0.5%, 0.25% a week) and *R* for gym sessions: find a source.
 - Use the learned weekly gain to size the next-session weight step? A second step, only after the learning curve
   shows the model is reliable.
-- Teacher: is this the depth wanted for LO3?
+- *Q* is learned from experienced competitive lifters: does it also fit beginners, who progress faster? Checked on
+  the made-up beginner and my own training.
+
+The teacher confirmed on 2026-12-09 that the AI model and its testing and explanation matter most for LO3.

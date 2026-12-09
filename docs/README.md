@@ -15,7 +15,7 @@ Updated 2026-12-09.
 | Document | What it is for |
 |---|---|
 | [Main README](../README.md) | How to install and run the app; what each file does |
-| [Coach evaluation](../evaluation/README.md) | How the AI coach is tested (26 questions, rubric) and the results for prompt v1, v3 and v4 |
+| [Coach evaluation](../evaluation/README.md) | How the AI coach is tested (28 questions, rubric) and the results for prompt v1, v3 and v4 |
 | [Model card](model_card.md) | The calorie model experiment, and why the app uses a formula instead |
 | [Formulas and sources](formulas.md) | Every formula the app uses, with its source |
 | [Database schema](database_schema.md) | What is stored, per table and column |
