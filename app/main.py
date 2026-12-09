@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from app import security
@@ -133,10 +133,16 @@ def remove_abandoned_demos(s: Session) -> None:
         s.delete(user)
 
 
+DELETED_ACCOUNT = "deleted account"
+
+
 def delete_account(s: Session, user: User) -> None:
-    """Right to erasure: the account, its sessions, workouts and sets."""
+    """Right to erasure: the account, its sessions, workouts and sets, and its name in the audit log."""
     if user.role == "admin" and admin_count(s) == 1:
         raise HTTPException(409, "This is the last admin account. Make another user admin first.")
+    # the security trail stays (what happened, when), but no longer says who
+    s.execute(update(AuditLog).where(AuditLog.actor == user.username).values(actor=DELETED_ACCOUNT))
+    s.execute(update(AuditLog).where(AuditLog.target == user.username).values(target=DELETED_ACCOUNT))
     s.delete(user)
 
 
@@ -381,9 +387,14 @@ def add_routes(api: FastAPI) -> None:
         return user
 
     @api.get("/me/export")
-    def export_me(user: User = Depends(current_user)):
+    def export_me(user: User = Depends(current_user), s: Session = Depends(get_session)):
         """Right of access / data portability: everything stored about you, as JSON. No password hash."""
+        # the audit log entries about you; an admin's username is their personal data, so it is not shown
+        log = s.scalars(select(AuditLog).where(or_(AuditLog.actor == user.username, AuditLog.target == user.username))
+                        .order_by(AuditLog.time))
         return {"exported_at": now().isoformat(timespec="seconds") + "Z",
+                "security_log": [{"time": a.time.isoformat(timespec="seconds"), "action": a.action,
+                                  "by": "you" if a.actor == user.username else "an admin"} for a in log],
                 "account": MeOut.model_validate(user).model_dump(mode="json"),
                 "workouts": [workout_out(w).model_dump(mode="json", exclude={"new_records"})
                              for w in sorted(user.workouts, key=lambda w: w.date)],
@@ -397,7 +408,7 @@ def add_routes(api: FastAPI) -> None:
         if not security.verify_password(data.password, user.password_hash):
             raise HTTPException(403, "Wrong password.")
         delete_account(s, user)
-        audit(s, user.username, "account_deleted_by_user")
+        audit(s, DELETED_ACCOUNT, "account_deleted_by_user")
         s.commit()
 
     # ---- my workouts ----
@@ -593,7 +604,7 @@ def add_routes(api: FastAPI) -> None:
         if user.id == admin.id:
             raise HTTPException(409, "Delete your own account from the Privacy page.")
         delete_account(s, user)
-        audit(s, admin.username, "delete_account", user.username)
+        audit(s, admin.username, "delete_account", DELETED_ACCOUNT)
         s.commit()
 
     @api.get("/admin/audit", response_model=list[AuditOut], dependencies=[Depends(current_admin)])

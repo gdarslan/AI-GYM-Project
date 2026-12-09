@@ -28,13 +28,14 @@ API = os.environ.get("GYM_API_URL", "http://127.0.0.1:8000")
 GOALS = ["build muscle", "get stronger", "lose fat", "general fitness"]
 LEVELS = ["beginner", "intermediate", "advanced"]
 GENDERS = ["male", "female", "other"]
+NOT_SAID = "prefer not to say"      # gender and height are optional: no calculation uses them
 SUGGESTED_QUESTIONS = ["Which muscles am I neglecting?", "Am I getting stronger?",
                        "What should I focus on next week?", "Which lift has stalled, and what can I change?"]
 
 PRIVACY_NOTICE = """
 **What is stored:** a username you choose, your password as a one-way hash (it cannot be read back), your training
-profile (age, gender, height, weight, goal, experience), any injured areas you mark (optional) and the workouts
-you log. No name or e-mail address.
+profile (age, weight, goal, experience; gender and height only if you fill them in), any injured areas you mark
+(optional) and the workouts you log. No name or e-mail address.
 
 **Why:** to calculate your progress and coach you. Your experience level and age also decide which exercises are
 suggested: from age 50 the hardest ones are left out (you can still search for them). Injured areas you mark
@@ -50,9 +51,11 @@ only see totals (how many answers, how many rated helpful), never the conversati
 **Who can see your data:** only you. Admins see account details (username, role, dates, number of workouts), never
 your workouts or body data.
 
-**How long:** until you delete your account. Demo accounts are deleted when you log out.
+**How long:** until you delete your account. Demo accounts are deleted when you log out. A security log records
+account events (sign-up, lock-outs, consent changes, admin actions); when you delete your account, your username is
+removed from it.
 
-**Your rights:** download all your data, correct your profile, switch the AI coach off at any time, and delete your
+**Your rights:** download all your data (including the security log entries about your account), correct your profile, switch the AI coach off at any time, and delete your
 account and everything in it. Withdrawing consent for your training data means deleting your account.
 
 **Security:** passwords are hashed with PBKDF2 (600,000 rounds), sessions end after 8 hours, an account locks for
@@ -167,8 +170,8 @@ def login_screen():
                 st.markdown("**Training profile**")
                 a, b = st.columns(2)
                 age = a.number_input("Age", 16, 100, 25)
-                gender = b.selectbox("Gender", GENDERS)
-                height = a.number_input("Height (cm)", 100.0, 250.0, 175.0, step=1.0)
+                gender = b.selectbox("Gender (optional)", [NOT_SAID, *GENDERS])
+                height = a.number_input("Height in cm (optional)", 100.0, 250.0, None, step=1.0, placeholder="optional")
                 weight = b.number_input("Weight (kg)", 30.0, 300.0, 75.0, step=0.5)
                 goal = a.selectbox("Goal", GOALS)
                 level = b.selectbox("Experience", LEVELS)
@@ -186,7 +189,7 @@ def login_screen():
                     else:
                         result = api("POST", "/auth/register", json={
                             "username": username, "password": password, "consent_health_data": health,
-                            "consent_ai_coach": coach, "age": age, "gender": gender, "height_cm": height,
+                            "consent_ai_coach": coach, "age": age, "gender": None if gender == NOT_SAID else gender, "height_cm": height,
                             "weight_kg": weight, "goal": goal, "experience": level, "weekly_target": target})
                         if result:
                             signed_in(result)
@@ -854,14 +857,17 @@ def profile_page():
     with st.form("profile"):
         a, b = st.columns(2)
         age = a.number_input("Age", 16, 100, int(me["age"]))
-        gender = b.selectbox("Gender", GENDERS, GENDERS.index(me["gender"]))
-        height = a.number_input("Height (cm)", 100.0, 250.0, float(me["height_cm"]), step=1.0)
+        genders = [NOT_SAID, *GENDERS]
+        gender = b.selectbox("Gender (optional)", genders, genders.index(me["gender"] or NOT_SAID))
+        height = a.number_input("Height in cm (optional)", 100.0, 250.0,
+                                float(me["height_cm"]) if me["height_cm"] else None, step=1.0, placeholder="optional")
         weight = b.number_input("Weight (kg)", 30.0, 300.0, float(me["weight_kg"]), step=0.5)
         goal = a.selectbox("Goal", GOALS, GOALS.index(me["goal"]))
         level = b.selectbox("Experience", LEVELS, LEVELS.index(me["experience"]))
         target = a.slider("Training days per week (your target)", 1, 7, int(me.get("weekly_target") or 3))
         if st.form_submit_button("Save", type="primary"):
-            if api("PUT", "/me", json={"age": age, "gender": gender, "height_cm": height, "weight_kg": weight,
+            if api("PUT", "/me", json={"age": age, "gender": None if gender == NOT_SAID else gender,
+                                       "height_cm": height, "weight_kg": weight,
                                        "goal": goal, "experience": level, "weekly_target": target}):
                 st.success("Saved")
 
