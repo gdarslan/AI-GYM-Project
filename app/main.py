@@ -22,14 +22,14 @@ from app import security
 from app.db import (ACTIVITIES_CSV, DB_URL, DESCRIPTIONS_CSV, EXERCISES_CSV, AuditLog, AuthSession, CoachConversation, CoachFeedback,
                     CoachMessage, Exercise, User, Workout, WorkoutSet, init_db, make_engine)
 from app.schemas import (CONSENT_VERSION, AccountOut, AuditOut, CoachIn, CoachOut, CoachQualityOut, ConsentIn,
-                         ConversationOut, ExerciseOut, FeedbackIn, FeedbackOut, LoginIn, MeOut, MessageOut,
+                         ConversationOut, InjuriesIn, ExerciseOut, FeedbackIn, FeedbackOut, LoginIn, MeOut, MessageOut,
                          PasswordChangeIn, PasswordConfirmIn, ProfileIn, RegisterIn, RoleIn, SetIn, SetOut, TokenOut, WorkoutIn,
                          WorkoutOut)
 from src import coach
 from src.calories import estimate_kcal
 from src.personas import legs_neglected
-from src.progress import (BODYWEIGHT_SHARE, consistency, exercise_history, new_records, next_session_targets,
-                          progress_summary)
+from src.progress import (BODYWEIGHT_SHARE, consistency, exercise_history, loads_resting_muscles, new_records,
+                          next_session_targets, progress_summary, resting_muscles)
 
 LOG_COLUMNS = ["date", "exercise", "reps", "weight_kg", "duration_s", "level"]
 SESSION_HOURS = 8
@@ -194,18 +194,32 @@ def user_exercises(s: Session, log: pd.DataFrame) -> pd.DataFrame:
                         columns=["name", "primary_muscles", "secondary_muscles", "kind"])
 
 
+def user_resting_muscles(user: User) -> set[str]:
+    """Muscle groups to leave alone because of the injured areas the user marked."""
+    return resting_muscles((user.injured_areas or "").split("; "))
+
+
 def user_progress(s: Session, user: User, today: date | None = None, weeks: int = 4) -> dict:
     today = today or date.today()
     log = set_rows(user.workouts)
     summary = progress_summary(log, user_exercises(s, log), today, weeks, body_weight_kg=user.weight_kg)
     summary["consistency"] = consistency(log["date"], user.weekly_target or 3, today)
+    if resting := user_resting_muscles(user):
+        summary["resting_muscles"] = sorted(resting)       # not called neglected while injured
     return summary
 
 
 def user_targets(s: Session, user: User, today: date | None = None) -> list:
+    """Next-session targets, without exercises that load an injured area."""
     log = set_rows(user.workouts)
-    return next_session_targets(log, user_exercises(s, log), user.goal or "general fitness", today,
-                                body_weight_kg=user.weight_kg)
+    exercises = user_exercises(s, log)
+    targets = next_session_targets(log, exercises, user.goal or "general fitness", today,
+                                   body_weight_kg=user.weight_kg)
+    resting = user_resting_muscles(user)
+    if not resting:
+        return targets
+    muscles = {e.name: (e.primary_muscles, e.secondary_muscles) for e in exercises.itertuples()}
+    return [t for t in targets if not loads_resting_muscles(*muscles.get(t["exercise"], ("", "")), resting)]
 
 
 def add_workout(s: Session, user: User, data: WorkoutIn) -> Workout:
@@ -324,6 +338,15 @@ def add_routes(api: FastAPI) -> None:
             raise HTTPException(403, "Consent to process your training data is needed for this.")
         for field, value in data.model_dump().items():
             setattr(user, field, value)
+        s.commit()
+        return user
+
+    @api.put("/me/injuries", response_model=MeOut)
+    def set_injuries(data: InjuriesIn, user: User = Depends(current_user), s: Session = Depends(get_session)):
+        """Mark injured or painful areas: no exercises for them are suggested or targeted. Not medical advice."""
+        if user.consent_health_at is None:
+            raise HTTPException(403, "Consent to process your training data is needed for this.")
+        user.injured_areas = "; ".join(dict.fromkeys(data.areas)) or None
         s.commit()
         return user
 

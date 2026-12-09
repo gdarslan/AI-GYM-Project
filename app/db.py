@@ -53,6 +53,9 @@ class User(Base):
     goal: Mapped[str | None] = mapped_column(String(30), nullable=True)
     experience: Mapped[str | None] = mapped_column(String(15), nullable=True)
     weekly_target: Mapped[int | None] = mapped_column(Integer, nullable=True, default=3)   # training days a week
+    # Optional: body areas the user marked as injured or painful ("; "-separated), so no exercises are suggested
+    # for them. Health data: covered by the same consent; never given to the AI model.
+    injured_areas: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     workouts: Mapped[list["Workout"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     sessions: Mapped[list["AuthSession"]] = relationship(back_populates="user", cascade="all, delete-orphan")
@@ -199,7 +202,7 @@ def backup_outdated_db(engine) -> Path | None:
 ADDED_COLUMNS = [("workouts", "start_time", "TIME"), ("workouts", "focus", "VARCHAR(80)"),
                  ("exercises", "description", "TEXT"), ("users", "weekly_target", "INTEGER"),
                  ("workout_sets", "duration_s", "INTEGER"), ("workout_sets", "level", "INTEGER"),
-                 ("exercises", "met", "FLOAT")]
+                 ("exercises", "met", "FLOAT"), ("users", "injured_areas", "VARCHAR(200)")]
 
 
 def add_missing_columns(engine) -> list[str]:

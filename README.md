@@ -106,6 +106,12 @@ lifts (difficulty from free-exercise-db). From age 50 the hardest (expert) exerc
 suggestions, as a cautious default rather than a medical rule; the search still finds every exercise
 (`suggested_levels` in `src/progress.py`).
 
+**Injured areas** (*Profile* page, optional): a user can mark areas such as shoulder or knee. Exercises that work
+those muscle groups (as main or helper muscle) are left out of the suggestions, the next-session targets and the
+neglected muscles, and marked with ⚠ in the search. The AI never sees the injury: the code removes those parts
+before the coach gets its data. It does not diagnose anything and tells the user to see a doctor or
+physiotherapist if something hurts (`INJURY_AREAS` in `src/progress.py`).
+
 **Admin:** there is no way to become admin through the website. Create the first admin on this computer with
 `python -m app.create_admin` (it can also promote an existing account); admins can then promote others on the
 Admin page. Admins manage accounts but cannot see anyone's workouts or body data.

@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timedelta
 
 import pandas as pd
@@ -667,3 +668,23 @@ def test_eval_refuses_to_overwrite_scores(tmp_path, monkeypatch):
                   "notes": [""]}).to_csv(path, index=False)
     with pytest.raises(SystemExit, match="already has scores"):
         run_eval.run("v9", "m:1b")
+
+
+def test_injured_area_is_left_out_of_targets_neglect_and_the_coach(client, llm):
+    h = demo_headers(client)                                 # demo: legs skipped for 17 days, military press stalled
+    before = {t["exercise"] for t in client.get("/me/next-session", headers=h).json()}
+    assert "standing military press" in before
+    me = client.put("/me/injuries", headers=h, json={"areas": ["shoulder", "knee"]}).json()
+    assert me["injured_areas"] == ["shoulder", "knee"]
+    after = {t["exercise"] for t in client.get("/me/next-session", headers=h).json()}
+    # every exercise that works the shoulders (main or helper muscle) is gone; the curl stays
+    assert not after & {"standing military press", "barbell bench press - medium grip", "bent over barbell row"}
+    assert "barbell curl" in after
+    progress = client.get("/me/progress", headers=h).json()
+    assert {"shoulders", "quadriceps", "hamstrings"} <= set(progress["resting_muscles"])
+    client.post("/me/coach", headers=h, json={"question": "What should I train?"})
+    context = json.loads(llm.calls[-1][0]["content"].split("Training data:\n", 1)[1])
+    assert "injur" not in json.dumps(context) and "resting_muscles" not in context["progress"]   # never sent
+    assert "quadriceps" not in context["key_findings"]["neglected_muscles"]      # knee: not called neglected
+    assert client.put("/me/injuries", headers=h, json={"areas": ["toe"]}).status_code == 422
+    assert client.put("/me/injuries", headers=h, json={"areas": []}).json()["injured_areas"] == []

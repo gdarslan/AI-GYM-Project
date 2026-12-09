@@ -94,7 +94,9 @@ def build_context(goal: str, experience: str, summary: dict, version: str = PROM
         context["next_session"] = [{"exercise": t["exercise"], "target": t["target"], "reason": t["reason"]}
                                    for t in (next_session or [])[:8]]
         context["consistency"] = consistency or {}
-    return context | {"progress": summary}
+    # injured areas never reach the model: the code has already left them out of the neglected muscles and the
+    # targets, so the model is not told to train them and does not learn about the injury
+    return context | {"progress": {k: v for k, v in summary.items() if k != "resting_muscles"}}
 
 
 def build_messages(question: str, context: dict, history: list[dict] | None = None,

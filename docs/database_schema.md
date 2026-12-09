@@ -66,6 +66,7 @@ An account. No name or e-mail. Training profile empty for an admin-only account.
 | `goal` | VARCHAR(30) | no |  |
 | `experience` | VARCHAR(15) | no |  |
 | `weekly_target` | INTEGER | no | training days a week, 1-7 |
+| `injured_areas` | VARCHAR(200) | no | optional: injured or painful body areas, "; "-separated; health data, never sent to the AI |
 
 ## coach_conversations
 

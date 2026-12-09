@@ -51,7 +51,35 @@ SUGGESTED_LEVELS = {"beginner": ["beginner"],
                     "advanced": ["beginner", "intermediate", "expert"]}
 
 
-CAREFUL_AGE = 50             # from this age the suggestions leave out the hardest (expert) exercises
+# ---------------- injured areas ----------------
+# Body areas a user can mark as injured or painful, and the muscle groups (free-exercise-db names) that work there.
+# A rough mapping on purpose: the app does not diagnose anything, it only stops suggesting exercises that load
+# these muscles, as main or helper muscle.
+INJURY_AREAS = {
+    "shoulder": ["shoulders", "traps"],
+    "elbow / arm": ["biceps", "triceps", "forearms"],
+    "wrist / hand": ["forearms"],
+    "chest": ["chest"],
+    "neck / upper back": ["neck", "traps", "lats", "middle back"],
+    "lower back": ["lower back"],
+    "hip": ["glutes", "adductors", "abductors"],
+    "knee": ["quadriceps", "hamstrings"],
+    "ankle / calf": ["calves"],
+}
+
+
+def resting_muscles(areas) -> set[str]:
+    """Muscle groups to leave alone for the injured or painful areas the user marked."""
+    return {m for a in areas or [] for m in INJURY_AREAS.get(a, [])}
+
+
+def loads_resting_muscles(primary: str, secondary: str, resting: set[str]) -> bool:
+    """True if an exercise works one of the resting muscle groups, as main or helper muscle."""
+    muscles = {m for text in (primary, secondary) for m in str(text or "").split("; ") if m}
+    return bool(muscles & resting)
+
+
+CAREFUL_AGE = 50            # from this age the suggestions leave out the hardest (expert) exercises
 
 
 def suggested_levels(experience: str | None, age: int | None = None) -> list[str]:
@@ -185,11 +213,13 @@ def neglected_muscles(summary: dict, min_days: int = NOT_DONE_RECENTLY_DAYS) -> 
     """Muscle groups not trained for `min_days` or more, or not at all in the period.
 
     Someone who started less than `min_days` ago cannot have neglected anything yet, so nothing is flagged.
+    Muscle groups the user rests because of an injury ("resting_muscles") are not neglected.
     """
     if summary.get("days_of_history", min_days) < min_days:
         return []
     days = summary.get("days_since_last_trained", {})
-    return [m for m, d in days.items() if d is None or d >= min_days]
+    resting = set(summary.get("resting_muscles", []))
+    return [m for m, d in days.items() if (d is None or d >= min_days) and m not in resting]
 
 
 RECOVERY_DAYS = 2   # general guideline of about 48 hours rest per muscle group; a heuristic, not a prediction

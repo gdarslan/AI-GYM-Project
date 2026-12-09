@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import ui  # noqa: E402
 from src.calories import estimate_kcal  # noqa: E402
-from src.progress import BODYWEIGHT_SHARE, CAREFUL_AGE, neglected_muscles, suggested_levels  # noqa: E402
+from src.progress import (BODYWEIGHT_SHARE, CAREFUL_AGE, INJURY_AREAS, loads_resting_muscles,  # noqa: E402
+                          neglected_muscles, resting_muscles, suggested_levels)
 
 # 127.0.0.1, not "localhost": on Windows "localhost" tries IPv6 first and every new connection then waits ~2 s
 API = os.environ.get("GYM_API_URL", "http://127.0.0.1:8000")
@@ -32,10 +33,12 @@ SUGGESTED_QUESTIONS = ["Which muscles am I neglecting?", "Am I getting stronger?
 
 PRIVACY_NOTICE = """
 **What is stored:** a username you choose, your password as a one-way hash (it cannot be read back), your training
-profile (age, gender, height, weight, goal, experience) and the workouts you log. No name or e-mail address.
+profile (age, gender, height, weight, goal, experience), any injured areas you mark (optional) and the workouts
+you log. No name or e-mail address.
 
 **Why:** to calculate your progress and coach you. Your experience level and age also decide which exercises are
-suggested: from age 50 the hardest ones are left out (you can still search for them). Workout and body data can count as health data under the GDPR,
+suggested: from age 50 the hardest ones are left out (you can still search for them). Injured areas you mark
+are left out of the suggestions, targets and coach advice; they are never given to the AI. Workout and body data can count as health data under the GDPR,
 so the app only stores it with your explicit consent (GDPR art. 9(2)(a)).
 
 **The AI coach (optional, separate consent):** only your goal, experience level and the progress numbers the app
@@ -280,7 +283,10 @@ def progress_page():
         st.info("No workouts in this period yet. Log your first one to see your progress here.")
         return
     days = p["days_since_last_trained"]
-    gaps = neglected_muscles(p)
+    gaps = neglected_muscles(p)          # muscle groups resting because of an injury are not counted
+    if p.get("resting_muscles"):
+        st.caption(f"Resting because of your injured area: {', '.join(p['resting_muscles'])}. These are not "
+                   "called neglected and get no targets. If it hurts, see a doctor or physiotherapist.")
     trends = p["strength_trends"]
     c = p.get("consistency", {})
     target = c.get("weekly_target", 3)
@@ -542,7 +548,14 @@ def log_workout_page():
                 if e["kind"] == "timed":
                     return "mobility" in focus
                 return any(m in muscles for m in e["primary_muscles"].split("; "))
-            yours = sorted((n for n in times_done if n in library and fits(library[n])), key=lambda n: -times_done[n])
+            # injured areas (Profile): no exercise that works them, as main or helper muscle
+            resting = resting_muscles(me.get("injured_areas"))
+            safe = lambda e: not loads_resting_muscles(e["primary_muscles"], e["secondary_muscles"], resting)
+            if resting:
+                st.caption(f"Leaving out exercises that work your injured area ({', '.join(me['injured_areas'])}). "
+                           "Change this on the Profile page. If it hurts, see a doctor or physiotherapist.")
+            yours = sorted((n for n in times_done if n in library and fits(library[n]) and safe(library[n])),
+                           key=lambda n: -times_done[n])
             # exercise difficulty follows the experience level in the profile; advanced users also get
             # powerlifting and Olympic lifts, unless they are 50 or older (no expert exercises then)
             levels = suggested_levels(me.get("experience"), me.get("age"))
@@ -550,7 +563,7 @@ def log_workout_page():
                 st.caption(f"From age {CAREFUL_AGE} the suggestions leave out the hardest (expert) exercises, "
                            "to be careful. You can still find them under Search.")
             lifts = ("strength", "powerlifting", "olympic weightlifting") if "expert" in levels else ("strength",)
-            common = [n for n, e in library.items() if fits(e) and n not in yours and (
+            common = [n for n, e in library.items() if fits(e) and safe(e) and n not in yours and (
                 e["kind"] in ("cardio", "activity", "timed")
                 or (e["category"] in lifts and e["level"] in levels
                     and e["equipment"] in ("barbell", "dumbbell", "cable", "machine", "body only")))]
@@ -572,8 +585,12 @@ def log_workout_page():
         words = query.lower().split()
         hits = [n for n, e in library.items()
                 if words and all(w in n or w in e["primary_muscles"] for w in words)][:60]
+        injured = resting_muscles(me.get("injured_areas"))
         picks = st.multiselect("Results", hits, placeholder="Choose one or more",
-                               format_func=lambda n: f"{n}  ·  {LOGGED_AS[library[n]['kind']]}",
+                               format_func=lambda n: f"{n}  ·  {LOGGED_AS[library[n]['kind']]}" + (
+                                   "  ·  ⚠ works your injured area" if loads_resting_muscles(
+                                       library[n]["primary_muscles"], library[n]["secondary_muscles"], injured)
+                                   else ""),
                                key=f"search_{st.session_state.get('add_round', 0)}") if words else []
         if len(picks) > MAX_PICKS:
             st.warning(f"That is {len(picks)} exercises. Add at most {MAX_PICKS} at a time.")
@@ -847,6 +864,16 @@ def profile_page():
             if api("PUT", "/me", json={"age": age, "gender": gender, "height_cm": height, "weight_kg": weight,
                                        "goal": goal, "experience": level, "weekly_target": target}):
                 st.success("Saved")
+
+    ui.section("Injured or painful areas")
+    st.caption("Mark an area and the app stops suggesting exercises that work it, and leaves it out of your targets "
+               "and the coach's advice. The AI never sees what you mark here. This is not medical advice: if "
+               "something hurts, see a doctor or physiotherapist.")
+    current = me.get("injured_areas") or []
+    areas = st.multiselect("Areas", list(INJURY_AREAS), default=current, placeholder="None")
+    if st.button("Save areas", disabled=areas == current, icon=":material/healing:"):
+        if api("PUT", "/me/injuries", json={"areas": areas}):
+            st.rerun()
 
 
 def privacy_page():

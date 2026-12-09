@@ -237,3 +237,15 @@ def test_target_judges_stalling_over_the_last_four_weeks_only():
                                               ("2026-10-15", "2026-10-19", "2026-10-26", "2026-11-02", "2026-11-06")]
     t = targets_for(rows)
     assert "Stalled" in t[bench]["reason"] and t[bench]["weight_kg"] == 72.5
+
+
+def test_injured_areas_map_to_muscles():
+    from typing import get_args
+    from app.schemas import InjuryArea
+    from src.progress import INJURY_AREAS, loads_resting_muscles, resting_muscles
+    assert set(get_args(InjuryArea)) == set(INJURY_AREAS)                  # the API accepts exactly these areas
+    resting = resting_muscles(["shoulder"])
+    assert resting == {"shoulders", "traps"}
+    assert loads_resting_muscles("chest", "shoulders; triceps", resting)    # bench press: shoulders help
+    assert not loads_resting_muscles("biceps", "forearms", resting)         # curl is fine
+    assert resting_muscles(None) == set()

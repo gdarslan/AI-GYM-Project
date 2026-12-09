@@ -9,6 +9,9 @@ Gender = Literal["male", "female", "other"]
 Goal = Literal["build muscle", "get stronger", "lose fat", "general fitness"]
 Experience = Literal["beginner", "intermediate", "advanced"]
 Role = Literal["user", "admin"]
+# body areas the user can mark as injured (the same keys as INJURY_AREAS in src/progress.py, checked by a test)
+InjuryArea = Literal["shoulder", "elbow / arm", "wrist / hand", "chest", "neck / upper back", "lower back", "hip",
+                     "knee", "ankle / calf"]
 USERNAME_PATTERN = r"^[A-Za-z0-9_.-]{3,30}$"
 CONSENT_VERSION = "1.1"          # bump when the privacy notice changes, so users can be asked again
 
@@ -49,6 +52,11 @@ class ConsentIn(BaseModel):
     ai_coach: bool
 
 
+class InjuriesIn(BaseModel):
+    """Injured or painful body areas; an empty list clears them."""
+    areas: list[InjuryArea] = Field(default_factory=list, max_length=9)
+
+
 class MeOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
@@ -66,6 +74,15 @@ class MeOut(BaseModel):
     goal: Goal | None
     experience: Experience | None
     weekly_target: int | None = None
+    injured_areas: list[str] = []
+
+    @field_validator("injured_areas", mode="before")
+    @classmethod
+    def split_areas(cls, v):
+        """Stored as one "; "-separated text; given back as a list."""
+        if isinstance(v, str):
+            return [a for a in v.split("; ") if a]
+        return v or []
 
     @computed_field
     @property
