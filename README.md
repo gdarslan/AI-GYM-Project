@@ -6,7 +6,7 @@ A gym-tracking app with a personalised AI coach. Users log workouts; the app cal
 (volume per muscle group, neglected muscles, strength trends), and the AI coach explains it in answer to their
 questions. A separate experiment tests whether a trained model predicts calories better than the MET formula.
 
-![Architecture of the app](docs/architecture.svg)
+![Architecture of the app](docs/app-design/architecture.svg)
 
 ## Project structure
 
@@ -43,17 +43,24 @@ GYM Project Code/
 │   └── results/                 Their output tables
 ├── docs/                      DOCUMENTATION
 │   ├── README.md                Project guide: evidence per learning outcome, what is still open
-│   ├── architecture.svg         Architecture diagram (editable: architecture.drawio)
-│   ├── decisions.md             Decision log: main choices, when and why
-│   ├── data-quality.md          Data quality assessment, linked to ISO/IEC 5259-2
-│   ├── formulas.md              Every formula, with its source
-│   ├── model-card-coach.md      The AI coach: what it gets, scores, limitations
-│   ├── model-card-calories.md   The calorie experiment and why the app uses MET
-│   ├── database_schema.md       All tables and columns
-│   ├── learning-model/          Plan for the learning model (not built yet)
-│   ├── reports/                 Project reports (Word)
-│   └── sprint-notes/            Sprint and data notes (Word)
+│   ├── app-design/              How the app is built
+│   │   ├── architecture.svg       Architecture diagram (editable: architecture.drawio)
+│   │   ├── database-schema.md     All tables and columns
+│   │   └── formulas.md            Every formula, with its source
+│   ├── ai-models/               The AI parts
+│   │   ├── model-card-coach.md    The AI coach: what it gets, scores, limitations
+│   │   ├── model-card-calories.md The calorie experiment and why the app uses MET
+│   │   └── learning-model/        Plan for the learning model (not built yet)
+│   ├── data-quality/            The data
+│   │   ├── data-quality.md        Data quality assessment, linked to ISO/IEC 5259-2
+│   │   └── sprint-notes/          Phase 2 data notes (Word)
+│   └── process/                 How the project went
+│       ├── decisions.md           Decision log: main choices, when and why
+│       ├── reflection-phase3.md   Phase 3 record: LO1 to LO6, AI-use log, reflection
+│       └── reports/               Project reports (Word)
 │
+├── personal/                  My own notes for talking to the teacher
+├── archive/                   Files no longer used, kept for reference
 └── logs/                      Output of the running app (not committed)
 ```
 
@@ -65,7 +72,7 @@ More detail per file:
 | `prompts/` | v1 numbers only, v2 + key findings, v3 + next-session targets, consistency and a rule for users with little data, v4 + answers fitted to the experience level, targets copied exactly, refusal of "ignore your instructions" |
 | `notebooks/calorie_model_starter.ipynb` | Data inspection, MET baseline (sourced and fitted), Linear Regression and Random Forest on three feature sets, Gym Members test, bias check; results in `notebooks/results/model_results.csv` |
 | `notebooks/coach_feasibility.ipynb` | Feasibility test of the AI coach with a local model (Ollama); answers in `notebooks/results/feasibility_answers.csv` |
-| `docs/formulas.md` | Sources: Compendium 2024, ACSM 2009, Epley, Ebben |
+| `docs/app-design/formulas.md` | Sources: Compendium 2024, ACSM 2009, Epley, Ebben |
 
 ## Setup
 

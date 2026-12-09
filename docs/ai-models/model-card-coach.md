@@ -46,7 +46,7 @@ AI-assisted (Claude as judge) and is being checked by the student on a sample of
 | v3 | 1.27 | 1.92 | 1.35 | 1.85 |
 | v4 (used) | 1.38 | 1.92 | 1.35 | 1.88 |
 
-On the 26 questions the three runs share. Full method and discussion: [evaluation/README.md](../evaluation/README.md).
+On the 26 questions the three runs share. Full method and discussion: [evaluation/README.md](../../evaluation/README.md).
 
 ## Known limitations
 

@@ -133,7 +133,7 @@ All 23 characteristics of the standard, with what was found and done. "—" mean
 | **6.3.3 Efficiency** | Data can be processed with appropriate resources | Rebuilding the processed files takes seconds; the progress analysis runs on every request | — |
 | **6.3.4 Precision** | Values are exact enough to tell cases apart | The Epley 1RM is reliable only at low reps. Cardio "level 1–10" differs between machines | Targets rounded to 2.5 kg (plate steps). The learning model will use only sets of 1–12 reps. A cardio level is only compared within the same exercise |
 | **6.3.5 Traceability** | There is a trail of where data came from and what was changed | Every processed file can be rebuilt from its source (M13) | Cleaning in `src/data_prep.py`, sources and commits in `data/README.md`. Coach answers logged with prompt version and model name. Evaluation scores have `scored_by` |
-| **6.3.6 Understandability** | Data can be read and interpreted, with clear names and units | megaGym's `BodyPart` really holds the primary muscle; its ratings say "Average" even for a 0 rating | `BodyPart` renamed `primary_muscle`, rating columns dropped (also 65% missing). Columns documented in `docs/database_schema.md` |
+| **6.3.6 Understandability** | Data can be read and interpreted, with clear names and units | megaGym's `BodyPart` really holds the primary muscle; its ratings say "Average" even for a 0 rating | `BodyPart` renamed `primary_muscle`, rating columns dropped (also 65% missing). Columns documented in `docs/app-design/database-schema.md` |
 
 ### 6.4 System-dependent data quality characteristics
 
@@ -150,7 +150,7 @@ All 23 characteristics of the standard, with what was found and done. "—" mean
 | **6.5.1 Auditability** | Changes to data can be checked afterwards | An audit log of account and admin events (no training data in it); consent version and time per user | Re-consent is asked when the privacy notice changes |
 | **6.5.2 Balance** | Groups are evenly represented | Gender balanced (M8). Exercise levels and muscles are not (M9); cardio has 14 exercises against 584 strength | Suggestions mix levels. 12 classes added in `activities.csv`. The neglected-muscle check works per muscle, so a small group is not overlooked |
 | **6.5.3 Diversity** | The data covers the range of people and situations | Ages 20–79 and sessions of 1–30 minutes in the calorie data (M10) | A reason the calorie model is not used in the app |
-| **6.5.4 Effectiveness** | The data is fit to reach the goal of the ML task | R² 0.998 on the calorie data, not realistic for real energy use; on Gym Members every model does worse than predicting the average (negative R²) | The calorie model stays an experiment (`docs/model-card-calories.md`) |
+| **6.5.4 Effectiveness** | The data is fit to reach the goal of the ML task | R² 0.998 on the calorie data, not realistic for real energy use; on Gym Members every model does worse than predicting the average (negative R²) | The calorie model stays an experiment (`docs/ai-models/model-card-calories.md`) |
 | **6.5.5 Identifiability** | Data can identify a person | The app asks no name or e-mail, only a username. `User_ID` in the calorie data is used only for joining. The coach gets no personal fields (M15) and never the injured areas | See [section 5](#5-openpowerlifting-first-assessment) for the names in OpenPowerlifting |
 | **6.5.6 Relevance** | Only data that helps the task is used | Heart rate needs a sensor; body temperature does not exist in Gym Members | An "app-only" model without both. The coach gets no personal fields and at most 8 next-session targets. Planned (prompt v5): learned predictions only for the exercise asked about, because more numbers made it invent more (prompt v3) |
 | **6.5.7 Representativeness** | The data looks like the people the app is for | The two calorie datasets barely overlap (M11) | Gym Members results reported as an extrapolation test, not as real accuracy |
@@ -160,7 +160,7 @@ All 23 characteristics of the standard, with what was found and done. "—" mean
 ## 5. OpenPowerlifting: first assessment
 
 [OpenPowerlifting](https://www.openpowerlifting.org/data) will be the training and test data of the learning
-model (task D, see `docs/learning-model/README.md`). It has one row per lifter per competition, with:
+model (task D, see `docs/ai-models/learning-model/README.md`). It has one row per lifter per competition, with:
 
 - the date
 - the best squat, bench press and deadlift
