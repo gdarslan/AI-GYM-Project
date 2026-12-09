@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8102E"/></marker></defs>
+<rect width="1400" height="900" fill="#fff"/>
+<text x="20" y="32" font-size="20" font-weight="bold" fill="#111">[Component] AI Gym Coach – API application with the learning progression model</text>
+<text x="20" y="54" font-size="13" fill="#555">C4 model, level 3 · plan of 2026-12-09, not built yet</text>
+<rect x="20" y="250" width="1360" height="560" rx="14" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="9 5"/>
+<text x="34" y="782" font-size="15" font-weight="bold" fill="#333">AI Gym Coach</text>
+<text x="34" y="799" font-size="12" fill="#555">[Software System, runs on the user&#x27;s laptop]</text>
+<rect x="320" y="262" width="720" height="520" rx="14" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="9 5"/>
+<text x="334" y="754" font-size="15" font-weight="bold" fill="#333">API application</text>
+<text x="334" y="771" font-size="12" fill="#555">[Container: Python, FastAPI]</text>
+<circle cx="160.0" cy="90" r="24" fill="#08427B" stroke="#06315C"/>
+<rect x="60" y="110" width="200" height="106" rx="22" fill="#08427B" stroke="#06315C"/>
+<text x="160.0" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Gym user</text>
+<text x="160.0" y="155" text-anchor="middle" font-size="11" fill="#fff">[Person]</text>
+<text x="160.0" y="178" text-anchor="middle" font-size="12.5" fill="#fff">Logs workouts, views progress,</text>
+<text x="160.0" y="194" text-anchor="middle" font-size="12.5" fill="#fff">asks the AI coach</text>
+<rect x="60" y="300" width="220" height="130" rx="10" fill="#438DD5" stroke="#3C7FC0"/>
+<text x="170.0" y="326" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Web app</text>
+<text x="170.0" y="343" text-anchor="middle" font-size="11" fill="#fff">[Container: Python, Streamlit]</text>
+<text x="170.0" y="366" text-anchor="middle" font-size="12.5" fill="#fff">Log workout, progress page with</text>
+<text x="170.0" y="382" text-anchor="middle" font-size="12.5" fill="#fff">predictions, privacy switches</text>
+<path d="M60,574 L60,686 A110.0,14 0 0 0 280,686 L280,574 A110.0,14 0 0 0 60,574 Z" fill="#438DD5" stroke="#3C7FC0"/>
+<ellipse cx="170.0" cy="574" rx="110.0" ry="14" fill="#438DD5" stroke="#3C7FC0"/>
+<text x="170.0" y="610" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Database</text>
+<text x="170.0" y="627" text-anchor="middle" font-size="11" fill="#fff">[Container: SQLite]</text>
+<text x="170.0" y="650" text-anchor="middle" font-size="12.5" fill="#fff">Users, consents (new:</text>
+<text x="170.0" y="666" text-anchor="middle" font-size="12.5" fill="#fff">consent_learning), workouts,</text>
+<text x="170.0" y="682" text-anchor="middle" font-size="12.5" fill="#fff">coach conversations</text>
+<rect x="560" y="300" width="220" height="110" rx="10" fill="#85BBF0" stroke="#78A8D8"/>
+<text x="670.0" y="326" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Routes and access control</text>
+<text x="670.0" y="343" text-anchor="middle" font-size="11" fill="#000">[Component: FastAPI, main.py]</text>
+<text x="670.0" y="366" text-anchor="middle" font-size="12.5" fill="#000">Checks the login token</text>
+<text x="670.0" y="382" text-anchor="middle" font-size="12.5" fill="#000">and the consents</text>
+<rect x="350" y="460" width="230" height="120" rx="10" fill="#85BBF0" stroke="#78A8D8"/>
+<text x="465.0" y="486" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Progress calculator</text>
+<text x="465.0" y="503" text-anchor="middle" font-size="11" fill="#000">[Component: Python, progress.py]</text>
+<text x="465.0" y="526" text-anchor="middle" font-size="12.5" fill="#000">Fixed formulas: estimated 1RM</text>
+<text x="465.0" y="542" text-anchor="middle" font-size="12.5" fill="#000">per session, volume, targets</text>
+<rect x="760" y="460" width="230" height="120" rx="10" fill="#85BBF0" stroke="#78A8D8"/>
+<text x="875.0" y="486" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Coach service</text>
+<text x="875.0" y="503" text-anchor="middle" font-size="11" fill="#000">[Component: Python, coach.py]</text>
+<text x="875.0" y="526" text-anchor="middle" font-size="12.5" fill="#000">Builds the context and prompt v5;</text>
+<text x="875.0" y="542" text-anchor="middle" font-size="12.5" fill="#000">template answer if the model is down</text>
+<rect x="555" y="620" width="230" height="140" rx="10" fill="#85BBF0" stroke="#C8102E" stroke-width="3"/>
+<text x="670.0" y="646" text-anchor="middle" font-size="11" font-weight="bold" fill="#C8102E">«new» «learns»</text>
+<text x="670.0" y="663" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Progression model</text>
+<text x="670.0" y="680" text-anchor="middle" font-size="11" fill="#000">[Component: Python, NumPy, learning.py]</text>
+<text x="670.0" y="703" text-anchor="middle" font-size="12.5" fill="#000">Bayesian trend model (Kalman filter)</text>
+<text x="670.0" y="719" text-anchor="middle" font-size="12.5" fill="#000">per user and exercise; predicts</text>
+<text x="670.0" y="735" text-anchor="middle" font-size="12.5" fill="#000">the 1RM in 4 weeks with a range</text>
+<rect x="1135" y="460" width="225" height="120" rx="10" fill="#438DD5" stroke="#3C7FC0"/>
+<text x="1247.5" y="486" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Language model server</text>
+<text x="1247.5" y="503" text-anchor="middle" font-size="11" fill="#fff">[Container: Ollama, llama3.2:3b]</text>
+<text x="1247.5" y="526" text-anchor="middle" font-size="12.5" fill="#fff">Frozen third-party model;</text>
+<text x="1247.5" y="542" text-anchor="middle" font-size="12.5" fill="#fff">does not learn</text>
+<rect x="1135" y="640" width="225" height="120" rx="10" fill="#438DD5" stroke="#3C7FC0" stroke-dasharray="7 4" stroke-width="2"/>
+<text x="1247.5" y="666" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Evaluation notebook</text>
+<text x="1247.5" y="683" text-anchor="middle" font-size="11" fill="#fff">[Container: Jupyter, offline]</text>
+<text x="1247.5" y="706" text-anchor="middle" font-size="12.5" fill="#fff">Replays workout histories;</text>
+<text x="1247.5" y="722" text-anchor="middle" font-size="12.5" fill="#fff">learning curve and coverage</text>
+<text x="1247.5" y="738" text-anchor="middle" font-size="12.5" fill="#fff">vs. 4 baselines</text>
+<path d="M160,216 L160,298" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="168" y="238" text-anchor="start" font-size="11.5" fill="#333">Uses [web browser]</text>
+<path d="M280,355 L558,355" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="420" y="336" text-anchor="middle" font-size="11.5" fill="#333">Makes API calls to</text>
+<text x="420" y="350" text-anchor="middle" font-size="11.5" fill="#333">[JSON/HTTP]</text>
+<path d="M560,395 L300,395 L300,630 L282,630" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="292" y="490" text-anchor="end" font-size="11.5" fill="#333">Reads from and</text>
+<text x="292" y="504" text-anchor="end" font-size="11.5" fill="#333">writes to [SQL]</text>
+<path d="M570,410 L570,458" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="470" y="432" text-anchor="middle" font-size="11.5" fill="#333">Passes the</text>
+<text x="470" y="446" text-anchor="middle" font-size="11.5" fill="#333">user&#x27;s sets to</text>
+<path d="M770,410 L770,458" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="870" y="428" text-anchor="middle" font-size="11.5" fill="#333">Sends question and</text>
+<text x="870" y="442" text-anchor="middle" font-size="11.5" fill="#333">progress summary to</text>
+<path d="M670,410 L670,618" fill="none" stroke="#C8102E" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="662" y="520" text-anchor="end" font-size="11.5" fill="#C8102E" font-weight="bold">Asks for</text>
+<text x="662" y="534" text-anchor="end" font-size="11.5" fill="#C8102E" font-weight="bold">predictions</text>
+<path d="M465,580 L465,690 L553,690" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="457" y="612" text-anchor="end" font-size="11.5" fill="#333">Gives the estimated</text>
+<text x="457" y="626" text-anchor="end" font-size="11.5" fill="#333">1RM per session to</text>
+<path d="M775,620 L775,582" fill="none" stroke="#C8102E" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="783" y="606" text-anchor="start" font-size="11.5" fill="#C8102E" font-weight="bold">Adds learned numbers to</text>
+<path d="M990,520 L1133,520" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1047" y="500" text-anchor="start" font-size="11.5" fill="#333">Sends prompt to</text>
+<text x="1047" y="514" text-anchor="start" font-size="11.5" fill="#333">[JSON/HTTP]</text>
+<path d="M1135,700 L787,700" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="948" y="690" text-anchor="middle" font-size="11.5" fill="#333">Replays histories through</text>
+<text x="20" y="832" font-size="12" fill="#333">Dashed red: only with consent. Predictions need &quot;learn from my workouts&quot; (off by default);</text>
+<text x="20" y="848" font-size="12" fill="#333">learned numbers reach the coach only if the AI coach consent is on too. The injury, name, age and</text>
+<text x="20" y="864" font-size="12" fill="#333">weight never reach the language model. Learned numbers are recalculated from the user&#x27;s own workouts,</text>
+<text x="20" y="880" font-size="12" fill="#333">so switching off or deleting the account removes them.</text>
+<text x="860" y="830" font-size="13" font-weight="bold" fill="#111">Legend</text>
+<rect x="860" y="842" width="26" height="16" rx="4" fill="#08427B" stroke="#78A8D8"/>
+<text x="894" y="855" font-size="12" fill="#333">Person</text>
+<rect x="1120" y="842" width="26" height="16" rx="4" fill="#438DD5" stroke="#78A8D8"/>
+<text x="1154" y="855" font-size="12" fill="#333">Container</text>
+<rect x="860" y="868" width="26" height="16" rx="4" fill="#85BBF0" stroke="#78A8D8"/>
+<text x="894" y="881" font-size="12" fill="#333">Component</text>
+<rect x="1120" y="868" width="26" height="16" rx="4" fill="#85BBF0" stroke="#C8102E" stroke-width="3"/>
+<text x="1154" y="881" font-size="12" fill="#333">Component that learns (new)</text>
+</svg>
