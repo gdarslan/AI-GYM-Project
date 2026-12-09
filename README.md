@@ -1,5 +1,7 @@
 # AI-GYM-Project
 
+> **Start here: [Project guide](docs/README.md)**: status and important documents. **[Personal notes](personal/README.md)**: what to tell the teacher, explanations in plain words.
+
 A gym-tracking app with a personalised AI coach. Users log workouts; the app calculates their progress
 (volume per muscle group, neglected muscles, strength trends), and the AI coach explains it in answer to their
 questions. A separate experiment tests whether a trained model predicts calories better than the MET formula.
