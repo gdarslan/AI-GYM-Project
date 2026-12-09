@@ -33,7 +33,7 @@ GYM Project Code/
 │   └── download_free_exercise_db.py
 │
 ├── prompts/                   The coach's instructions, one file per version (v4 is used)
-├── evaluation/                How good is the AI coach: 26 questions, scores, summary (see its README)
+├── evaluation/                How good is the AI coach: 28 questions, scores, summary (see its README)
 ├── tests/                     pytest tests (python -m pytest)
 │
 ├── data/                      Datasets, the app's database and activities.csv (see data/README.md)
