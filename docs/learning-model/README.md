@@ -43,8 +43,20 @@ K = \frac{P_{t|t-1} H^\top}{H P_{t|t-1} H^\top + R}, \qquad x_t = x_{t|t-1} + K\
 P_t = (I - K H)\,P_{t|t-1}, \qquad H = (1\;\;0)
 $$
 
-- **Prediction:** 1RM in 4 weeks = level + 4 × gain, with an 80% range from the uncertainty *P*. Fewer than 3
-  sessions of an exercise: no prediction, "too little data".
+- **Prediction:** 1RM in 4 weeks = level + 4 × gain. Fewer than 3 sessions of an exercise: no prediction, "too
+  little data".
+- **The 80% range:** the filter runs its predict step 4 weeks ahead without a measurement, which gives the expected
+  1RM and its variance (the uncertainty of the state plus the noise of one session's measurement). Assuming a normal
+  distribution, 80% of outcomes lie within 1.28 standard deviations of the expected value:
+
+$$
+\hat{y} = H\,x_{+4}, \qquad s^2 = H\,P_{+4}\,H^\top + R, \qquad \text{80\% range} = \hat{y} \pm 1.28\,s
+$$
+
+- **Why 80% and not 95%:** a 95% range is about 1.5 times as wide (1.96 instead of 1.28 standard deviations), so with
+  little data it says little to a user. 80% is
+  a common choice for forecasts shown to people (Prophet, a widely used forecasting library, uses it by default).
+  Whether the 80% is honest is measured, not assumed (coverage, below).
 - *R* (how noisy one session's 1RM estimate is) and *Q* (how fast the gain may change) are set on the made-up
   training histories, never on the test data.
 - The model is recalculated from the user's workouts when needed (milliseconds, plain numpy), so no extra model
