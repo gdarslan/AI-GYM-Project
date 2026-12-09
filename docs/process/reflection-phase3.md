@@ -41,7 +41,7 @@ and collects as little as possible:
 - passwords hashed with PBKDF2-SHA256, sessions that expire, accounts locked after 5 wrong passwords;
 - OpenPowerlifting names are public but still personal data, so they will be replaced by numbers on loading.
 
-**Impact on society and sustainability.** The possible good impact: people without a personal trainer get advice
+**Impact on society and sustainability.** The possible good impact: people without a personal trainer get advice 
 based on their own training, which can help them stay active longer and avoid overtraining. The possible harm:
 wrong advice that sounds sure of itself, and wrong calorie numbers that change what people eat. That is why calories
 are shown as an estimate, and why the coach is tested on known answers. On sustainability, I chose a small model
@@ -459,7 +459,9 @@ portfolio texts unless I ask for a part.
 ### 2026-12-09: This record (LO5, LO6)
 - **AI did:** drafted LO1 to LO6, this log and the reflection from my commit history and documents, following the
   official LO descriptions I gave.
-- **I decided:** what goes in; I rewrite it in my own words and fill in the personal parts.
+- **I decided:** what goes in, and the structure: per learning outcome, following its official description.
+- **I edited:** the text myself. I checked every fact against my project, rewrote parts in my own words and
+  filled in the personal parts.
 - **I learned:** **[fill in: what I changed after reading it, and why.]**
 
 ## Reflection
