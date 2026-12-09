@@ -60,7 +60,7 @@ Updated 2026-12-09.
 | 2 | Impact statement (TICT) | You, Claude checks | 2 of 11 sections done |
 | 3 | Data quality table linked to ISO/IEC 5259-2 (LO2) | Claude drafts, you check | Draft done ([data-quality.md](data-quality/data-quality.md)): all 23 characteristics, 15 measures, OpenPowerlifting measured. You check |
 | 4 | Let 1–2 people test the app (LO4) | You | Not started |
-| 5 | Phase 3 record: LO1 to LO6, reflection and AI-use log | Claude drafted on request, you finish | Draft done ([reflection-phase3.md](process/reflection-phase3.md)); 24 [fill in] parts left (incl. your level per LO) |
+| 5 | Phase 3 record: LO1 to LO6, reflection and AI-use log | Claude drafted on request, you finish | Shortened draft ([reflection-phase3.md](process/reflection-phase3.md)); [fill in] parts left: personal parts and the levels table |
 | 6 | Learning model | Claude builds, you learn how it works | Planned for 2026-12-10 |
 | 7 | Update the Phase 3 report | You | Not started |
 | 8 | GDPR and security gaps that can be fixed in the prototype: delete `logs/coach_log.jsonl`; make gender and height optional; anonymise the username in the audit log when an account is deleted; add the user's audit entries to the export | Claude | **Done 2026-12-09** ([gdpr.md](security-privacy/gdpr.md) section 9; privacy notice v1.2, 130 tests pass) |
