@@ -29,8 +29,8 @@ the `LICENSE.txt` in the OpenPowerlifting download.
 project, https://www.openpowerlifting.org. You may download a copy of the data at
 https://gitlab.com/openpowerlifting/opl-data. The data contains real lifters' names. They are personal data under
 the GDPR even though the data is public, so they are replaced by a number on loading and never shown in the app.
-OpenPowerlifting will train and test the learning model (`docs/learning-model/README.md`); its first data quality
-check is in `docs/data-quality.md`, section 5.
+OpenPowerlifting will train and test the learning model (`docs/ai-models/learning-model/README.md`); its first data quality
+check is in `docs/data-quality/data-quality.md`, section 5.
 
 ### Why ExerciseDB is not used
 
@@ -63,4 +63,4 @@ Run from the project root:
 | `free_exercise_db.csv` | free-exercise-db | 876 | The app's exercise library and muscle mapping for the progress analysis (primary and secondary muscles) |
 | `megagym_exercises.csv` | megaGym | 2,909 | Exercise descriptions in the app (190 library exercises with the same name) and backup muscle mapping |
 
-The cleaning choices are documented in `src/data_prep.py` and in `docs/sprint-notes/`.
+The cleaning choices are documented in `src/data_prep.py` and in `docs/data-quality/sprint-notes/`.

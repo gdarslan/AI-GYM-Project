@@ -50,7 +50,7 @@ every workout. The language model does not learn; it only explains these learned
   as it sees more sessions and end below four baselines that do not learn. I also check that its 80% range really
   contains the result about 80% of the time.
 
-Details: [the learning model, explained](learning-model-explained.md) and the [plan with the C4 diagram](../docs/learning-model/README.md).
+Details: [the learning model, explained](learning-model-explained.md) and the [plan with the C4 diagram](../docs/ai-models/learning-model/README.md).
 
 ## 4. Per learning outcome, in one sentence
 

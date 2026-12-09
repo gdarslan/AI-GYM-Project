@@ -13,7 +13,7 @@ Source of every number below: `notebooks/calorie_model_starter.ipynb` (sections 
 | Training data | Exercise + Calories (Kaggle, fmendes): 15,000 sessions, 1–30 minutes, 1–314 kcal. No licence, used locally only |
 | Split | 80/20 train/test, `random_state = 42` (3,000 test sessions) |
 | Outside test | Gym Members (Kaggle, Apache 2.0): 973 sessions, 30–120 minutes, 303–1,783 kcal; 258 Strength sessions |
-| Known problem | Both datasets look generated: calories barely depend on body weight (r = 0.04) and in Gym Members every workout type burns the same per hour. See `docs/sprint-notes/` |
+| Known problem | Both datasets look generated: calories barely depend on body weight (r = 0.04) and in Gym Members every workout type burns the same per hour. See `docs/data-quality/sprint-notes/` |
 
 ## Models and features
 

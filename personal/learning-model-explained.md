@@ -1,7 +1,7 @@
 # The learning model, explained
 
 How the planned learning model works, in plain words with small examples, so I can explain it without notes.
-The technical plan is in [docs/learning-model/README.md](../docs/learning-model/README.md).
+The technical plan is in [docs/ai-models/learning-model/README.md](../docs/ai-models/learning-model/README.md).
 
 ## Two different AI parts
 

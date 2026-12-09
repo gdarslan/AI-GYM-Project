@@ -188,7 +188,7 @@ are stronger, train more regularly, and are about two men for every woman. So th
 ## Build plan
 
 - [ ] `src/learning.py`: Kalman filter, prior per experience level, set filter and typo check, prediction with range, tests (3 h)
-- [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out, one row per lifter and date), split by lifter and stratified by sex; data quality measures from `docs/data-quality.md` section 5 (1.5 h)
+- [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out, one row per lifter and date), split by lifter and stratified by sex; data quality measures from `docs/data-quality/data-quality.md` section 5 (1.5 h)
 - [ ] Training: learn *Q* by maximum likelihood on the training lifters (1.5 h)
 - [ ] Notebook: walk-forward learning curve and coverage on the test lifters, four baselines, plus made-up users and my own training; results for early-career lifters, by sex and by age (50+); learned vs default *Q* on app-like data; written up as evidence (3 h)
 - [ ] Database and API: consent `consent_learning` (off by default), `GET /me/predictions`, export (1.5 h)
@@ -203,7 +203,7 @@ training or the notebook: the teacher's focus is the model and its testing.
 
 - Prior values (1%, 0.5%, 0.25% a week) and *R* for gym sessions: find a source. First data check: OpenPowerlifting
   lifters gain a median of only 0.24% a week between their 1st and 2nd competition (0.05% later), so 1% for
-  beginners may be too high, although gym beginners start earlier than competitors (`docs/data-quality.md`, section 5).
+  beginners may be too high, although gym beginners start earlier than competitors (`docs/data-quality/data-quality.md`, section 5).
 - Use the learned weekly gain to size the next-session weight step? A second step, only after the learning curve
   shows the model is reliable.
 - *Q* is learned from experienced competitive lifters: does it also fit beginners, who progress faster? Checked on
