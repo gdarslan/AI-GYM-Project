@@ -76,7 +76,8 @@ Not done yet: the meeting with Mara. Hans asked for the legal check twice, so it
 
 ### Figures
 
-Screenshots of the app were taken on 2026-12-09 with the current code, on a test database: the demo account (made-up user) and a test account. 
+Screenshots of the app were taken on 2026-12-09 with the current code: the demo account (made-up user, deleted at
+logout) and a test account that was deleted afterwards with *Delete my account*.
 
 ![Figure 1. Sign-up: the required consent for training data and the separate, optional consent for the AI coach. No name or e-mail.](figures/lo1-signup-consent.png)
 *Figure 1. Sign-up: the required consent for training data and the separate, optional consent for the AI coach. No name or e-mail.*
