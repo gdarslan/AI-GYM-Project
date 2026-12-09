@@ -135,9 +135,8 @@ OpenPowerlifting.
 
 **Real data: OpenPowerlifting.** Made-up users follow patterns I wrote myself, so a good score on them proves
 little (the same problem as the synthetic calorie data).
-[OpenPowerlifting](https://www.openpowerlifting.org/data) has millions of results from powerlifting competitions,
-released into the public domain (exact numbers and licence to be checked and noted in `data/README.md` on the
-download date).
+[OpenPowerlifting](https://www.openpowerlifting.org/data) has about 4.1 million results from 64,581 powerlifting competitions,
+released into the public domain (snapshot of 2026-12-05, licence checked and noted in `data/README.md`).
 Each competition gives a real, lifted 1RM for squat, bench press and deadlift, with the date: real strength
 histories with plateaus, slow-downs and long, irregular gaps.
 
@@ -158,7 +157,7 @@ histories with plateaus, slow-downs and long, irregular gaps.
   example a beginner, someone with deload weeks, and someone with typos (does the typo check work?).
 
 **Powerlifters are not the app's users: what we do about it.** The app is for ordinary gym-goers, and powerlifters
-are stronger, train more regularly, and are mostly men. So the data is used only for what does carry over:
+are stronger, train more regularly, and are about two men for every woman. So the data is used only for what does carry over:
 
 - **Only the general shape of progress comes from it** (*Q*: fast gains at first, slowing down, plateaus). Each
   user's own level and weekly gain are never taken from powerlifters: they are learned online from that user's
@@ -202,7 +201,9 @@ training or the notebook: the teacher's focus is the model and its testing.
 
 ## Open questions
 
-- Prior values (1%, 0.5%, 0.25% a week) and *R* for gym sessions: find a source.
+- Prior values (1%, 0.5%, 0.25% a week) and *R* for gym sessions: find a source. First data check: OpenPowerlifting
+  lifters gain a median of only 0.24% a week between their 1st and 2nd competition (0.05% later), so 1% for
+  beginners may be too high, although gym beginners start earlier than competitors (`docs/data-quality.md`, section 5).
 - Use the learned weekly gain to size the next-session weight step? A second step, only after the learning curve
   shows the model is reliable.
 - *Q* is learned from experienced competitive lifters: does it also fit beginners, who progress faster? Checked on
