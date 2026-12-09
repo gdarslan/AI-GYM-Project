@@ -94,4 +94,4 @@ code choose the target for the exercise named in the question so the model canno
 The coach never receives gender, age, height or weight (data minimisation, tested in `tests/test_api.py`), so it
 cannot treat users differently on those directly. What can differ is how well it handles different *training
 patterns* and *goals*: compare the scores per persona, for example the beginner and the 52-year-old cardio user
-against the intermediate strength users. The calorie model's bias by gender and age is in `docs/model_card.md`.
+against the intermediate strength users. The calorie model's bias by gender and age is in `docs/model-card-calories.md`.

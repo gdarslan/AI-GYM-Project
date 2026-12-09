@@ -6,6 +6,8 @@ A gym-tracking app with a personalised AI coach. Users log workouts; the app cal
 (volume per muscle group, neglected muscles, strength trends), and the AI coach explains it in answer to their
 questions. A separate experiment tests whether a trained model predicts calories better than the MET formula.
 
+![Architecture of the app](docs/architecture.svg)
+
 ## Project structure
 
 ```
@@ -40,10 +42,15 @@ GYM Project Code/
 ├── notebooks/                 Experiments: calorie model and coach feasibility test
 │   └── results/                 Their output tables
 ├── docs/                      DOCUMENTATION
-│   ├── architecture.drawio      Architecture diagram (open with draw.io)
+│   ├── README.md                Project guide: evidence per learning outcome, what is still open
+│   ├── architecture.svg         Architecture diagram (editable: architecture.drawio)
+│   ├── decisions.md             Decision log: main choices, when and why
+│   ├── data-quality.md          Data quality assessment, linked to ISO/IEC 5259-2
 │   ├── formulas.md              Every formula, with its source
-│   ├── model_card.md            The calorie experiment and why the app uses MET
+│   ├── model-card-coach.md      The AI coach: what it gets, scores, limitations
+│   ├── model-card-calories.md   The calorie experiment and why the app uses MET
 │   ├── database_schema.md       All tables and columns
+│   ├── learning-model/          Plan for the learning model (not built yet)
 │   ├── reports/                 Project reports (Word)
 │   └── sprint-notes/            Sprint and data notes (Word)
 │

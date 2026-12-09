@@ -189,7 +189,7 @@ are stronger, train more regularly, and are mostly men. So the data is used only
 ## Build plan
 
 - [ ] `src/learning.py`: Kalman filter, prior per experience level, set filter and typo check, prediction with range, tests (3 h)
-- [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out), split by lifter (1.5 h)
+- [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out, one row per lifter and date), split by lifter and stratified by sex; data quality measures from `docs/data-quality.md` section 5 (1.5 h)
 - [ ] Training: learn *Q* by maximum likelihood on the training lifters (1.5 h)
 - [ ] Notebook: walk-forward learning curve and coverage on the test lifters, four baselines, plus made-up users and my own training; results for early-career lifters, by sex and by age (50+); learned vs default *Q* on app-like data; written up as evidence (3 h)
 - [ ] Database and API: consent `consent_learning` (off by default), `GET /me/predictions`, export (1.5 h)
