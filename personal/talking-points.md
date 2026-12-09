@@ -57,8 +57,9 @@ Details: [the learning model, explained](learning-model-explained.md) and the [p
 - **LO1 (responsible AI):** "I am writing an impact statement with the TICT categories. Examples are the 50+ rule
   (safety versus treating people differently by age) and the injury field, which does not diagnose and keeps the
   injury away from the AI."
-- **LO2 (data quality):** "I checked my datasets for licences, missing values and signs of synthetic data, and I
-  am linking these checks to ISO/IEC 5259-2."
+- **LO2 (data quality):** "I assessed all my datasets with the ISO/IEC 5259-2 data quality model: a model per ML task, 15
+  measures with targets, and a first check of the OpenPowerlifting data. It showed, for example, that the calorie
+  data is clean but not credible, and that 12.7% of the powerlifting rows are the same lifter twice on one day."
 - **LO3 (develop and validate AI):** "I measure the coach with 26 questions and a scoring rubric, and improved it
   from prompt v1 to v4. The learning model is online, Bayesian machine learning for time-series forecasting: a
   Kalman filter that learns per user. I validate it with a walk-forward test: a learning curve against four

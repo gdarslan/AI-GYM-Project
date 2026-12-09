@@ -12,6 +12,7 @@ data/processed/*
 # App database: holds users' workout data, never committed
 data/*.db
 data/backups/
+archive/*.db
 
 # Coach question/answer log (evaluation evidence, contains training data)
 logs/

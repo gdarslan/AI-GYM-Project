@@ -44,7 +44,7 @@ Updated 2026-12-09.
 |---|---|---|---|
 | 1 | Agreement check: score 10 coach answers yourself (`evaluation/agreement_check.csv`) | You | 5 of 10 done |
 | 2 | Impact statement (TICT) | You, Claude checks | 2 of 11 sections done |
-| 3 | Data quality table linked to ISO/IEC 5259-2 (LO2) | Claude drafts, you check | Draft done ([data-quality.md](data-quality.md)), you check |
+| 3 | Data quality table linked to ISO/IEC 5259-2 (LO2) | Claude drafts, you check | Draft done ([data-quality.md](data-quality.md)): all 23 characteristics, 15 measures, OpenPowerlifting measured. You check |
 | 4 | Let 1–2 people test the app (LO4) | You | Not started |
 | 5 | Reflection and AI-use log (LO5, LO6) | You | Not started |
 | 6 | Learning model | Claude builds, you learn how it works | Planned for 2026-12-10 |

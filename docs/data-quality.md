@@ -31,7 +31,7 @@ Part 2: Data quality measures*.
 | megaGym (Kaggle) | 2,918 exercises (2,909 after cleaning) | Exercise descriptions and backup muscle mapping | Collection, preparation, use |
 | `data/activities.csv` (own) | 12 classes with Compendium MET values | Calorie estimate for classes | Collection (source per value), use |
 | App data (own) | Users' logged workouts and sets | Progress analysis, AI coach, learning model | Collection (input checks), use, deletion |
-| OpenPowerlifting (planned) | Real competition results | Training and testing the learning model | Collection, preparation, training, evaluation ([section 5](#5-openpowerlifting-planned-assessment)) |
+| OpenPowerlifting (downloaded 2026-12-09) | 4.1 million real competition results, public domain | Training and testing the learning model | Collection, preparation, training, evaluation ([section 5](#5-openpowerlifting-first-assessment)) |
 
 Where each stage is checked:
 
@@ -141,7 +141,7 @@ All 23 characteristics of the standard, with what was found and done. "—" mean
 |---|---|---|
 | **6.4.1 Availability** | Data can be retrieved by authorised users and applications | Local SQLite; the AI coach runs locally too (Ollama). Without the language model the app still works, only the coach is off. Users see only their own data |
 | **6.4.2 Portability** | Data can be moved to another system and keep its quality | Full export as JSON (`GET /me/export`, GDPR right to data portability). Processed files are plain CSV |
-| **6.4.3 Recoverability** | Data keeps its quality after a failure | Old database copies in `data/backups/`; processed files can always be rebuilt from raw |
+| **6.4.3 Recoverability** | Data keeps its quality after a failure | Processed files can always be rebuilt from raw. The app database has no automatic backup yet: a limitation, acceptable for a local prototype without real users |
 
 ### 6.5 Additional data quality characteristics (for analytics and ML)
 
@@ -151,13 +151,13 @@ All 23 characteristics of the standard, with what was found and done. "—" mean
 | **6.5.2 Balance** | Groups are evenly represented | Gender balanced (M8). Exercise levels and muscles are not (M9); cardio has 14 exercises against 584 strength | Suggestions mix levels. 12 classes added in `activities.csv`. The neglected-muscle check works per muscle, so a small group is not overlooked |
 | **6.5.3 Diversity** | The data covers the range of people and situations | Ages 20–79 and sessions of 1–30 minutes in the calorie data (M10) | A reason the calorie model is not used in the app |
 | **6.5.4 Effectiveness** | The data is fit to reach the goal of the ML task | R² 0.998 on the calorie data, not realistic for real energy use; on Gym Members every model does worse than predicting the average (negative R²) | The calorie model stays an experiment (`docs/model-card-calories.md`) |
-| **6.5.5 Identifiability** | Data can identify a person | The app asks no name or e-mail, only a username. `User_ID` in the calorie data is used only for joining. The coach gets no personal fields (M15) and never the injured areas | See [section 5](#5-openpowerlifting-planned-assessment) for the names in OpenPowerlifting |
+| **6.5.5 Identifiability** | Data can identify a person | The app asks no name or e-mail, only a username. `User_ID` in the calorie data is used only for joining. The coach gets no personal fields (M15) and never the injured areas | See [section 5](#5-openpowerlifting-first-assessment) for the names in OpenPowerlifting |
 | **6.5.6 Relevance** | Only data that helps the task is used | Heart rate needs a sensor; body temperature does not exist in Gym Members | An "app-only" model without both. The coach gets no personal fields and at most 8 next-session targets. Planned (prompt v5): learned predictions only for the exercise asked about, because more numbers made it invent more (prompt v3) |
 | **6.5.7 Representativeness** | The data looks like the people the app is for | The two calorie datasets barely overlap (M11) | Gym Members results reported as an extrapolation test, not as real accuracy |
 | **6.5.8 Similarity** | Duplicate or near-identical records | 9 exact duplicates in megaGym (M12). Calorie data: 1 row equal to another once `User_ID` is ignored | megaGym duplicates dropped; the calorie row kept (with few values per column, a coincidence) |
 | **6.5.9 Timeliness** | Data is available in time for its use | Progress, targets and coach context are recalculated on every request, so a logged workout counts at once | — |
 
-## 5. OpenPowerlifting: planned assessment
+## 5. OpenPowerlifting: first assessment
 
 [OpenPowerlifting](https://www.openpowerlifting.org/data) will be the training and test data of the learning
 model (task D, see `docs/learning-model/README.md`). It has one row per lifter per competition, with:
@@ -166,34 +166,46 @@ model (task D, see `docs/learning-model/README.md`). It has one row per lifter p
 - the best squat, bench press and deadlift
 - sex, age (when known) and body weight
 
-This assessment is done when the data is downloaded, and the results are added to the measures table. Column names
-follow the dataset's own documentation and are to be confirmed on download.
+**Snapshot:** `openpowerlifting-2026-12-05-80016dd6.csv`, downloaded 2026-12-09.
 
-| Characteristic | Risk in this data | Measure | Target | Action if not met |
-|---|---|---|---|---|
-| **6.2.1 Accuracy** | Failed lifts are stored as negative numbers; disqualified (DQ, DD) and no-show (NS) entries have no valid result | X = valid results / all results of the chosen lifts | 1.00 after cleaning | Rows left out, counted in the report |
-| **6.2.2 Completeness** | Age and body weight are often empty; a lifter may miss one lift | X = 1 − empty / expected, for date, sex, the chosen lift; reported separately for age | 1.00 for date, sex and lift; age reported | Without age, the lifter is left out of the age check only |
-| **6.2.3 Consistency** | Different equipment (raw, single-ply...) and events (full power or bench only) are not comparable | X = rows in the chosen category (raw, full power) / rows used | 1.00 | Other categories left out |
-| **6.2.4 Credibility** | Results are entered by volunteers from federation results | Share of competitions with a source link to the official results | Report | Stated as a limitation |
-| **6.2.5 Currentness** | The data is updated regularly | Snapshot date and data version recorded | Recorded | — |
-| **6.3.2 Compliance** | Licence; **names of real people are personal data under GDPR even when public** | Licence checked and written in `data/README.md`; names removed (below) | Both done before use | Not used until checked; GDPR side discussed with Mara |
-| **6.3.5 Traceability** | A new download gives different data | The download date and file are recorded; cleaning is code in `src/data_prep.py` | Rebuild gives the same files | — |
-| **6.5.2 Balance** | Mostly men | X = women / men among the lifters used; the train/test split is stratified by sex | Reported; same share in train and test | Results reported for women and men separately |
-| **6.5.3 Diversity** | Few older lifters and few lifters at the very start | Share of lifters aged 50+; share of results from a lifter's first two years | Reported | Results reported separately for these groups |
-| **6.5.5 Identifiability** | Each row carries the lifter's name | X = rows with a name after loading | 0 | Names replaced by a number on loading |
-| **6.5.6 Relevance** | Many columns are not needed (federation, meet town, scores) | Only date, sex, age, body weight, the chosen lifts and the lifter number are kept | — | Data minimisation |
-| **6.5.7 Representativeness** | Powerlifters are not the app's users: stronger, more regular, competition 1RM instead of an estimate | Learned *Q* compared with a default *Q* on app-like data | The learned one at least as good | The app uses the default, and this is reported |
-| **6.5.8 Similarity** | The same lifter can appear twice at one competition (two divisions); two people can share a name; the same lifter in training and test leaks information | X = duplicate lifter-date rows / rows; X = lifters in both training and test / lifters | 0; 0 | Keep one row per lifter and date; split by lifter, not by row |
+- **Size:** 4,086,070 results of 1,023,529 lifters at 64,581 competitions, from 1964 to 2026.
+- **Measured on:** the raw file, before any cleaning, with a check script (not yet part of the app).
+- **"Raw full power":** the category used below, meaning equipment `Raw` and event `SBD` (squat, bench press and
+  deadlift).
+- **Not done yet:** the steps marked *to do* happen in the cleaning code.
+
+| Characteristic | Risk in this data | Measure | Result (raw file) | Target | Action |
+|---|---|---|---|---|---|
+| **6.2.1 Accuracy** | Failed lifts are negative numbers; disqualified (DQ, DD) and no-show (NS) entries have no valid result | X = valid results / all raw full-power results | 0.959 (6.7% of all rows are DQ, DD or NS; 0.1% failed best lifts per lift) | 1.00 after cleaning | Invalid rows left out and counted (*to do*) |
+| **6.2.2 Completeness** | A lift, the age or the body weight can be empty | X = 1 − empty / expected, in the raw full-power rows | Squat 0.98, bench 0.98, deadlift 0.98, body weight 1.00, sex 1.00, date 1.00; age 0.86 (known for 92% of the lifters used) | 1.00 for date, sex and lifts after cleaning; age reported | Rows without all three lifts left out; without age, a lifter is only left out of the age check |
+| **6.2.3 Consistency** | Different equipment and events are not comparable | X = rows in the chosen category / all rows | 0.30 (1,216,351 raw full-power rows; Raw is 48% of all rows, full power 72%) | Only this category used | Other categories left out |
+| **6.2.4 Credibility** | Results are entered by volunteers from federation results | X = results from sanctioned competitions / all results | 0.997 (76% also in drug-tested categories) | Report | High; volunteer entry stated as a limitation |
+| **6.2.5 Currentness** | The data is updated regularly | Snapshot date recorded | 2026-12-05, latest competition 2026-11-30 | Recorded | — |
+| **6.3.2 Compliance** | Licence; **names of real people are personal data under GDPR even when public** | Licence read in `LICENSE.txt` | Public domain (all copyright waived; attribution asked, not required) | Licence allows the use | Attribution added in `data/README.md`. Names removed on loading (*to do*); GDPR side discussed with Mara |
+| **6.3.5 Traceability** | A new download gives different data | Snapshot file name, date and source recorded | Recorded in `data/README.md` | Rebuild gives the same files | Cleaning as code in `src/data_prep.py` (*to do*) |
+| **6.5.2 Balance** | Fewer women | X = women / men among the lifters used | 0.53 (20,644 women, 39,066 men, 5 Mx) | Reported; same share in train and test | Split stratified by sex; results for women and men separately (*to do*) |
+| **6.5.3 Diversity** | Few older lifters and few beginners | Share of lifters ever aged 50+; share of results in a lifter's first two years | 0.099 (5,932 lifters aged 50+); 0.52 of the results | Reported | Both groups reported separately (*to do*) |
+| **6.5.4 Effectiveness** | The data must show the pattern the model has to learn: a gain that changes over time | Median squat change from one competition to the next, and the share that went down | +6.2% at the 2nd competition, +3.2% at the 4th, +1.4% at the 10th; went down 14% → 23% → 34% of the time | The pattern is visible | It is: gains slow down and plateaus become common, which a straight line cannot follow (supports the Kalman filter) |
+| **6.5.5 Identifiability** | Every row carries the lifter's name | X = rows with a name after loading | Not loaded yet | 0 | Names replaced by a number on loading (*to do*) |
+| **6.5.6 Relevance** | Many columns are not needed (attempts, federation, meet town, scores) | Columns kept / columns in the file | Plan: 7 of 42 (date, sex, age, body weight, the three best lifts) plus a lifter number | — | Data minimisation |
+| **6.5.7 Representativeness** | Powerlifters are not the app's users | Time between results; country of the lifters used; progress rate | **Median 168 days between competitions** (10% under 7 weeks, 10% over 69 weeks) against weekly sessions in the app. USA 45%, Canada 7%, England 5%. **Median gain only 0.24% a week** between the 1st and 2nd competition, falling to 0.05% | Reported | The learned *Q* is compared with a default *Q* on app-like data. The plan's prior of 1% a week for beginners is about 4× the fastest median here, so the priors are reconsidered. The USA skew is stated as a limitation |
+| **6.5.8 Similarity** | The same lifter twice at one competition (two divisions); two people under one name; the same lifter in training and test | X = rows with the same lifter and date / rows; X = lifters in both training and test / lifters | **0.127** (147,763 rows); split not made yet | 0; 0 | Keep one row per lifter and date (the best). Split by lifter (*to do*). Two people who share a name are only told apart (`#1`, `#2`) when the database knows it; otherwise their results merge and look like a sudden jump, which the 25% jump check flags |
+
+After cleaning and the filter of at least 5 competitions, **59,715 lifters with 472,065 results** remain
+(median 7 competitions per lifter).
 
 ## 6. Main findings
 
 1. **Clean but not credible.** The calorie data has no missing or impossible values (M1, M3), but fails the
    plausibility and credibility measures (M4, M7) and is treated as synthetic. This is why the app uses a formula
    from the literature instead of the trained model.
-2. **Not representative.** The two calorie datasets barely overlap (M11). The planned OpenPowerlifting data comes
-   from a different group than the app's users; [section 5](#5-openpowerlifting-planned-assessment) shows how this
-   is measured and handled.
-3. **Traceable and compliant.** Every processed file can be rebuilt byte for byte (M13), data whose licence does not
+2. **Not representative.** The two calorie datasets barely overlap (M11).
+3. **OpenPowerlifting: real and credible, but a different group.** It is public domain, 99.7% from sanctioned
+   competitions, and shows the pattern the learning model must learn: gains that slow down and plateaus
+   ([section 5](#5-openpowerlifting-first-assessment)). But the lifters compete about every 24 weeks, gain far less
+   per week than the plan's priors assume, and 45% are from the USA. And 12.7% of the rows are the same lifter twice
+   on one day, so the cleaning step is needed.
+4. **Traceable and compliant.** Every processed file can be rebuilt byte for byte (M13), data whose licence does not
    allow it is never shared (M14b), and the AI coach never gets personal fields (M15).
 
 ## 7. Limitations of this assessment
@@ -202,7 +214,8 @@ follow the dataset's own documentation and are to be confirmed on download.
   target has a reason; some are judgement calls and are marked as such.
 - **App data:** there are no real users yet, so the app's checks prevent bad input but have not measured real data.
 - **Accessibility (6.3.1):** not assessed.
-- **OpenPowerlifting:** planned, not measured. The results follow after the download.
+- **OpenPowerlifting:** measured on the raw file. The cleaning steps marked *to do* and the train/test split are
+  not done yet; their results follow when the learning model is built.
 
 ## References
 
