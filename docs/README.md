@@ -45,8 +45,8 @@ Updated 2026-12-09.
 | **LO1** Responsible AI for Society | [Impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR); privacy and security in the [README](../README.md#run-the-app); [AI coach model card](ai-models/model-card-coach.md) (what the AI never gets, bias); injury field and the 50+ rule in the [decision log](process/decisions.md); bias check in the [calorie model card](ai-models/model-card-calories.md#bias-check-test-set-app-only-random-forest-vs-met-formula) | Finish the impact statement; check legal and privacy points with Mara |
 | **LO2** Data and Knowledge Stewardship | [Data quality assessment](data-quality/data-quality.md) (ISO/IEC 5259-2); [data README](../data/README.md) (sources, licences); [sprint notes](data-quality/sprint-notes/); cleaning in `src/data_prep.py`, reproducible build tested in `tests/test_build_processed.py`; [formulas with sources](app-design/formulas.md) | Check the data quality draft; align it with the full standard if the school gives access |
 | **LO3** Model Interaction and Adaptation | [Coach evaluation](../evaluation/README.md) (prompt v1 → v4); [AI coach model card](ai-models/model-card-coach.md); [feasibility notebook](../notebooks/coach_feasibility.ipynb); [calorie experiment](ai-models/model-card-calories.md); [learning model plan](ai-models/learning-model/README.md) | Finish the agreement check; build and test the learning model |
-| **LO4** Professional Standards | 127 automated tests; [decision log](process/decisions.md); model cards; versioned prompts; git history; [Phase 3 record](process/reflection-phase3.md#lo4-professional-standards) | Let 1–2 people test the app and write down what they did and what changed |
-| **LO5, LO6** (reflection, AI-use log) | [Phase 3 record](process/reflection-phase3.md) (draft); [decision log](process/decisions.md); AI use in the [Phase 3 report](process/reports/) | Fill in the [fill in] parts and rewrite in your own words |
+| **LO4** Professional Standard | 127 automated tests; [decision log](process/decisions.md); model cards; versioned prompts; git history; [Phase 3 record](process/reflection-phase3.md#lo4-professional-standard) | Let 1–2 people test the app and write down what they did and what changed |
+| **LO5** Personal Leadership, **LO6** AI-Augmented Learning | [Phase 3 record](process/reflection-phase3.md) (draft); [decision log](process/decisions.md); AI use in the [Phase 3 report](process/reports/) | Fill in the [fill in] parts and rewrite in your own words |
 
 ## Still open
 
@@ -56,6 +56,6 @@ Updated 2026-12-09.
 | 2 | Impact statement (TICT) | You, Claude checks | 2 of 11 sections done |
 | 3 | Data quality table linked to ISO/IEC 5259-2 (LO2) | Claude drafts, you check | Draft done ([data-quality.md](data-quality/data-quality.md)): all 23 characteristics, 15 measures, OpenPowerlifting measured. You check |
 | 4 | Let 1–2 people test the app (LO4) | You | Not started |
-| 5 | Phase 3 record: LO1 to LO6, reflection and AI-use log | Claude drafted on request, you finish | Draft done ([reflection-phase3.md](process/reflection-phase3.md)); 7 [fill in] parts left |
+| 5 | Phase 3 record: LO1 to LO6, reflection and AI-use log | Claude drafted on request, you finish | Draft done ([reflection-phase3.md](process/reflection-phase3.md)); 24 [fill in] parts left (incl. your level per LO) |
 | 6 | Learning model | Claude builds, you learn how it works | Planned for 2026-12-10 |
 | 7 | Update the Phase 3 report | You | Not started |

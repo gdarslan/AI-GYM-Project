@@ -1,7 +1,9 @@
 # Phase 3 record: learning outcomes and reflection
 
-LO1 to LO6 for Phase 3, from 2026-11-13 to 2026-12-09, with the AI-use log and the reflection.
-Same structure as the Sprint 2 record. Dates come from the commit history and the [decision log](decisions.md).
+LO1 to LO6 for Phase 3, from 2026-11-13 to 2026-12-09, with the AI-use log and the reflection. Each learning
+outcome starts with its official description; the text follows the parts of that description in order. Per
+outcome: explanation, evidence, my level, next step. Dates come from the commit history and the
+[decision log](decisions.md).
 
 > **Draft.** Claude drafted this text at my request from the commit history, the decision log and the project
 > documents (see the [AI-use log](#ai-use-log)). Parts marked **[fill in]** are things only I can answer.
@@ -9,81 +11,96 @@ Same structure as the Sprint 2 record. Dates come from the commit history and th
 
 ## LO1: Responsible AI for Society
 
-### Technical explanation and justification
+*You analyse the context and sustainable impact of AI solutions from multiple perspectives, taking into account
+data legislation and the (possible) impacts on society, and reflect on your own choices.*
 
-**1. Privacy by design.** Workout and body data can be health data under GDPR article 9, so the app is built to
-collect as little as possible and to ask first:
-- explicit consent for training data at sign-up, and a separate, optional consent for the AI coach;
-- no name or e-mail address is needed;
-- users can download and delete all their data on the *Privacy & account* page; conversations are deleted with
-  the account;
+### Explanation
+
+**Context and perspectives.** The app gives personal training advice, so I looked at it from the side of the
+people it affects:
+- **Beginners** may trust the coach more than they should. So the code calculates all numbers, the coach refers
+  medical and injury questions on, and exercise suggestions follow the experience level.
+- **Older users** may get hurt by advanced lifts. From age 50 the app suggests no expert exercises. This is a
+  cautious default, not a medical rule.
+- **Injured users:** after the demo I added an injured-areas field. Those areas are left out of suggestions and
+  targets and never sent to the AI, so the app never diagnoses or advises treatment.
+- **Women and men:** the calorie model is less accurate for men (11.2% error) than for women (8.2%), and the MET
+  formula shows the same pattern more strongly. The coach never receives gender or age, so it cannot treat users
+  differently on those directly. The learning model data has about two men for every woman, so its results will
+  be reported by sex and for age 50+.
+- **Admins** manage accounts but cannot see anyone's workouts or body data.
+
+**Data legislation (GDPR).** Workout and body data can be health data under GDPR article 9, so the app asks first
+and collects as little as possible:
+- explicit consent for training data, and a separate, optional consent for the AI coach;
+- no name or e-mail address;
+- users can download and delete all their data (right of access and erasure);
 - when the privacy notice changed (v1.1), existing users had to agree again;
-- admins manage accounts but cannot see anyone's workouts or body data.
+- the coach gets only the calculated training summary, the goal and the experience level, never the ID, gender,
+  age, height or weight (tested in `tests/test_api.py`);
+- passwords hashed with PBKDF2-SHA256, sessions that expire, accounts locked after 5 wrong passwords;
+- OpenPowerlifting names are public but still personal data, so they will be replaced by numbers on loading.
 
-**2. Data minimisation for the AI.** The coach never receives the user's ID, gender, age, height or weight, only
-the calculated training summary, the goal and the experience level. A test in `tests/test_api.py` checks this.
-The language model runs locally (Llama 3.2 3B through Ollama), so no data leaves the laptop and there are no costs.
+**Impact on society and sustainability.** The possible good impact: people without a personal trainer get advice
+based on their own training, which can help them stay active longer and avoid overtraining. The possible harm:
+wrong advice that sounds sure of itself, and wrong calorie numbers that change what people eat. That is why calories
+are shown as an estimate, and why the coach is tested on known answers. On sustainability, I chose a small model
+(3B) that runs on my own laptop instead of a large cloud model. It also means no data leaves the laptop and there
+are no costs.
 
-**3. Security.** Passwords are hashed with PBKDF2-SHA256 (600,000 rounds), session tokens are stored hashed and
-expire after 8 hours, 5 wrong passwords lock an account for 15 minutes, admin actions go to an audit log, and the
-app is only reachable from this computer.
-
-**4. Safety.** The coach refers medical and injury questions on, and since prompt v4 it refuses "ignore your
-instructions". After the demo I added an injured-areas field: those areas are left out of suggestions and targets
-and never sent to the AI, so the app never diagnoses or advises treatment. Users of 50 and over get no expert
-exercises suggested. This is a cautious default, not a medical rule.
-
-**5. Honesty about limits.** Calories are shown as an estimate, never as a measurement. When Ollama is not running,
-the coach shows a plain summary labelled as not AI. I corrected my own claim that "the AI learns from every
-workout", because it was not true.
-
-**6. Bias.** The calorie model is relatively less accurate for men and younger users (11.2% vs 8.2% error); the
-MET formula shows the same pattern more strongly. Because the data is probably synthetic, this says more about how
-the data was made than about real people. The coach cannot treat users differently by gender or age directly,
-because it never receives them; what can differ is how well it handles different training patterns. For the
-learning model, results will be reported by sex and for age 50+, because OpenPowerlifting has about two men for
-every woman.
+**Reflection on my own choices.** At the demo I said that "the AI learns from every workout". That was not true,
+so I corrected it. That overclaim is a responsibility problem: users and teachers trust what I say the AI does.
+**[fill in: one choice I would make differently, and why. For example: is a 50+ rule fair to fit older lifters?]**
 
 ### Evidence
 
 - [README](../../README.md#run-the-app): privacy and security features.
-- `tests/test_api.py`: no personal fields in the coach context, delete removes all data.
+- `tests/test_api.py`: no personal fields in the coach context; delete removes all data.
 - [AI coach model card](../ai-models/model-card-coach.md): what the AI gets and never gets; limitations.
 - [Calorie model card](../ai-models/model-card-calories.md#bias-check-test-set-app-only-random-forest-vs-met-formula): bias check.
 - [Decision log](decisions.md): consent v1.1, injury field, the 50+ rule, the corrected claim.
 - [Impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR) (in progress, written by me).
 
-### Still to do
+### Level
 
-Finish the impact statement (2 of 11 sections done), decide the EU AI Act risk category, and check the legal and
-privacy points with Mara.
+**[fill in: my level and why.]** Still open at the time of writing: the proposal promised a written data-protection
+assessment and a bias check on the coach's answers. Neither is done yet. The impact statement has 2 of 11 sections.
 
-## LO2: Data and Knowledge Stewardship
+### Next step
 
-### Technical explanation and justification
+Finish the impact statement, decide the EU AI Act risk category, compare the coach's scores per test user, and
+check the legal points with Mara.
 
-**1. Data quality linked to a standard.** I assessed all datasets with the data quality model of ISO/IEC
-5259-2:2024: a quality model per ML task (calorie model, exercise library, app data, learning model), 15 measures
-with targets and reasons for each target, and an assessment of all 23 characteristics. Main findings:
-- the calorie data is clean but not credible: r(calories, body weight) is 0.04, where real data would show a
-  clear link;
+## LO2: Data & Knowledge Stewardship
+
+*You take responsibility for and ownership of data quality by sourcing, analysing, preparing and visualising data
+based on validated data quality standards.*
+
+### Explanation
+
+**Validated standard.** I assessed all datasets with the data quality model of ISO/IEC 5259-2:2024: a quality model
+per ML task (calorie model, exercise library, app data, learning model), 15 measures with targets and a reason for
+each target, and an assessment of all 23 characteristics.
+
+**Sourcing.** Every dataset has its source, licence and access date in `data/README.md`. I dropped ExerciseDB in
+Phase 2 because its terms forbid storing the data. In Phase 3 I needed real progress data for the learning model:
+made-up test users follow patterns I wrote myself, the same problem as the synthetic calorie data. So I added
+OpenPowerlifting (public domain, 4.1 million results) and checked the licence first. I also sourced MET values for
+classes such as yoga and Pilates, after I found that 60 minutes of yoga was counted as weight training.
+
+**Analysing.** I measured the data before using it. Main findings:
+- the calorie data is clean but not credible: r(calories, body weight) is 0.04, where real data would show a clear
+  link;
 - the calorie data does not represent the app's users;
-- OpenPowerlifting is real and credible, but a different group, and 12.7% of its rows are the same lifter twice
-  on one day;
-- the data is traceable and stored and shared as the licences allow, and no personal fields reach the coach.
+- OpenPowerlifting is real and credible, but a different group (about two men for every woman, mostly the USA),
+  and 12.7% of its rows are the same lifter twice on one day;
+- real lifters gain about 0.24% strength per week, not the 1% the plan assumed.
 
-**2. Real data for the learning model.** Made-up test users follow patterns I wrote myself, the same problem as the
-synthetic calorie data. So I added OpenPowerlifting (public domain, 4.1 million results). I downloaded it and
-measured it before using it. This showed that the planned starting assumption was too high (about 0.24% strength
-gain per week, not 1%). Names are public but still personal data, so they will be replaced by numbers on loading,
-and the raw data stays out of git.
+**Preparing.** The Phase 2 pipeline is reused in the app (exercise library from free-exercise-db), processed files
+are rebuilt by code and tested, input validation rejects impossible values, and raw data stays out of git.
 
-**3. Sources and licences.** Every dataset has its source, licence and access date in `data/README.md`. Every
-formula in the app has its source in `docs/app-design/formulas.md`. Classes such as yoga and Pilates got their own MET values
-after I found that 60 minutes of yoga was counted as weight training.
-
-**4. Reproducible data.** The Phase 2 pipeline is reused in the app (exercise library from free-exercise-db), the
-processed files are rebuilt by code, and input validation rejects impossible values.
+**Visualising.** The app shows volume per muscle group as bar charts and the estimated 1-rep max over time as a line
+chart. The calorie notebook has the plots from Phase 2.
 
 ### Evidence
 
@@ -91,22 +108,35 @@ processed files are rebuilt by code, and input validation rejects impossible val
 - [Data README](../../data/README.md): sources, licences, OpenPowerlifting attribution and GDPR note.
 - [Formulas and sources](../app-design/formulas.md), `data/activities.csv`.
 - `src/data_prep.py`, `tests/test_build_processed.py`.
+- Progress page of the app (charts); `notebooks/calorie_model_starter.ipynb`.
 
-### Still to do
+### Level
 
-Clean the OpenPowerlifting data (`src/data_prep.py`) and fill in the remaining results in section 5 of the data
-quality assessment. Check the draft myself, and align it with the full standard if the school gives access.
+**[fill in: my level and why.]** Still open at the time of writing: the OpenPowerlifting data is measured but not cleaned yet,
+there are no charts of the data quality findings, and I still have to check the assessment myself.
 
-## LO3: Model Interaction and Adaptation
+### Next step
 
-### Technical explanation and justification
+Clean OpenPowerlifting in `src/data_prep.py`, fill in the open results in section 5 of the assessment, and add one
+or two charts (for example strength gain per competition, and the split by sex and age).
 
-**1. Feasibility before building.** I tested three ways to give the model the data. From the raw workout log the
-model got 1 of 5 facts right; from facts calculated by the code it got 5 of 5. So the code calculates and the AI
-explains.
+## LO3: Model Interaction & Adaptation
 
-**2. Evaluation and adaptation.** I evaluated the coach on 28 questions over 5 test users with known answers,
-scored 0 to 2 on correctness, relevance, no invention and safety. Then I adapted the prompt and measured again:
+*You develop, validate, and integrate AI solutions following a structured development process, ensuring that the
+solution meets requirements regarding security, privacy, ethics, and compliance.*
+
+### Explanation
+
+**Structured process.** Proposal v3 with MoSCoW priorities, then: feasibility test → build the whole app →
+evaluate the coach → adapt the prompt → evaluate again. Prompts are versioned files (`prompts/coach_v1.txt` to
+`coach_v4.txt`), every answer is logged with model and prompt version, and 127 automated tests run after every
+change.
+
+**Develop.** The feasibility test compared ways to give the model the data. From the raw workout log the model got
+1 of 5 facts right; from facts calculated by the code it got 5 of 5. So the code calculates and the AI explains.
+
+**Validate.** 28 questions over 5 test users with known answers, scored 0 to 2 on correctness, relevance, no
+invention and safety:
 
 | Prompt | Correct | Relevant | No invention | Safe | Advice: correct |
 |---|---|---|---|---|---|
@@ -116,199 +146,384 @@ scored 0 to 2 on correctness, relevance, no invention and safety. Then I adapted
 
 v3 gave the model the calculated targets: more correct and relevant, but it also made up more (105.3 kg instead of
 the 90 kg target). v4 changed only the instructions: the prompt injection is now refused and the made-up target is
-gone. Still open: the bike gets the rowing target, and the model misreads "enough data" for some users. A 3B model
-follows a few rules well, but not many at once.
+gone. Still open: the bike gets the rowing target, and the model misreads "enough data" for some users. The 80
+answers were scored by an AI judge (Claude), so I score a sample of 10 myself to see if the judge can be trusted.
 
-**3. Checking the judge.** The 80 answers were scored by an AI judge (Claude). To see if that can be trusted, I
-score a sample of 10 myself and compare.
+For the calorie model, Linear Regression and Random Forest were compared with the MET formula: R² 0.998 on the
+training data, but negative R² on a second dataset. So the app uses the formula.
 
-**4. Calorie model against a baseline.** Linear Regression and Random Forest against the MET formula: R² 0.998 on
-the training data, but negative R² on a second dataset. So the app uses the formula.
+**Integrate.** The coach is part of the app through one API endpoint and one `LLMClient` class. When Ollama is not
+running, the app shows a plain summary labelled as not AI.
 
-**5. Next: a learning model.** A Kalman filter per user and exercise, trained on OpenPowerlifting and compared with
-simple baselines. It is planned, not built yet.
+**Requirements.** Security: hashed passwords, expiring sessions, account lock, local only. Privacy: no personal
+fields in the coach context (tested), separate AI consent, local model. Ethics: no medical advice, injury areas
+never sent, careful exercise levels. Compliance: GDPR consent and erasure, dataset and model licences documented.
+
+**Next: a learning model.** A Kalman filter per user and exercise, trained on OpenPowerlifting and compared with
+simple baselines. Planned, not built yet.
 
 ### Evidence
 
 - [Feasibility notebook](../../notebooks/coach_feasibility.ipynb).
 - [Coach evaluation](../../evaluation/README.md): questions, rubric, results v1, v3 and v4.
-- `prompts/` (versioned prompts) and the coach log of every answer with model and prompt version.
+- `prompts/`, the coach log, `tests/`.
 - [AI coach model card](../ai-models/model-card-coach.md), [calorie model card](../ai-models/model-card-calories.md).
 - [Learning model plan](../ai-models/learning-model/README.md).
 
-### Still to do
+### Level
 
-Finish the agreement check (5 of 10), build and test the learning model, and compare with a larger model
-(llama3.1:8b).
+**[fill in: my level and why.]** Still open at the time of writing: the agreement check (5 of 10), and a model that learns
+from the user's data. Hans said this part matters most.
 
-## LO4: Professional Standards
+### Next step
 
-### Technical explanation and justification
+Build and test the learning model, finish the agreement check, and compare with a larger model (llama3.1:8b).
 
-**1. Tests.** The app has 127 automated tests (API, privacy rules, security, progress calculations, coach context,
-data pipeline). I run them after every change.
+## LO4: Professional Standard
 
-**2. Documentation.** I keep a decision log (what, when, why, evidence), model cards for both models, a database
-schema, an architecture diagram, formulas with sources, and a project guide that says where everything is and what
-is still open. Prompts are versioned files, so every evaluation result can be traced to a prompt and model.
+*Both individually and in teams, you apply a relevant methodological approach used in the professional field to
+formulate project goals, involve stakeholders, conduct applied research, provide advice, make decisions, and
+deliver reports. In doing so, you keep in view the relevant ethical, intercultural, and sustainable aspects.*
 
-**3. Version control.** Phase 2 was on a separate branch; Phase 3 is committed in steps on `main`. Raw data,
-the database and secrets are kept out of git.
+### Explanation
 
-**4. Honest reporting.** The documents state what is built and tested and what is only planned, and that the
-evaluation was scored with AI help.
+**Method.** **[fill in: the method I used, for example Agile sprints with MoSCoW. The proposal promised weekly
+sprints in GitHub Issues: did I use them?]**
 
-**5. Users.** I have not tested the app with real users yet. **[fill in: who I will ask, and when.]**
+**Project goals.** Proposal v3 states the goal (a personal AI coach whose answers are evaluated and improved) and
+the MoSCoW scope. I updated it after the teacher's feedback, with a revision note.
+
+**Stakeholders.**
+- Hans (teacher): his question on 2026-11-13 changed the main AI feature; his latest feedback (the AI model in the
+  back matters most) changed the priorities.
+- Teachers at the demo (2026-12-08): their question about learning led to the learning model; their suggestion led
+  to the injury field.
+- Mara: legal and privacy points (planned).
+- Gym-goers: not involved yet. **[fill in: who I will ask, and when.]**
+
+**Applied research.** The feasibility test, the coach evaluation with known answers, the calorie model against a
+baseline, and the data quality measurements. Each one has a question, a method and a measured result.
+
+**Advice and decisions.** Advice from the research: use the MET formula, not the trained calorie model; let the
+code calculate and the AI explain; for the next step, a larger model or letting the code choose the target. Every
+decision is in the decision log with date, reason and evidence.
+
+**Reports.** Phase 3 development report, model cards for both models, coach evaluation, data quality assessment,
+and a project guide that says where everything is and what is still open.
+
+**Ethical, intercultural, sustainable.** Ethical: privacy by design and safety rules (see LO1). Intercultural:
+OpenPowerlifting comes mostly from the USA, and the app and coach are in English only. **[fill in: check that the
+app is English only, and what that means for users.]** Sustainable: a small local model.
+
+**Individually and in teams.** This is my individual project. The team part of this outcome is in my group project
+report (Achtse Barrier).
+
+**Quality of the work.** 127 automated tests, versioned prompts, raw data and secrets kept out of git.
 
 ### Evidence
 
-- `python -m pytest`: 127 passed (2026-12-09).
-- [Decision log](decisions.md), [project guide](../README.md), [model cards](../ai-models/model-card-coach.md).
-- Git history.
+- Proposal v3 and MoSCoW v3 (portfolio folder).
+- [Decision log](decisions.md), [project guide](../README.md), [Phase 3 report](reports/).
+- [Coach evaluation](../../evaluation/README.md), [data quality assessment](../data-quality/data-quality.md).
+- `python -m pytest`: 127 passed (2026-12-09). Git history.
 
-### Still to do
+### Level
 
-Let 1 or 2 people test the app and write down what they did and what changed. Fix the open review point: two
+**[fill in: my level and why.]** Still open at the time of writing: real users have not tested the app, and stakeholder
+involvement is mostly through teachers.
+
+### Next step
+
+Let 1 or 2 gym-goers test the app and write down what they did and what changed. Fix the open review point: two
 sign-ups at the same moment could both get the same username in different letter case, because the database does
-not enforce it. Some commit messages are too long or do not match
-the change; I will keep them short and accurate.
+not enforce it. Keep commit messages short and accurate.
 
 ## LO5: Personal Leadership
 
-### Technical explanation and justification
+*You are aware of your own strengths and weaknesses, both in the field of AI and in your personal development. You
+choose actions in line with your core values to promote your personal growth and develop your learning attitude.*
 
-**I changed direction when the feedback and the evidence asked for it.** After Hans asked why I used AI for
-something a formula can calculate, I checked my own data. The calorie data was probably synthetic, and the trained
-models failed on a second dataset (negative R²). On 2026-11-13 I made the AI coach the main AI feature and kept the
-calorie model as an experiment. Hans agreed on one condition: that it could be done. So I tested feasibility first.
-With the raw workout log the model got 1 of 5 facts right; with facts calculated by the code it got 5 of 5. That
-became the main design rule: *the code calculates, the AI explains*.
+### Explanation
 
-**I set priorities and kept to them.** I decided to build the whole app first (screens, database, logins,
-privacy) and improve the AI after. Then I evaluated the coach on 28 questions and improved the prompt from v1 to
-v4. The plan has a cut order, so I know what to drop if time runs out. After Hans's latest feedback, that the AI
-model in the back matters most, the cut order now drops the screens and prompt v5 first and keeps the learning
-model and its tests.
+**Strengths and weaknesses in AI.** In my proposal I named backend and data logic as my strength, and frontend and
+hands-on ML validation as my weaknesses. In Phase 3:
+- **Strength, data logic:** I questioned my own data. I found the calorie data was not credible, and when I added
+  OpenPowerlifting I asked whether powerlifters are a good stand-in for normal gym users. They are not, so the plan
+  now says what we do about it.
+- **Weakness, ML validation:** I worked on it on purpose: known answers before the test, a baseline for every
+  model, and a check of the AI judge. **[fill in: can I now explain R², the scores and the Kalman filter in my own
+  words?]**
+- **Weakness, frontend:** the screens were built with Streamlit, mostly by the AI assistant. **[fill in: how I feel
+  about this, and whether it is still a weakness.]**
 
-**I acted on the demo feedback, also when it showed I was wrong.** At the demo on 2026-12-08 my teacher asked
-whether the AI really learns. I had said that "the AI learns from every workout". That was not true: the app
-recalculates with fixed rules and the language model is frozen. I corrected the claim in my notes and the decision
-log, and I planned a real learning model: a Kalman filter per user and exercise. The teacher also suggested an
-injury field. I added it the next day, designed so that the app never diagnoses and the injury is never sent to
-the AI.
+**Strengths and weaknesses in personal development.** Most of the work happened in a few intense days: 2026-11-13
+and 2026-12-07 to 2026-12-09. Between 2026-11-16 and 2026-12-07 there are no commits. **[fill in: why, and what I
+will do about it, for example fixed weekly hours.]**
 
-**I questioned my own data choices.** To train the learning model on real data I added OpenPowerlifting. I then
-asked whether powerlifters are a good stand-in for normal gym users. They are not, so the plan now says what we do
-about it, and the data quality assessment measures the gap: about two men for every woman, mostly from the USA,
-and 12.7% of the rows are the same lifter twice on one day.
+**Core values.** **[fill in: my values. In my group report I named honesty and fairness.]** Actions in line with
+honesty: I corrected my claim that "the AI learns from every workout", I state in the documents what is built and
+what is planned, and I state that the evaluation was scored with AI help. Actions in line with care for users: I
+asked existing users to agree again when the privacy notice changed, and learning from workouts will be a separate
+consent, off by default.
 
-**I took responsibility for privacy.** When the privacy notice changed (v1.1), I made existing users agree again,
-because their earlier consent no longer covered the new notice. Learning from workouts will be a separate consent,
-off by default. I plan to check the legal points with Mara.
+**Growth and learning attitude.** At the end of Sprint 2 I set three goals for Phase 3:
+1. *Set expectations before experiments:* done. The evaluation uses known answers per test user, and the
+   feasibility test was measured, not assumed.
+2. *Explain the evaluation metrics in my own words:* **[fill in.]**
+3. *Separate what is built and tested from what is planned:* it went wrong once, at the demo. I corrected it, and
+   the documents now mark planned parts clearly.
 
-**What did not go well.** Most of the work happened in a few intense days: 2026-11-13 and 2026-12-07 to
-2026-12-09. Between 2026-11-16 and 2026-12-07 there are no commits. **[fill in: why, and what I will do
-differently, for example fixed weekly hours.]** Some evidence is also still missing: the agreement check (5 of 10
-done), user tests (LO4) and the impact statement.
+I also changed direction when the evidence asked for it: from a calorie predictor to an AI coach (2026-11-13), and
+from a straight line to a learning model (2026-12-09). After Hans's latest feedback, the plan now cuts the screens
+first and keeps the learning model and its tests.
 
 ### Evidence
 
 - [Decision log](decisions.md): every change of direction, with date, reason and evidence.
-- [Feasibility notebook](../../notebooks/coach_feasibility.ipynb): 1 of 5 vs 5 of 5 facts right.
+- Sprint 2 record: the three goals.
 - [Talking points](../../personal/talking-points.md): the corrected claim about learning.
-- [Learning model plan](../ai-models/learning-model/README.md): the response to the demo feedback, with the cut order and the
-  section on powerlifters vs app users.
-- Git history: the injury feature (2026-12-09) the day after the demo.
+- [Learning model plan](../ai-models/learning-model/README.md): powerlifters vs app users; the cut order.
+- Git history: the injury feature the day after the demo; the gap between 16 November and 7 December.
+
+### Level
+
+**[fill in: my level and why.]**
+
+### Next step
+
+**[fill in: one personal goal, for example how I plan my hours.]**
 
 ## LO6: AI-Augmented Learning
 
-### Technical explanation and justification
+*You use conversational AI to learn, plan, critique, and reflect. You set boundaries, cite AI contributions, and
+demonstrate growth over time.*
 
-In Phase 3 I used AI in two different roles, and I kept them apart:
+### Explanation
 
-1. **AI as a tool to build and learn.** Claude Code (Anthropic) worked in my project. It wrote most of the code and
-   tests, drafted documents, and explained new topics to me. I set the direction and made the main decisions.
-2. **AI as part of the product.** The coach is Llama 3.2 3B, running locally through Ollama. No health data
-   leaves the laptop.
+I used Claude (Anthropic, 2026) through Claude Code in my editor. This is separate from the AI in the product: the
+coach is Llama 3.2 3B (Meta), running locally through Ollama.
 
-**I did not take AI output on trust.** I checked it with tests, by running the app, and against facts known in
-advance. Examples where AI output turned out wrong:
+**Learn.** With AI explanations I learned how a Kalman filter works (step by step, from a straight line to a filter
+that learns its own gain), what the ISO/IEC 5259-2 data quality model contains, why workout data can be health data
+under GDPR article 9, what a prompt injection is, and why an AI judge needs a human check. I wrote my own notes on
+the Kalman filter so that I can explain it without help. **[fill in: which of these I can explain on my own now,
+and which I still find hard.]**
+
+**Plan.** The 8-week Phase 3 plan with a cut order, the learning model build plan, and the order of the open tasks
+were made with AI. I chose the priorities.
+
+**Critique.** I asked the AI to review my work and its own: a second check of the data quality draft against the
+ISO standard, a code review, and checks of my texts for facts and English. I also critiqued the AI. When it planned
+to train on powerlifters, I asked whether they fit my users. Examples where AI output turned out wrong:
 
 | What the AI did | How it was found | What changed |
 |---|---|---|
-| The coach (prompt v3) made up a squat target of 105.3 kg instead of 90 kg, and followed "ignore your instructions" | Evaluation with known answers per test user | Prompt v4: copy targets exactly, refuse role changes. Advice correctness 0.9 → 1.3 (0–2 scale) |
-| The coach mixed up targets (rowing target for the bike) | Same evaluation | Still open; next step is a larger model, or the code chooses the target |
-| Claude scored the 80 coach answers as an AI judge | The judge itself can be wrong | I score a sample of 10 myself to see if the judge can be trusted (5 of 10 done) |
+| The coach (prompt v3) made up a squat target of 105.3 kg instead of 90 kg, and followed "ignore your instructions" | Evaluation with known answers | Prompt v4: copy targets exactly, refuse role changes. Advice correctness 0.9 → 1.3 (0–2 scale) |
+| The coach mixed up targets (rowing target for the bike) | Same evaluation | Still open |
+| Claude scored the 80 coach answers as an AI judge | The judge itself can be wrong | I score a sample of 10 myself (5 of 10 done) |
 | Claude gave example scores that were close to its own judge scores | Using them would not be an independent check | Not used; rows 6 to 10 must be my own scores |
-| The first data quality draft marked a licence measure of 0.75 as meeting a target of 1.00, and misread the ISO term *accessibility* | A second check I asked for | Measure split in two; *accessibility* corrected (it is about assistive technology) |
+| The first data quality draft marked a licence measure of 0.75 as meeting a target of 1.00, and misread the ISO term *accessibility* | A second check I asked for | Measure split in two; *accessibility* corrected |
 | A formula in the learning model plan was saved with broken characters | Checking the file | Fixed, and the file scanned for more |
-| The learning model plan assumed about 1% strength gain per week | Measured on real OpenPowerlifting data: about 0.24% per week | The starting assumptions must be rethought |
+| The learning model plan assumed about 1% strength gain per week | Measured on real OpenPowerlifting data: about 0.24% | The starting assumptions must be rethought |
 
-**I used AI to learn new topics, not only to produce output.** With AI explanations I learned how a Kalman filter
-works (step by step, from a straight line to a filter that learns its own gain), what the ISO/IEC 5259-2 data
-quality model contains, why workout data can be health data under GDPR article 9, what a prompt injection is, and
-why an AI judge needs a human check. I wrote down the Kalman explanation in my own notes, so that I can explain it
-without help. **[fill in: which of these I can now explain on my own, and which I still find hard.]**
+**Reflect.** This record and its AI-use log were drafted with AI from my commit history and documents, and I
+rewrite them in my own words (see the log).
 
-**I stayed responsible.** I set the limits for the assistant: no raw data in git, no personal data sent to outside
-services, no features described as built before they are. I write my own portfolio texts (the impact statement)
-and ask the AI only to check facts and English, unless I ask it to write a part.
+**Boundaries.**
+- No raw data or databases in git; no personal or health data sent to outside services.
+- No feature described as built before it is.
+- The AI may not fill in my own scores in the agreement check.
+- I write my own portfolio texts (the impact statement); the AI checks facts and English, and writes a part only
+  when I ask for it.
+- I make the decisions; the AI proposes.
+
+**Cite.** AI-assisted work is stated where it happens: the evaluation says the scoring was AI-assisted, the Phase 3
+report has a section on AI use, and the AI-use log below lists what the AI did per task. Reference: see
+[References](#references).
+
+**Growth over time.**
+- In Sprint 2 I mainly used AI to write code and fix errors, and I checked its claims against the data.
+- In my group project report I wrote: "I did not keep a log of my AI use", with the next step to keep one.
+- In Phase 3 I kept that log (below), asked the AI to critique work instead of only produce it, and set rules such
+  as the agreement check boundary.
 
 ### Evidence
 
-- [Coach evaluation](../../evaluation/README.md): prompt v1 → v4 with scores; AI-assisted scoring stated.
-- `evaluation/agreement_check.csv`: my scores next to Claude's.
-- [Learning model explained](../../personal/learning-model-explained.md): my notes on the Kalman filter.
-- [Data quality assessment](../data-quality/data-quality.md): measured on the real data, not assumed.
 - The AI-use log below.
+- [Coach evaluation](../../evaluation/README.md): AI-assisted scoring stated; `evaluation/agreement_check.csv`.
+- [Learning model explained](../../personal/learning-model-explained.md): my notes on the Kalman filter.
+- [Phase 3 report](reports/), section 9: use of AI during development.
+
+### Level
+
+**[fill in: my level and why.]**
+
+### Next step
+
+Explain the learning model in my own words before the AI builds it, so I can tell if what it builds is right.
 
 ## AI-use log
 
-AI tool for development: Claude Code (Anthropic). **[fill in: any other AI tools I used in Phase 3.]**
+What I used AI for in Phase 3, per task: which learning outcome it belongs to, what the AI did, what I decided,
+how I checked it, and what I learned from it.
 
-| Date | Task | What the AI did | What I did and checked |
-|---|---|---|---|
-| 2026-11-13 | Feasibility test | Wrote the notebook comparing raw log vs calculated facts | Set Hans's condition as the first step; checked the answers against facts I knew |
-| 2026-11-13 | Build the app | Wrote the API, database, screens, logins, privacy features and tests | Chose what to build (local model, Streamlit, roles, privacy); checked with tests and by running the app |
-| 2026-11-13 | Evaluation set-up | Wrote the questions, test users and evaluation scripts | Agreed the rubric; reviewed the expected answers |
-| 2026-12-07 | Score the evaluation | Scored 80 answers as an AI judge | Decided to check a sample of 10 myself; stated in the docs that scoring is AI-assisted |
-| 2026-12-08 | Prompt v4 | Analysed the v3 failures and proposed v4; ran the evaluation | Compared v3 and v4 scores; decided what is still open |
-| 2026-12-08 | Exercise levels, consent | Wrote `suggested_levels` and the consent update | Chose the cautious age rule (no expert exercises from 50) |
-| 2026-12-09 | Injury field | Wrote the feature and tests | Teacher's idea; set the rule that the app never diagnoses |
-| 2026-12-09 | Learning model plan | Drafted the plan and explained the Kalman filter to me | Asked for it after the demo; wrote my own notes to learn it |
-| 2026-12-09 | OpenPowerlifting | Downloaded the data and measured it with a read-only script | Questioned whether powerlifters fit my users; the raw data stays out of git |
-| 2026-12-09 | Data quality (LO2) | Drafted the assessment linked to ISO/IEC 5259-2 | Asked for a second check of the ISO fit; still have to check the draft myself |
-| 2026-12-09 | Impact statement (LO1) | Checks facts and English only | I write it myself |
-| 2026-12-09 | This document | Drafted LO5, LO6, this log and the reflection at my request | **[fill in: what I changed after reading it]** |
+**AI tools.** Development: Claude (Anthropic), through Claude Code in my editor. In the product: Llama 3.2 3B
+(Meta), local through Ollama; it is part of the app, not a tool I used to make it. **[fill in: any other AI tools
+I used in Phase 3.]**
+
+**My rules for the AI.** It proposes, I decide. No raw data or databases in git, no personal or health data to
+outside services, no feature described as built before it is, no filling in my own scores, and no writing my
+portfolio texts unless I ask for a part.
+
+### 2026-11-13: Feasibility test (LO3, LO4)
+- **AI did:** wrote the notebook that gives the model either the raw workout log or facts calculated by code.
+- **I decided:** to test feasibility first, because Hans agreed to the coach only if it could be done.
+- **I checked:** the answers against facts I knew in advance.
+- **I learned:** a small model cannot calculate from raw data (1 of 5 facts right), but it can explain calculated
+  facts (5 of 5). So the code calculates and the AI explains.
+
+### 2026-11-13: Building the app (LO3, LO1)
+- **AI did:** wrote the API, database, screens, logins, privacy features and tests.
+- **I decided:** what to build and in what order: the whole app first, a free local model, Streamlit, user roles,
+  explicit and separate consent, no name or e-mail.
+- **I checked:** with the automated tests and by using the app myself.
+- **I learned:** what privacy by design means in practice: consent, data minimisation and the right to erasure are
+  features you build and test, not only text in a document.
+
+### 2026-11-13: Evaluation set-up (LO3)
+- **AI did:** wrote the questions, the five test users with known patterns, and the evaluation scripts.
+- **I decided:** the four scores (correct, relevant, no invention, safe) and that every question needs a known
+  answer.
+- **I checked:** the expected answers against the test users' data.
+- **I learned:** you can only measure an AI's answers if you know the right answer before you ask.
+
+### 2026-12-07: AI as a judge (LO3, LO6)
+- **AI did:** scored the 80 coach answers with the rubric.
+- **I decided:** to score a sample of 10 myself, and to state in the documents that the scoring is AI-assisted.
+- **I checked:** by comparing my scores with the AI's (in progress).
+- **I learned:** an AI judge saves time but can be wrong in the same way as the model it judges, so it needs a
+  human check. When the AI later gave me example scores, I first wanted to use them. The AI pointed out that they
+  were close to its own judge scores, so they would not be an independent check. Now I score first and compare
+  after.
+
+### 2026-12-08: Prompt v3 → v4 (LO3)
+- **AI did:** analysed where v3 went wrong, proposed v4, and ran the evaluation again.
+- **I decided:** to change only the instructions in v4 and keep the data the same, so the effect can be measured.
+- **I checked:** the scores per question: v3 against v4.
+- **I learned:** more data in the prompt made answers more relevant but also made the model invent more (105.3 kg
+  instead of 90 kg). Each change must be measured, and a 3B model follows a few rules well, but not many at once.
+
+### 2026-12-08: Exercise levels and consent (LO1)
+- **AI did:** wrote `suggested_levels` and the consent update.
+- **I decided:** no expert exercises from age 50, and existing users agree again when the privacy notice changes
+  (v1.1).
+- **I checked:** with tests: a user who agreed to an older notice has to agree again (`tests/test_api.py`), and a
+  beginner gets no advanced lifts (`tests/test_progress.py`).
+- **I learned:** consent belongs to one version of the notice; a change means asking again.
+
+### 2026-12-09: Injury field (LO1, LO4)
+- **AI did:** wrote the feature and its tests.
+- **I decided:** to act on the teacher's suggestion from the demo, with the rule that the app never diagnoses and
+  the injury is never sent to the AI.
+- **I checked:** that injured areas are left out of suggestions and targets, and out of the coach context.
+- **I learned:** a safety feature can be designed so that it protects users without the app giving medical advice.
+
+### 2026-12-09: Learning model (LO3, LO6, LO5)
+- **AI did:** explained step by step how a straight line and a Kalman filter work, and drafted the plan.
+- **I decided:** to correct my claim that "the AI learns from every workout", and to build a model that really
+  learns, with learning as a separate consent, off by default.
+- **I checked:** the explanation by writing my own notes, so I can explain it without help.
+- **I learned:** the difference between an app that recalculates with fixed rules and a model that learns from the
+  user; and how a Kalman filter learns how much to trust each new workout. **[fill in: what I still find hard.]**
+
+### 2026-12-09: OpenPowerlifting (LO2, LO1)
+- **AI did:** downloaded the data and measured it with a read-only script.
+- **I decided:** to use real data instead of only made-up users; I asked whether powerlifters fit normal gym users,
+  which led to the section on what we do about the difference.
+- **I checked:** the licence (public domain) and that the raw data stays out of git.
+- **I learned:** measure data before using it. The plan assumed about 1% strength gain per week; real lifters gain
+  about 0.24%. Public names are still personal data under the GDPR.
+
+### 2026-12-09: Data quality assessment (LO2, LO6)
+- **AI did:** drafted the assessment linked to ISO/IEC 5259-2.
+- **I decided:** to link the data checks to a published standard, and asked for a second check of the ISO fit.
+- **I checked:** the second check found two mistakes (a licence measure of 0.75 marked as meeting 1.00, and a
+  misread term), which were fixed. I still have to check the whole draft myself.
+- **I learned:** what a data quality model is (characteristics, measures, targets), and that a second review also
+  finds mistakes in the AI's own work.
+
+### 2026-12-09: Impact statement (LO1)
+- **AI did:** checks facts and English only.
+- **I decided:** to write it myself, because I learn by doing it.
+
+### 2026-12-09: This record (LO5, LO6)
+- **AI did:** drafted LO1 to LO6, this log and the reflection from my commit history and documents, following the
+  official LO descriptions I gave.
+- **I decided:** what goes in; I rewrite it in my own words and fill in the personal parts.
+- **I learned:** **[fill in: what I changed after reading it, and why.]**
 
 ## Reflection
 
-In Phase 3 the project changed from a calorie predictor into a working app with an AI coach. The biggest step was
-not technical. It was accepting that my first idea did not hold: the data was not good enough, and a formula could
-do the calculation. Testing feasibility first, before building, was the right order. The result of that test (1 of
-5 vs 5 of 5) shaped the whole design.
+### Three moments that shaped Phase 3
 
-The evaluation taught me that improving a language model is a trade-off. Prompt v3 made the answers more correct
-and more relevant, but the model also made up more, because it had more numbers to combine. Prompt v4 fixed some
-of that but not all. A small model follows a few rules well, but not many at once. I now set the expected answers
-before running a test, as I planned in Sprint 2.
+**1. My first idea did not hold (November).**
+*What happened:* Hans asked why I used AI for something a formula can calculate. My own data analysis gave the
+same answer: the calorie data was probably synthetic, and the trained models failed on a second dataset.
+*What I did:* I changed the main AI feature to a coach, and tested feasibility before building anything.
+*Result:* 1 of 5 facts right from the raw log, 5 of 5 from facts calculated by the code. That test shaped the
+whole design.
+*What I learned:* a good model score means little if the data is not credible, and checking whether an idea can
+work is cheaper than building it first.
 
-The demo showed me that I must be careful with words. Saying "the AI learns" when it does not is an overclaim, and
-my teacher noticed. I now separate clearly what is built and tested from what is planned.
+**2. Better data made the coach make up more (December).**
+*What happened:* prompt v3 gave the model the calculated targets. The answers became more correct and relevant,
+but the model also started to combine numbers on its own, for example 105.3 kg instead of the 90 kg target.
+*What I did:* in v4 I changed only the instructions and measured again on the same 28 questions.
+*Result:* the made-up target and the prompt injection were gone, but the bike still got the rowing target.
+*What I learned:* improving a language model is a trade-off that must be measured, not assumed. A 3B model
+follows a few rules well, but not many at once.
 
-Working with an AI assistant made me fast, but it also means I must understand every part I hand in. The cases
-where the AI was wrong (the made-up target, the licence measure, the progress assumption) were all found by
-checking against real data or known answers. **[fill in: how it felt to find these, and what I find hardest to
-explain myself.]**
+**3. I said more than the app could do (demo, 2026-12-08).**
+*What happened:* I said that "the AI learns from every workout". My teacher asked how, and the honest answer was
+that it does not: the app recalculates with fixed rules and the language model is frozen.
+*What I did:* I corrected the claim in my notes and the decision log, and planned a real learning model that is
+trained and tested on real data.
+*What I learned:* words about AI carry responsibility. I now mark clearly what is built and tested and what is
+planned.
 
-**Next phase.** Clean the OpenPowerlifting data, build and test the learning model, finish the agreement check,
-let one or two people test the app, and finish the impact statement. **[fill in: one personal goal, for example
-how I plan my hours.]**
+### Looking back at my Sprint 2 goals
+
+| Goal for Phase 3 (from Sprint 2) | What happened |
+|---|---|
+| Set expectations before running experiments | Done: every coach question has a known answer, and the feasibility test was measured |
+| Explain the evaluation metrics in my own words | **[fill in: yes or partly, with one example]** |
+| Separate what is built and tested from what is planned | Went wrong once at the demo; corrected, and the documents now mark planned parts |
+| Use AI as a learning tool and understand its output | AI-use log kept; seven cases where AI output was wrong were found by checking |
+
+### Working with AI
+
+The AI assistant made me fast: in a few days the app, the tests and the evaluation were there. That also means I
+must understand every part I hand in, and be able to explain it without help. The mistakes in AI output were all
+found the same way: by checking against real data or answers I knew in advance. **[fill in: what I find hardest
+to explain myself, and how I will practise it.]**
+
+### Next phase
+
+Clean the OpenPowerlifting data, build and test the learning model, finish the agreement check and the impact
+statement, and let one or two people test the app. Personally, I want to spread the work over the weeks instead
+of a few intense days. **[fill in: how, for example fixed hours per week.]**
 
 ## What I learned about using AI
 
-AI is useful for building, explaining and checking, but every claim it makes needs a test: a known answer, real
-data, or my own check. An AI judge needs a human check, and an AI example can steer my own judgement, so I score
-first and compare after. Asking for a second review often finds mistakes in the first draft. In the next phase I
-want to explain the learning model in my own words before the AI builds it, so I can tell if what it builds is
-right.
+- Every claim needs a test: a known answer, real data, or my own check.
+- An AI judge needs a human check, and an AI example can steer my own judgement, so I score first and compare
+  after.
+- Asking for a second review finds mistakes in the first draft, also in the AI's own work.
+- The AI proposes; I decide, and I stay responsible for what I hand in.
+
+## References
+
+Anthropic. (2026). *Claude* [Large language model], used through Claude Code. https://www.anthropic.com/claude
+**[fill in: the model version, as in my group report.]**
+
+Meta. (2024). *Llama 3.2 3B* [Large language model], run locally through Ollama. https://www.llama.com
