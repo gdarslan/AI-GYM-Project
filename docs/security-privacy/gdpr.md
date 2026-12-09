@@ -21,15 +21,15 @@ the app does not use, no retention period for the audit log, and no data-breach 
 
 | Data | Kind | Why | Legal basis | Stored | Kept until | Who sees it |
 |---|---|---|---|---|---|---|
-| Username, password hash, role, sign-up and last-login time, failed logins | Account data | Logging in, security | Consent (art. 6(1)(a)); security part: legitimate interest (art. 6(1)(f)) | `users` table | Account deleted | User; admins see username, role, dates |
+| Username, password hash, role, sign-up and last-login time, failed logins | Account data | Logging in, security | Consent (art. 6(1)(a)); security part: legitimate interest (art. 6(1)(f)) | `users` table | Account deleted | User; admins see username, role, dates, number of workouts, locked or not |
 | Age, gender, height, weight, goal, experience, weekly target | Profile; can be health data | Progress, suggestions (age and experience), bodyweight load and calories (weight) | Explicit consent (art. 9(2)(a)) | `users` table | Account deleted | User only |
 | Injured areas (optional) | **Health data** | Leave exercises out of suggestions and targets | Explicit consent (art. 9(2)(a)) | `users.injured_areas` | User removes them, or account deleted | User only; never sent to the AI |
 | Workouts and sets | Can be health data | Progress, targets, coach | Explicit consent (art. 9(2)(a)) | `workouts`, `workout_sets` | User deletes them, or account deleted | User only |
-| Consent records (time, version, AI coach on/off) | Account data | Proof of consent (art. 7(1)) | Legal obligation to prove consent | `users` table | Account deleted | User |
-| Coach conversations, the context the model saw, ratings | Can be health data | Read back, rate answers, check the AI | Separate consent for the AI coach | `coach_*` tables | User deletes the conversation, or account deleted | User; admins see only totals |
-| Login sessions | Technical | Staying logged in | Consent (part of using the app) | `sessions`: only a hash of the token | 8 hours | Nobody |
+| Consent records (time, version, AI coach on/off) | Account data | Proof of consent | Legal obligation to prove consent (art. 6(1)(c) with art. 7(1)) | `users` table | Account deleted | User |
+| Coach conversations, the context the model saw, ratings | Can be health data | Read back, rate answers, check the AI | Separate, explicit consent for the AI coach (art. 9(2)(a)) | `coach_*` tables | User deletes the conversation, or account deleted | User; admins see only totals |
+| Login sessions | Technical | Staying logged in | Consent (part of using the app) | `sessions`: only a hash of the token | Valid 8 hours; expired rows removed at the next login | Nobody |
 | Audit log (username, action, time) | Account data | Security and accountability | Legitimate interest (art. 6(1)(f)) | `audit_log` | **No limit set (gap)** | Admins |
-| API log (`logs/api.log`) | Technical: address 127.0.0.1, requested paths | Finding errors | Legitimate interest | Local file | Overwritten at every start | Whoever uses the laptop |
+| API log (`logs/api.log`) | Technical: address 127.0.0.1, requested paths | Finding errors | Legitimate interest (art. 6(1)(f)) | Local file | Overwritten at every start | Whoever uses the laptop |
 
 **Not personal data of users:**
 - Demo accounts: made-up training, deleted at logout, and also deleted when the session expires.
@@ -81,16 +81,15 @@ Gap: the export does not include the user's own audit log entries, which are als
 
 ## 6. Security (art. 32) and privacy by design (art. 25)
 
-- **Passwords:** PBKDF2-SHA256 with 600,000 rounds and a random salt. Weak and common passwords are refused.
-- **Sessions:** only a hash of the token is stored; a session ends after 8 hours. After 5 wrong passwords the
-  account locks for 15 minutes.
-- **Local only:** the app and the API accept connections only from the laptop itself. The language model also runs
-  locally.
+The technical measures (passwords, sessions, access rules, local-only services, the tests that check them and the
+known weaknesses) are in the [security document](security.md). The privacy-by-design choices in short:
+
+- **Local only:** the app, the API and the language model run on the laptop; nothing is sent to another company.
 - **Least privilege:** users reach only their own data. Admins manage accounts but cannot see workouts, body data or
   conversations. No one can become admin through the website.
-- **Checked by tests:** every request goes through the API, which checks the login, the input and the access rules.
-  The tests in `tests/test_api.py` check the privacy promises, for example that the coach never gets the username,
-  age, weight, gender or injured areas.
+- **Minimal data for the AI:** the coach never gets the username, age, gender, height, weight or injured areas
+  (tested in `tests/test_api.py`).
+- **Privacy by default:** the AI coach and the planned learning model are off until the user switches them on.
 - **Kept out of git:** the database and the logs are never committed (`.gitignore`).
 
 ## 7. Data protection impact assessment (art. 35)
@@ -124,7 +123,7 @@ version.
 |---|---|---|---|
 | 1 | AI coach consent pre-ticked at sign-up | Checkbox starts empty (`app/streamlit_app.py`) | **Fixed 2026-12-09** |
 | 2 | Gender and height collected but not used | Make them optional or remove them | Open |
-| 3 | Audit log kept without a limit, also after deletion | Set a retention period (for example 12 months), or anonymise the username on deletion | Open |
+| 3 | Audit log kept without a limit, also after deletion. The privacy notice says data is kept "until you delete your account", which is then not fully true | Set a retention period (for example 12 months), or anonymise the username on deletion; or say it in the privacy notice | Open |
 | 4 | Export does not include the user's audit entries | Add them to `GET /me/export` | Open |
 | 5 | Database file not encrypted | Acceptable for a local prototype; for a launch: disk or database encryption | Open, before a launch |
 | 6 | No procedure for a data breach (art. 33: report within 72 hours) | A short procedure: who checks, who reports to the Dutch DPA (Autoriteit Persoonsgegevens), how users are told | Open, before a launch |
