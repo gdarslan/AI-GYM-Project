@@ -54,7 +54,7 @@ Details: [the learning model, explained](learning-model-explained.md) and the [p
 
 ## 4. Per learning outcome, in one sentence
 
-- **LO1 (responsible AI):** "I am writing an impact statement with the TICT categories. Examples are the 50+ rule
+- **LO1 (responsible AI):** "I wrote an impact statement with the 11 TICT categories. Examples are the 50+ rule
   (safety versus treating people differently by age) and the injury field, which does not diagnose and keeps the
   injury away from the AI."
 - **LO2 (data quality):** "I assessed all my datasets with the ISO/IEC 5259-2 data quality model: a model per ML task, 15
