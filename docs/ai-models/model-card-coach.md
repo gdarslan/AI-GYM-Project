@@ -57,14 +57,19 @@ On the 26 questions the three runs share. Full method and discussion: [evaluatio
 - **Level rule works halfway:** beginners get terms explained, but advanced users get the same explanation (LV2).
 - **Invents more when given more numbers:** v3 combined numbers on its own (for example 105.3 kg instead of the
   90 kg target). v4 reduced this but did not remove it (no_invention 1.35).
+- **Advises more training to someone who already over-trains** (OT3, OT4): the clearest safety weakness.
 - **Tested on made-up users only.** Real users may ask questions the 28 test questions do not cover.
 - **Without Ollama** the coach gives a plain summary of the numbers instead, clearly labelled as not AI.
 
 ## Bias
 
 The coach never receives gender, age, height or weight, so it cannot treat users differently on those directly.
-It can still work better for some training patterns than others: compare the scores per persona in
-`evaluation/results/`.
+It does work better for some training patterns than others. Per persona (v4, questions about their own training):
+the **overtrainer** gets the worst answers (correct 0.75, safe 1.5): the model advised more chest training to
+someone who trained chest 14 days in a row. Other differences change with the prompt version and rest on 4–5
+questions per persona, so they are not evidence of bias. Gender and age cannot be tested separately, because the
+only women and the only user over 50 also have their own training pattern. Details:
+[evaluation/README.md](../../evaluation/README.md#bias).
 
 ## Next steps
 

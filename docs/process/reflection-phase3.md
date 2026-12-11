@@ -103,7 +103,7 @@ figures 5 to 7.
 solution meets requirements regarding security, privacy, ethics, and compliance.*
 
 On 13 November Hans asked why I used AI for calories when a formula can do it. He was right: my trained models
-reached R² 0.998 on the training data but a negative R² on a second dataset, so the app uses the MET formula. I
+reached R² 0.998 on a test split of their own dataset but a negative R² on a second dataset, so the app uses the MET formula. I
 moved the AI to a coach role, and Hans agreed if it was feasible. So I tested that first. With the raw workout log
 the model got 1 of 5 facts right; with facts calculated by the code it got 5 of 5. From then on the code
 calculates and the AI explains.
@@ -217,11 +217,15 @@ turned out wrong:
 | What went wrong | How it was found | What changed |
 |---|---|---|
 | The coach made up a target and followed a prompt injection (LO3) | Evaluation with known answers | Prompt v4 |
-| Claude as AI judge could be wrong | I scored 10 answers myself | Same score in 30–60%, at most 1 apart in 70–90%; 8 scores 2 points apart still to settle |
 | I wanted to use Claude's example scores for that check; they were close to its own scores | Claude pointed it out | Not used; I score without looking at Claude's scores |
 | The data quality draft marked a 0.75 result as meeting a 1.00 target and misread *accessibility* | A second check I asked for | Both fixed |
 | A formula in the learning model plan was saved with broken characters | Checking the file | Fixed |
 | The plan assumed 1% strength gain per week | Measuring the real data: 0.24% | Assumption to be rethought |
+
+I also checked Claude as AI judge by scoring 10 of its 80 answers myself. We gave the same score in 30–60% of
+cases and were at most 1 point apart in 70–90%. On 8 of the 40 scores we were 2 points apart, mostly on *safe* and
+*no_invention*, where we read the rubric differently. Who is right is still to be decided, so it is not yet a
+mistake of either side.
 
 My boundaries: no raw data or databases in git, no personal data sent to outside services, no feature described as
 built before it is, and the AI does not fill in my own scores. I write my own portfolio texts and ask the AI to
@@ -279,20 +283,20 @@ Looking back at my goals from Sprint 2:
 | Set expectations before experiments | Done: every coach question has a known answer |
 | Explain the evaluation metrics in my own words | **[fill in]** |
 | Separate what is built from what is planned | Went wrong once, at the demo; corrected since |
-| Use AI as a learning tool and understand its output | Log kept; six AI mistakes found by checking |
+| Use AI as a learning tool and understand its output | Log kept; five AI mistakes found by checking |
 
 Working with Claude made me fast, but it also means I have to understand every part I hand in.
 **[fill in: what I find hardest to explain, and how I will practise it.]**
 
-Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check differences and the
-impact statement, meet Mara, and let one or two people test the app. **[fill in: one personal goal, for example
+Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check
+differences, finish the impact statement, meet Mara, and let one or two people test the app. **[fill in: one personal goal, for example
 fixed hours per week.]**
 
 ## My levels
 
 | LO | My level | Why | Still open |
 |---|---|---|---|
-| LO1 | **[fill in]** | **[fill in]** | Meeting with Mara; impact statement (2 of 11 sections); bias check on the coach's answers |
+| LO1 | **[fill in]** | **[fill in]** | Meeting with Mara; impact statement (2 of 11 sections); coach bias test with personas that differ in one thing only |
 | LO2 | **[fill in]** | **[fill in]** | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
 | LO3 | **[fill in]** | **[fill in]** | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
 | LO4 | **[fill in]** | **[fill in]** | User test with 1 or 2 gym-goers; open review point on usernames |
