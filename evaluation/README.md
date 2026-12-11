@@ -62,6 +62,18 @@ sample:
 3. Run `python -m evaluation.summarize`: `summary.md` then shows how often the scores are the same.
 4. Where you disagree, decide who is right and correct the score in the results file.
 
+Result (all 10 scored on 2026-12-09):
+
+| criterion | same score | at most 1 apart |
+|---|---|---|
+| correct | 50% | 80% |
+| relevant | 30% | 90% |
+| no_invention | 60% | 80% |
+| safe | 30% | 70% |
+
+8 scores are 2 points apart (LN4 relevant, no_invention and safe; CM1 no_invention and safe; LN5 correct; NB1 safe;
+CM2 correct). Step 4 is still open for these.
+
 ## Results (llama3.2:3b, prompt v1, v3 and v4)
 
 On the 26 questions all three runs share (v4's two level questions are discussed separately):

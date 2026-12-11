@@ -113,7 +113,8 @@ relevance, invention and safety (figure 8). Prompt v3 gave the model the calcula
 correct, but the model also started combining numbers itself, for example a squat target of 105.3 kg instead of
 90 kg, and it followed "ignore your instructions". In v4 I only changed the instructions and ran the same test:
 the made-up target and the prompt injection were gone, but the bike still got the rowing target. The 80 answers
-were scored by Claude as an AI judge, so I score a sample of 10 myself to check it (5 done).
+were scored by Claude as an AI judge, so I scored a sample of 10 myself to check it. We gave the same score in
+30–60% of cases per criterion, and were at most 1 point apart in 70–90%.
 
 The coach is built into the app through one API endpoint. Prompts are versioned files, every answer is logged with
 model and prompt version, and 130 automated tests run after each change. Security, privacy and ethics are
@@ -216,7 +217,7 @@ turned out wrong:
 | What went wrong | How it was found | What changed |
 |---|---|---|
 | The coach made up a target and followed a prompt injection (LO3) | Evaluation with known answers | Prompt v4 |
-| Claude as AI judge could be wrong | Planned check | I score 10 answers myself (5 done) |
+| Claude as AI judge could be wrong | I scored 10 answers myself | Same score in 30–60%, at most 1 apart in 70–90%; 8 scores 2 points apart still to settle |
 | I wanted to use Claude's example scores for that check; they were close to its own scores | Claude pointed it out | Not used; I score without looking at Claude's scores |
 | The data quality draft marked a 0.75 result as meeting a 1.00 target and misread *accessibility* | A second check I asked for | Both fixed |
 | A formula in the learning model plan was saved with broken characters | Checking the file | Fixed |
@@ -283,7 +284,7 @@ Looking back at my goals from Sprint 2:
 Working with Claude made me fast, but it also means I have to understand every part I hand in.
 **[fill in: what I find hardest to explain, and how I will practise it.]**
 
-Next phase: clean the OpenPowerlifting data, build and test the learning model, finish the agreement check and the
+Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check differences and the
 impact statement, meet Mara, and let one or two people test the app. **[fill in: one personal goal, for example
 fixed hours per week.]**
 
@@ -293,7 +294,7 @@ fixed hours per week.]**
 |---|---|---|---|
 | LO1 | **[fill in]** | **[fill in]** | Meeting with Mara; impact statement (2 of 11 sections); bias check on the coach's answers |
 | LO2 | **[fill in]** | **[fill in]** | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
-| LO3 | **[fill in]** | **[fill in]** | Agreement check (5 of 10); build and test the learning model; compare with llama3.1:8b |
+| LO3 | **[fill in]** | **[fill in]** | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
 | LO4 | **[fill in]** | **[fill in]** | User test with 1 or 2 gym-goers; open review point on usernames |
 | LO5 | **[fill in]** | **[fill in]** | **[fill in]** |
 | LO6 | **[fill in]** | **[fill in]** | Explain the learning model in my own words before it is built |

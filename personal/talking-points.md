@@ -72,8 +72,8 @@ Details: [the learning model, explained](learning-model-explained.md) and the [p
 Not yet. The coach is a fixed language model. The learning model is planned and starts this week.
 
 **"How do you know your evaluation scores are right?"**
-The answers were scored with an AI judge using my rubric, and I check a sample of 10 myself to see how often we
-agree. (5 of the 10 are done.)
+The answers were scored with an AI judge using my rubric, and I scored a sample of 10 myself to see how often we
+agree: the same score in 30–60% of cases, at most 1 point apart in 70–90%.
 
 **"Is the injury feature a medical device?"**
 It does not diagnose or advise treatment. The user marks an area, and the app only stops suggesting exercises for
