@@ -122,7 +122,7 @@ requirements, not extras: see LO1 and figure 4.
 
 **Feedback.** At the demo the teachers asked how the AI learns, and on 9 December Hans wrote that "it's the AI
 model in the back that matters most". So there are no new screens. Next is a learning model (a Kalman filter per
-user and exercise), tested on OpenPowerlifting against four simple baselines. It is planned, not built.
+user and exercise), tested on OpenPowerlifting against five baselines, one of them a classic machine learning model. It is planned, not built.
 
 **Evidence.** [Feasibility notebook](../../notebooks/coach_feasibility.ipynb),
 [coach evaluation](../../evaluation/README.md), `prompts/`, [AI coach model card](../ai-models/model-card-coach.md),

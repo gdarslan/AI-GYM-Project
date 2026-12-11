@@ -106,7 +106,7 @@ A dataset is only used when it passes these checks, in this order:
   2026-12-05, downloaded 2026-12-09. Public domain; attribution is asked, and given in `data/README.md`.
 - **Why this one:**
   - The learning model must learn how real strength progress behaves: fast gains at first, then slowing down and
-    plateaus. Made-up users only follow patterns I wrote myself, the same problem as the synthetic calorie data.
+    plateaus. Test users that I make up myself only show the patterns I put in, so they cannot prove that.
   - OpenPowerlifting has real, dated results (4.1 million, from 1964 to 2026) with a real 1RM for squat, bench
     press and deadlift.
   - It is public domain, and 99.7% of the results come from official competitions.
