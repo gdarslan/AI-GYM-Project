@@ -43,8 +43,7 @@ has not happened yet. At the demo he suggested the injury field, which I added t
 **Evidence.** [GDPR assessment](../security-privacy/gdpr.md), [security](../security-privacy/security.md),
 [AI coach model card](../ai-models/model-card-coach.md),
 [calorie model card](../ai-models/model-card-calories.md#bias-check-test-set-app-only-random-forest-vs-met-formula)
-(bias check), `tests/test_api.py`, [impact statement](https://claude.ai/artifact/FKyWE2b8YzTxjon2LR4hrR)
-(in progress), figures 1 to 4.
+(bias check), `tests/test_api.py`, [impact statement](reports/Impact_Statement_AI_Gym_Coach.docx), figures 1 to 4.
 
 Screenshots of the app were taken on 2026-12-09 with the current code: the demo account (made-up user, deleted at
 logout) and a test account that was deleted afterwards with *Delete my account*.
@@ -266,7 +265,7 @@ AI tools: Claude (Anthropic) through Claude Code for development; Llama 3.2 3B i
 | 9 Dec | OpenPowerlifting (LO2) | Downloaded and measured the data | Asked if powerlifters fit my users; kept raw data out of git |
 | 9 Dec | Data quality (LO2) | Drafted the ISO assessment | Asked for a second check; still to check it myself |
 | 9 Dec | GDPR assessment (LO1) | Drafted the assessment against the code; fixed the four gaps with tests | Decided to fix all four and to ask users to agree again (notice v1.2) |
-| 9 Dec | Impact statement (LO1) | Checks facts and English only | Writing it myself |
+| 9–11 Dec | Impact statement (LO1) | Checked facts and English; made the Word version with a contents table | Wrote all 11 sections myself |
 | 9 Dec | This record (LO5, LO6) | Drafted it from my documents, also the personal parts from my answers | Gave the answers; checked every part |
 
 ## Reflection
@@ -299,13 +298,13 @@ explain is the maths of the learning model. I will practise by explaining it out
 answering my talking points without looking, before the model is built.
 
 Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check
-differences, finish the impact statement, meet Mara, and let family members and school friends test the app. My personal goal: fixed project days every week.
+differences, meet Mara, and let family members and school friends test the app. My personal goal: fixed project days every week.
 
 ## My levels
 
 | LO | My level | Why | Still open |
 |---|---|---|---|
-| LO1 | Beginning–Proficient | Privacy by design, GDPR assessment with four gaps fixed, bias check on the calorie model; impact statement and legal check not done yet | Meeting with Mara; impact statement (2 of 11 sections); coach bias test with personas that differ in one thing only |
+| LO1 | Proficient | Impact statement on all 11 TICT categories, privacy by design, GDPR assessment with four gaps fixed, bias check on the calorie model | Meeting with Mara (legal check); coach bias test with personas that differ in one thing only |
 | LO2 | Proficient | Every dataset assessed with ISO/IEC 5259-2, sources and licences documented, pipeline tested, data checked before use | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
 | LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
 | LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends; open review point on usernames |
