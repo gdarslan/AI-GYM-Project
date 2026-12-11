@@ -5,7 +5,8 @@ write what I did, which feedback I got and used, and where the evidence is. My l
 All feedback is in the [feedback log](feedback-log.md) and all main decisions in the [decision log](decisions.md).
 
 Claude (Anthropic) drafted this record at my request from my project documents, FeedPulse checkpoints and commit
-history. I edited it and wrote the personal parts myself (see the [AI-use log](#ai-use-log)).
+history, including the personal parts, from what I told it. I checked and corrected all of it (see the
+[AI-use log](#ai-use-log)).
 
 ## LO1: Responsible AI for Society
 
@@ -32,7 +33,8 @@ and raised the privacy notice to v1.2, so existing users have to agree again.
 For society, the coach can help people without a personal trainer stay active. The risk is wrong advice that
 sounds sure of itself, or a wrong calorie number that changes what someone eats. That is why calories are shown
 as an estimate and the coach is tested on known answers. A small model (3B) on my own laptop also uses less
-energy and costs nothing. **[fill in: one choice I would make differently, and why.]**
+energy and costs nothing. One thing I would do differently: write the GDPR assessment before building, not
+after. The four gaps it found were built in by me, and checking first would have avoided them.
 
 **Feedback.** Hans said twice (13 November and at the demo) that a personal coach is privacy sensitive and that I
 should check it with the legal consultant. The GDPR assessment has five questions ready for Mara, but the meeting
@@ -144,19 +146,23 @@ figures 8 to 10.
 formulate project goals, involve stakeholders, conduct applied research, provide advice, make decisions, and
 deliver reports. In doing so, you keep in view the relevant ethical, intercultural, and sustainable aspects.*
 
-**[fill in: the method I used. The proposal promised weekly sprints in GitHub Issues: did I use them?]** The goal
+I did not keep the weekly sprints in GitHub Issues that the proposal promised. I worked in short iterations
+instead: test an idea, measure it, decide, and write the decision in the decision log; progress went into the
+FeedPulse checkpoints. The goal
 and scope are in proposal v3 with MoSCoW priorities; I updated both after Hans's feedback, with a revision note.
 
 My stakeholders so far are teachers. Hans changed the main AI feature (13 November) and the priorities
 (9 December), the demo led to the injury field and the learning model, and Mara will check the legal side. No gym
-users have tried the app yet. **[fill in: who I will ask, and when.]**
+users have tried the app yet. I will ask family members and school friends to try it in the coming weeks and
+write down what they do and say.
 
 The research was applied and measured each time: the feasibility test, the coach evaluation, the calorie models
 against a baseline, and the data quality measurements. From these came concrete advice, such as using the MET
 formula instead of a trained model, and every decision is in the decision log with its evidence (figure 11).
 
 Ethics and sustainability are covered in LO1. Interculturally, the app and coach are English only, and the
-powerlifting data comes mostly from the USA. **[fill in: what English only means for users.]** This is an
+powerlifting data comes mostly from the USA. People who do not read English well cannot use the coach properly, and a 3B model is weaker in other
+languages, so adding a language would need its own evaluation. This is an
 individual project; the team side of this outcome is in my group project report (Achtse Barrier).
 
 **Feedback.** Niek asked me twice to make my work and progress visible and to show what I do with feedback. I now
@@ -180,19 +186,22 @@ choose actions in line with your core values to promote your personal growth and
 In my proposal I named backend and data logic as my strength, and frontend and hands-on ML validation as my
 weaknesses. The strength showed when I questioned my own data, for example whether powerlifters are a fair
 stand-in for normal gym users. On ML validation I worked on purpose: right answers before every test, a baseline
-for every model, and a check of the AI judge. **[fill in: can I now explain R², the scores and the Kalman filter
-in my own words?]** The frontend was mostly built by the AI assistant with Streamlit. **[fill in: is it still a
-weakness, and does it matter for me?]**
+for every model, and a check of the AI judge. I now understand R², RMSE, MAE and the 0 to 2 scores as concepts and can explain them. The Kalman
+filter I can explain at the level of my own notes (a level, a weekly gain, and how much each workout moves them),
+not yet the maths. The frontend was mostly built by the AI assistant with Streamlit. It is still a weakness, but
+Hans said the AI model matters most, so I chose to spend my time there.
 
 My work came in bursts: 13 November, then nothing between 16 November and 7 December, then three full days.
-**[fill in: why, and what I will change.]**
+In between, my group project took most of my time. Next phase I will work on this project on fixed days every
+week, so progress is steady and visible.
 
-**[fill in: my core values. In my group report I named honesty and fairness.]** Honesty shows in how I handled my
+My core values are honesty and fairness, as in my group report. Honesty shows in how I handled my
 own mistake at the demo (see the reflection) and in marking what is planned and what is built. Care for users shows
 in fixing the GDPR gaps in my own app and asking users to agree again when the notice changed.
 
 **Feedback.** Niek said my early checkpoints were too generic and, later, that leadership also means making my
-contribution visible. **[fill in: what I changed after the first remark; did I use the hourglass method?]** For
+contribution visible. After the first remark I made my checkpoints concrete with STARR (situation, task, action, result,
+reflection) instead of the hourglass method. For
 the second, I keep the project status visible in one place and wrote my correction down instead of only saying it.
 
 **Evidence.** [Feedback log](feedback-log.md), [decision log](decisions.md),
@@ -208,7 +217,8 @@ Llama 3.2 3B running locally.
 
 I learned new topics with it: how a Kalman filter works, what is in the ISO/IEC 5259-2 quality model, why workout
 data counts as health data, what a prompt injection is. For the Kalman filter I wrote my own notes so I can explain
-it without help. **[fill in: what I can explain on my own now, and what I still find hard.]** The Phase 3 plan, the
+it without help. I can explain the evaluation scores, prompt injection and why workout data is health data; the
+maths of the Kalman filter and maximum likelihood is still hard. The Phase 3 plan, the
 order of the open tasks and the learning model plan were made with Claude; I chose the priorities.
 
 I asked Claude to criticise work, including its own, and I questioned it too. These are the cases where AI output
@@ -242,7 +252,6 @@ and criticise than only to produce.
 ## AI-use log
 
 AI tools: Claude (Anthropic) through Claude Code for development; Llama 3.2 3B inside the app.
-**[fill in: any other AI tools I used in Phase 3.]**
 
 | Date | Task (LO) | What Claude did | What I did |
 |---|---|---|---|
@@ -256,9 +265,9 @@ AI tools: Claude (Anthropic) through Claude Code for development; Llama 3.2 3B i
 | 9 Dec | Learning model (LO3) | Explained the Kalman filter, drafted the plan | Corrected my claim; made learning opt-in; wrote my own notes |
 | 9 Dec | OpenPowerlifting (LO2) | Downloaded and measured the data | Asked if powerlifters fit my users; kept raw data out of git |
 | 9 Dec | Data quality (LO2) | Drafted the ISO assessment | Asked for a second check; still to check it myself |
-| 9 Dec | GDPR assessment (LO1) | **[fill in: what Claude did]** | **[fill in]** |
+| 9 Dec | GDPR assessment (LO1) | Drafted the assessment against the code; fixed the four gaps with tests | Decided to fix all four and to ask users to agree again (notice v1.2) |
 | 9 Dec | Impact statement (LO1) | Checks facts and English only | Writing it myself |
-| 9 Dec | This record (LO5, LO6) | Drafted it from my documents | Edited it; wrote the personal parts. **[fill in: what I changed]** |
+| 9 Dec | This record (LO5, LO6) | Drafted it from my documents, also the personal parts from my answers | Gave the answers; checked every part |
 
 ## Reflection
 
@@ -281,31 +290,31 @@ Looking back at my goals from Sprint 2:
 | Goal for Phase 3 | What happened |
 |---|---|
 | Set expectations before experiments | Done: every coach question has a known answer |
-| Explain the evaluation metrics in my own words | **[fill in]** |
+| Explain the evaluation metrics in my own words | Done: I understand R², RMSE, MAE and the 0 to 2 scores as concepts; the Kalman filter not fully yet |
 | Separate what is built from what is planned | Went wrong once, at the demo; corrected since |
 | Use AI as a learning tool and understand its output | Log kept; five AI mistakes found by checking |
 
-Working with Claude made me fast, but it also means I have to understand every part I hand in.
-**[fill in: what I find hardest to explain, and how I will practise it.]**
+Working with Claude made me fast, but it also means I have to understand every part I hand in. Hardest to
+explain is the maths of the learning model. I will practise by explaining it out loud from my own notes and by
+answering my talking points without looking, before the model is built.
 
 Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check
-differences, finish the impact statement, meet Mara, and let one or two people test the app. **[fill in: one personal goal, for example
-fixed hours per week.]**
+differences, finish the impact statement, meet Mara, and let family members and school friends test the app. My personal goal: fixed project days every week.
 
 ## My levels
 
 | LO | My level | Why | Still open |
 |---|---|---|---|
-| LO1 | **[fill in]** | **[fill in]** | Meeting with Mara; impact statement (2 of 11 sections); coach bias test with personas that differ in one thing only |
-| LO2 | **[fill in]** | **[fill in]** | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
-| LO3 | **[fill in]** | **[fill in]** | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
-| LO4 | **[fill in]** | **[fill in]** | User test with 1 or 2 gym-goers; open review point on usernames |
-| LO5 | **[fill in]** | **[fill in]** | **[fill in]** |
-| LO6 | **[fill in]** | **[fill in]** | Explain the learning model in my own words before it is built |
+| LO1 | Beginning–Proficient | Privacy by design, GDPR assessment with four gaps fixed, bias check on the calorie model; impact statement and legal check not done yet | Meeting with Mara; impact statement (2 of 11 sections); coach bias test with personas that differ in one thing only |
+| LO2 | Proficient | Every dataset assessed with ISO/IEC 5259-2, sources and licences documented, pipeline tested, data checked before use | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
+| LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
+| LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends; open review point on usernames |
+| LO5 | Beginning–Proficient | Know my strengths and weaknesses and acted on them; feedback used; work came in bursts | Fixed project days; ask Niek to validate checkpoint 6 |
+| LO6 | Proficient | AI used to learn, plan and criticise; boundaries set; AI use logged; five AI mistakes found by checking | Explain the learning model in my own words before it is built |
 
 ## References
 
 Anthropic. (2026). *Claude* [Large language model], used through Claude Code. https://www.anthropic.com/claude
-**[fill in: the model version, as in my group report.]**
+(model: Claude Opus 5.5)
 
 Meta. (2024). *Llama 3.2 3B* [Large language model], run locally through Ollama. https://www.llama.com

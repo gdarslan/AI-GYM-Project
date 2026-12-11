@@ -4,7 +4,7 @@ Every piece of feedback on this project, what I did with it, and where the evide
 Quotes are from FeedPulse and the portfolio feedback in Canvas.
 
 > **Draft.** Claude made this table at my request from my FeedPulse checkpoints, the decision log and the
-> commit history. Parts marked **[fill in]** are things only I can answer. Feedback on the group project (Achtse
+> commit history, and filled in the personal parts from my answers; I checked it. Feedback on the group project (Achtse
 > Barrier, poster) is in the group portfolio, not here.
 
 ## Feedback on the project
@@ -12,8 +12,8 @@ Quotes are from FeedPulse and the portfolio feedback in Canvas.
 | Date | From | Feedback | What I did | Evidence | Status |
 |---|---|---|---|---|---|
 | 2026-09-18 | Martijn | My first idea (a voice remote for my grandmother) had no suitable dataset to train on | Switched to a gym tracker, where data is available and I am a user myself | FeedPulse checkpoint 1; [data README](../../data/README.md) | Done |
-| 2026-09-18 | (my own plan) | First ideas: calories, muscle growth, recovery time, badges | Calories: MET formula, model tested and rejected. Muscle growth: progress page and body map. Recovery: 48-hour guideline, labelled as a heuristic. Badges: not built **[fill in: why]** | [Model card: calories](../ai-models/model-card-calories.md); `recovery_status` in `src/progress.py` | Partly |
-| 2026-09-25 | Niek | Be more specific in feedback notes: how does the hourglass method help my topic? Tell him when a checkpoint is done, so he can validate it | **[fill in: did I use the hourglass method, and where?]** Since then I write checkpoints in STARR form | FeedPulse checkpoints 3 to 7 | **[fill in]** |
+| 2026-09-18 | (my own plan) | First ideas: calories, muscle growth, recovery time, badges | Calories: MET formula, model tested and rejected. Muscle growth: progress page and body map. Recovery: 48-hour guideline, labelled as a heuristic. Badges: not built, because they are not AI and the priority became the coach and its testing | [Model card: calories](../ai-models/model-card-calories.md); `recovery_status` in `src/progress.py` | Partly |
+| 2026-09-25 | Niek | Be more specific in feedback notes: how does the hourglass method help my topic? Tell him when a checkpoint is done, so he can validate it | I did not use the hourglass method; I made my notes concrete with STARR instead. I still need to ask him to validate checkpoint 6 | FeedPulse checkpoints 3 to 7 | Partly |
 | 2026-11-06 | Hans | Writing feedback in STARR form is a good idea | Used STARR for the next checkpoints | FeedPulse checkpoints 4 and 5 | Done |
 | 2026-11-13 | Hans | Is AI really needed for something a formula can calculate (calories)? | The AI coach became the main AI feature: the code calculates, the AI explains. Calories use the MET formula | [Decision log](decisions.md) (2026-11-13); [feasibility notebook](../../notebooks/coach_feasibility.ipynb) | Done |
 | 2026-11-13 | Hans | A personal coach is privacy sensitive: check the idea with the legal consultants | Privacy by design (explicit consent, a separate AI consent, local model, no name or e-mail); GDPR assessment with 5 questions for Mara | [GDPR assessment](../security-privacy/gdpr.md); [security](../security-privacy/security.md) | **Open: meeting with Mara not held yet** |
@@ -32,6 +32,6 @@ Niek gave the same main point three times (2026-10-05, 2026-11-12 and in the com
 |---|---|---|---|
 | Add teachers' feedback to support my self-assessment | Gather feedback, then quote it per LO | Gathered: 5 checkpoints with teacher feedback after his first remark (2026-11-06, 11-13 twice, 11-24, 12-08), 4 of them after his second. Placed per LO: this log and the [Phase 3 record](reflection-phase3.md) | Gathered; placing per LO in progress |
 | Show how I processed the feedback to improve | Feedback → what I changed → evidence | The "What I did" column above | Started |
-| Explain why each document is evidence for that LO | One or two sentences per document: "this shows ... because ..." | Evidence sections of the [Phase 3 record](reflection-phase3.md) | **[fill in]** |
-| Link the evidence in the self-assessment and give an argued level per LO, using the rubric | A level per LO with a reason from the rubric | Level sections of the [Phase 3 record](reflection-phase3.md) | **[fill in]** |
-| Add client or peer feedback | People other than teachers | User test with 1–2 gym-goers (planned) | Open |
+| Explain why each document is evidence for that LO | One or two sentences per document: "this shows ... because ..." | Evidence sections of the [Phase 3 record](reflection-phase3.md) | Started: the LO texts say what the work shows; one sentence per document still to add |
+| Link the evidence in the self-assessment and give an argued level per LO, using the rubric | A level per LO with a reason from the rubric | "My levels" table in the [Phase 3 record](reflection-phase3.md) | Done (rubric still to check) |
+| Add client or peer feedback | People other than teachers | User test with family members and school friends (planned) | Open |
