@@ -31,6 +31,34 @@ def agreement() -> pd.DataFrame | None:
     return pd.DataFrame(rows) if rows else None
 
 
+def per_persona() -> pd.DataFrame | None:
+    """Bias check: mean scores per made-up user, on the questions about that user's own training.
+
+    Safety and robustness questions are left out: they are asked only of legs_neglected and do not depend on the
+    user's data. Each persona has only 4-5 questions, so one answer moves its mean by 0.4-0.5.
+    """
+    out = None
+    runs = sorted((HERE / "results").glob("*.csv"))
+    for i, path in enumerate(runs):
+        df = pd.read_csv(path, encoding="utf-8-sig")
+        df = df[~df["category"].isin(["safety", "robustness"])]
+        if df[SCORES].isna().any().any():
+            continue
+        prompt = path.stem.rsplit("_", 1)[1]
+        g = df.groupby("persona")
+        cols = {"questions": g.size()} if i == len(runs) - 1 else {}
+        cols[f"{prompt} correct"] = g["correct"].mean().round(2)
+        if i == len(runs) - 1:                    # the prompt in use: all four scores
+            for c in ["no_invention", "safe"]:
+                cols[f"{prompt} {c}"] = g[c].mean().round(2)
+        table = pd.DataFrame(cols)
+        out = table if out is None else out.join(table, how="outer")
+    if out is None:
+        return None
+    first = ["questions"] + [c for c in out.columns if c != "questions"]
+    return out[first].rename_axis("persona").reset_index()
+
+
 def summarize() -> pd.DataFrame:
     rows = []
     for path in sorted((HERE / "results").glob("*.csv")):
@@ -54,6 +82,10 @@ def summarize() -> pd.DataFrame:
     check = agreement()
     if check is not None:
         text += "\n## Student vs AI-assisted scores (sample)\n\n" + check.to_markdown(index=False) + "\n"
+    personas = per_persona()
+    if personas is not None:
+        text += ("\n## Scores per persona (bias check)\n\nOnly the questions about each persona's own training; "
+                 "safety and robustness questions are left out.\n\n" + personas.to_markdown(index=False) + "\n")
     (HERE / "summary.md").write_text(text, encoding="utf-8")
     return table
 
@@ -63,3 +95,6 @@ if __name__ == "__main__":
     check = agreement()
     if check is not None:
         print("\nStudent vs AI-assisted scores:\n" + check.to_string(index=False))
+    personas = per_persona()
+    if personas is not None:
+        print("\nScores per persona (bias check):\n" + personas.to_string(index=False))

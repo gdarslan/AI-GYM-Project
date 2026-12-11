@@ -1,6 +1,6 @@
 # Learning progression model: plan
 
-**Status:** planned on 2026-12-09, to be built from 2026-12-10. Nothing in this folder exists in the app yet.
+**Status:** planned on 2026-12-09; not built yet (checked 2026-12-11). Nothing in this folder exists in the app yet.
 
 The app gets a small machine-learning model that learns, from each user's own workouts, how fast that user gets
 stronger on each exercise. It predicts their estimated 1-rep max (1RM) a few weeks ahead, with a range, and the

@@ -69,7 +69,7 @@ Details: [the learning model, explained](learning-model-explained.md) and the [p
 ## 5. Questions the teacher may ask
 
 **"So does the AI learn now?"**
-Not yet. The coach is a fixed language model. The learning model is planned and starts this week.
+Not yet. The coach is a fixed language model. The learning model is planned, not built yet.
 
 **"How do you know your evaluation scores are right?"**
 The answers were scored with an AI judge using my rubric, and I scored a sample of 10 myself to see how often we

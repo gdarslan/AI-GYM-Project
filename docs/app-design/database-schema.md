@@ -29,7 +29,8 @@ replaced by "deleted account".
 
 ## exercises
 
-The exercise library: 876 exercises from free-exercise-db, descriptions from megaGym.
+The exercise library: 876 exercises from free-exercise-db, descriptions from megaGym, plus 12 entries from
+`data/activities.csv` (11 classes such as yoga, and the air bike), 888 in total.
 
 | Column | Type | Required | Notes |
 |---|---|---|---|
@@ -41,6 +42,7 @@ The exercise library: 876 exercises from free-exercise-db, descriptions from meg
 | `level` | VARCHAR(20) | yes |  |
 | `category` | VARCHAR(30) | yes |  |
 | `description` | TEXT | no |  |
+| `met` | FLOAT | no | classes only: MET value from the Compendium 2024 |
 
 ## users
 

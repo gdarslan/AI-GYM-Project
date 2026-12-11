@@ -12,7 +12,7 @@ How an exercise is logged follows from free-exercise-db's own fields (`exercise_
 
 | Kind | Rule | Logged as |
 |---|---|---|
-| cardio | category = cardio (14 exercises) | minutes at a level 1–10 |
+| cardio | category = cardio (14 exercises in free-exercise-db, plus the air bike from `data/activities.csv`) | minutes at a level 1–10 |
 | timed | category = stretching, or the name contains plank, hold, wall sit or isometric | sets × seconds |
 | bodyweight | equipment = body only | sets × reps, optional extra kg |
 | weighted | everything else | sets × reps × kg |
@@ -54,7 +54,8 @@ change %      = (best e1RM in the last week done − best e1RM in the first week
 ## Neglected muscles, recovery and having enough data
 
 - **Neglected:** a major muscle group not trained for ≥ 10 days, or not at all in the period. Nothing is flagged
-  when the user's history is shorter than 10 days. *Design choice.*
+  when the user's history is shorter than 10 days, and muscle groups the user rests because of a marked injured
+  area are never flagged. *Design choice.*
 - **Recovery:** "recovering" if trained less than 2 days (48 hours) ago, else "ready". A rule of thumb in line with
   the ACSM advice to train each major muscle group on 2–3 days a week as a novice (ACSM, 2009); *not a prediction*,
   and labelled as a guideline in the app.
@@ -67,7 +68,7 @@ change %      = (best e1RM in the last week done − best e1RM in the first week
 |---|---|
 | weighted | **Double progression** within the goal's rep range: below the range, keep the weight until the bottom of the range; inside it, add one rep; at the top, add 2.5 kg (upper body) or 5 kg (lower body) and start again at the bottom |
 | weighted, stalled | about 90% of the weight (rounded to 2.5 kg) for the top of the range, then build back up |
-| bodyweight | add one rep, up to 20; then make it harder |
+| bodyweight, no extra weight | add one rep, up to 20; then make it harder (with extra weight, the weighted rule applies) |
 | timed | hold 5 seconds longer, up to 120 seconds |
 | cardio | 5 minutes longer; from 45 minutes, one level harder instead |
 
