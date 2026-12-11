@@ -63,4 +63,5 @@ Run from the project root:
 | `free_exercise_db.csv` | free-exercise-db | 876 | The app's exercise library and muscle mapping for the progress analysis (primary and secondary muscles) |
 | `megagym_exercises.csv` | megaGym | 2,909 | Exercise descriptions in the app (190 library exercises with the same name) and backup muscle mapping |
 
-The cleaning choices are documented in `src/data_prep.py` and in `docs/data-quality/sprint-notes/`.
+Why each dataset was chosen, which parts are used and how each is cleaned: `docs/data-quality/dataset-choices.md`.
+The cleaning code is in `src/data_prep.py`; the Phase 2 notes are in `docs/data-quality/sprint-notes/`.
