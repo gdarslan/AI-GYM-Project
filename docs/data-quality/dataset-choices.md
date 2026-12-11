@@ -4,6 +4,12 @@ This document explains, per dataset, where it comes from, why I chose it, which 
 and what is cleaned. Licences and download steps are in [`data/README.md`](../../data/README.md); the quality
 measures are in [data-quality.md](data-quality.md).
 
+## How I found the datasets
+
+I searched Kaggle and GitHub for exercise, calorie and strength data. I took the datasets that came up and
+looked suitable; the other results were similar, so I think the choice was fair. Each one was then checked
+against the rules below.
+
 ## How I choose a dataset
 
 A dataset is only used when it passes these checks, in this order:
@@ -106,6 +112,13 @@ A dataset is only used when it passes these checks, in this order:
   - It is public domain, and 99.7% of the results come from official competitions.
 - **Used (plan, 7 of 42 columns):** date, sex, age, body weight, and the best squat, bench press and deadlift,
   plus a lifter number.
+- **Professional data: a risk and an advantage.**
+  - **Risk:** these are competition athletes, not ordinary gym-goers. They are stronger and more experienced,
+    so a model that learns from them may expect too much, or the wrong pattern, from a beginner.
+  - **Advantage:** they are real people with real, lifted results, not numbers made up by a program, so the
+    progress pattern in it (fast gains, then slowing down and plateaus) is real.
+  - **Who it helps most:** the app's **expert** users, who train most like these lifters. For beginners it fits
+    least, which is why each user's own gain is learned from their own workouts.
 - **Left out, and why:**
   - **Names:** they are personal data under GDPR, even though they are public. They are replaced by a number on
     loading and never shown.
