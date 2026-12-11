@@ -171,12 +171,17 @@ are stronger, train more regularly, and are about two men for every woman. So th
   results for women and men and for under and over 50 separately (the app already treats 50+ users more carefully).
   A clear difference is written down as a limitation in the model card and the impact statement.
 
-**Compared with four baselines:**
+**Compared with five baselines:**
 
 1. **No change:** the last estimated 1RM stays the same.
 2. **Fixed rule:** +2.5 kg a week for everyone.
 3. **Prior only:** the starting assumption, never updated with the user's data.
 4. **Bayesian straight line:** the first design.
+5. **Classic machine learning:** a gradient-boosting regression model trained once on the same training lifters.
+   It predicts the next 1RM from the last 1RM, the gain so far, the number of earlier results, the weeks since
+   the last one, sex, age and body weight. It answers the question "why not a normal ML model?" with numbers.
+   Unlike the Kalman filter, it does not update per user after training and gives no range, so only its error is
+   compared. It is trained on public OpenPowerlifting data only, never on app users' data.
 
 **Two measures:**
 
@@ -190,13 +195,14 @@ are stronger, train more regularly, and are about two men for every woman. So th
 - [ ] `src/learning.py`: Kalman filter, prior per experience level, set filter and typo check, prediction with range, tests (3 h)
 - [ ] OpenPowerlifting: download, licence check in `data/README.md`, cleaning in `src/data_prep.py` (lifters with 5+ competitions, names removed, failed lifts and DQ/DD/NS left out, one row per lifter and date), split by lifter and stratified by sex; data quality measures from `docs/data-quality/data-quality.md` section 5 (1.5 h)
 - [ ] Training: learn *Q* by maximum likelihood on the training lifters (1.5 h)
-- [ ] Notebook: walk-forward learning curve and coverage on the test lifters, four baselines, plus made-up users and my own training; results for early-career lifters, by sex and by age (50+); learned vs default *Q* on app-like data; written up as evidence (3 h)
+- [ ] Notebook: walk-forward learning curve and coverage on the test lifters, five baselines, plus made-up users and my own training; results for early-career lifters, by sex and by age (50+); learned vs default *Q* on app-like data; written up as evidence (3 h)
+- [ ] Classic ML baseline (baseline 5): gradient boosting on the training lifters, same walk-forward test, error only (2 h, optional: cut together with the screens)
 - [ ] Database and API: consent `consent_learning` (off by default), `GET /me/predictions`, export (1.5 h)
 - [ ] Screens: switch on the Privacy page, predictions with range on the Progress page (1.5 h)
 - [ ] AI coach: predictions for the asked exercise, prompt v5, two evaluation questions (1.5 h)
 - [ ] Model card for the progression model, README, architecture diagram updated (1 h)
 
-About 14.5 hours in total. If time runs out, cut the screens and prompt v5 first, never `src/learning.py`, the
+About 16.5 hours in total. If time runs out, cut the screens, prompt v5 and the classic ML baseline first, never `src/learning.py`, the
 training or the notebook: the teacher's focus is the model and its testing.
 
 ## Open questions

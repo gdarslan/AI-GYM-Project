@@ -47,7 +47,7 @@ every workout. The language model does not learn; it only explains these learned
   histories from OpenPowerlifting (public competition results). Two other settings (how noisy a gym session is,
   the starting guess per level) are assumptions, because competition data cannot show them; the test checks them.
 - **Proof that it learns:** a learning curve on real lifters it was never trained on, and on my own training. Its prediction error should drop
-  as it sees more sessions and end below four baselines that do not learn. I also check that its 80% range really
+  as it sees more sessions and end below five baselines, including a classic ML model. I also check that its 80% range really
   contains the result about 80% of the time.
 
 Details: [the learning model, explained](learning-model-explained.md) and the [plan with the C4 diagram](../docs/ai-models/learning-model/README.md).

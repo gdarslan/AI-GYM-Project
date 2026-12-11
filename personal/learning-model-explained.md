@@ -32,7 +32,7 @@ gets the learned numbers and puts them into words.
 | **Bayesian?** | Yes: starts from a prior (a guess by experience level) and updates it with data; gives an uncertainty range | No |
 | **Personalised?** | Yes: one model per user and exercise, learning only from that user's data | No: the same model for everyone; personal only through the data in its prompt |
 | **How we train it** | One shared setting, how fast progress may change (*Q*), is learned by maximum likelihood on real lifters' histories (OpenPowerlifting). The other two (how noisy a gym session is, the starting guess) are assumptions I check | Prompt engineering: we change its instructions (prompt v1 → v4) and give it the calculated numbers |
-| **How we validate it** | Walk-forward test on real lifters it was never trained on, plus my own training: learning curve against 4 baselines, coverage of the 80% range | 26 test questions scored with a rubric (correct, relevant, no invention, safe) |
+| **How we validate it** | Walk-forward test on real lifters it was never trained on, plus my own training: learning curve against 5 baselines (one is a classic ML model), coverage of the 80% range | 26 test questions scored with a rubric (correct, relevant, no invention, safe) |
 
 **Is it really machine learning, or just a formula?** It is machine learning, in two ways:
 
