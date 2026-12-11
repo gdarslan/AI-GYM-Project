@@ -190,9 +190,10 @@ filter I can explain at the level of my own notes (a level, a weekly gain, and h
 not yet the maths. The frontend was mostly built by the AI assistant with Streamlit. It is still a weakness, but
 Hans said the AI model matters most, so I chose to spend my time there.
 
-My work came in bursts: 13 November, then nothing between 16 November and 7 December, then three full days.
-In between, my group project took most of my time. Next phase I will work on this project on fixed days every
-week, so progress is steady and visible.
+At the start my work was scattered: 13 November, then nothing between 16 November and 7 December, because my
+group project took most of my time. I noticed this and fixed it. Since 7 December I work on the project on
+fixed days, so I am much more organised now and my progress is steady and visible. I will keep working this way
+in the next phase.
 
 My core values are honesty and fairness, as in my group report. Honesty shows in how I handled my
 own mistake at the demo (see the reflection) and in marking what is planned and what is built. Care for users shows
@@ -308,7 +309,7 @@ differences, meet Mara, and let family members and school friends test the app. 
 | LO2 | Proficient | Every dataset assessed with ISO/IEC 5259-2, sources and licences documented, pipeline tested, data checked before use | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
 | LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
 | LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends; open review point on usernames |
-| LO5 | Proficient | Know my strengths and weaknesses and acted on them; feedback used; work came in bursts | Fixed project days |
+| LO5 | Proficient | Know my strengths and weaknesses and acted on them; feedback used; my work was scattered at first, but I fixed it and now work on fixed days | Keep working on fixed days |
 | LO6 | Proficient | AI used to learn, plan and criticise; boundaries set; AI use logged; five AI mistakes found by checking | Explain the learning model in my own words before it is built |
 
 ## References
