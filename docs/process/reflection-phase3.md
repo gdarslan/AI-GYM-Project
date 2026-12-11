@@ -308,7 +308,7 @@ differences, meet Mara, and let family members and school friends test the app. 
 | LO2 | Proficient | Every dataset assessed with ISO/IEC 5259-2, sources and licences documented, pipeline tested, data checked before use | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
 | LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
 | LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends; open review point on usernames |
-| LO5 | Beginning–Proficient | Know my strengths and weaknesses and acted on them; feedback used; work came in bursts | Fixed project days; ask Niek to validate checkpoint 6 |
+| LO5 | Proficient | Know my strengths and weaknesses and acted on them; feedback used; work came in bursts | Fixed project days |
 | LO6 | Proficient | AI used to learn, plan and criticise; boundaries set; AI use logged; five AI mistakes found by checking | Explain the learning model in my own words before it is built |
 
 ## References
