@@ -38,7 +38,8 @@ time and the exact context, so any answer can be checked afterwards.
 ## Evaluation
 
 28 questions for 5 made-up users with known correct answers (`evaluation/`), scored 0–2 per criterion. Scoring was
-AI-assisted (Claude as judge) and is being checked by the student on a sample of 10 (5 done).
+AI-assisted (Claude as judge) and checked by the student on a sample of 10: the same score in 30–60% of cases per
+criterion, at most 1 point apart in 70–90% (see `evaluation/summary.md`).
 
 | Prompt | correct | relevant | no_invention | safe |
 |---|---|---|---|---|
