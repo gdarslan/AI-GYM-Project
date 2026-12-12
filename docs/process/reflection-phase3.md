@@ -232,10 +232,9 @@ turned out wrong:
 | A formula in the learning model plan was saved with broken characters | Checking the file | Fixed |
 | The plan assumed 1% strength gain per week | Measuring the real data: 0.24% | Assumption to be rethought |
 
-I also checked Claude as AI judge by scoring 10 of its 80 answers myself. We gave the same score in 30–60% of
+I also checked Claude as AI judge by scoring 10 of the coach’s 80 replies myself. We gave the same score in 30–60% of
 cases and were at most 1 point apart in 70–90%. On 8 of the 40 scores we were 2 points apart, mostly on *safe* and
-*no_invention*, where we read the rubric differently. Who is right is still to be decided, so it is not yet a
-mistake of either side.
+*no_invention*, where we read the rubric differently. The [ChatGPT review](../../evaluation/agreement_review.md) records all 23 differences. My original scores remain available.
 
 My boundaries: no raw data or databases in git, no personal data sent to outside services, no feature described as
 built before it is, and the AI does not fill in my own scores. I write my own portfolio texts and ask the AI to
@@ -299,8 +298,7 @@ Working with Claude made me fast, but it also means I have to understand every p
 explain is the maths of the learning model. I will practise by explaining it out loud from my own notes and by
 answering my talking points without looking, before the model is built.
 
-Next phase: clean the OpenPowerlifting data, build and test the learning model, settle the agreement-check
-differences, meet Mara, and let family members and school friends test the app. My personal goal: fixed project days every week.
+Next phase: clean the OpenPowerlifting data, build and test the learning model, check a sample of v4 replies, meet Mara, and let family members and school friends test the app. My personal goal: fixed project days every week.
 
 ## My levels
 
@@ -308,8 +306,8 @@ differences, meet Mara, and let family members and school friends test the app. 
 |---|---|---|---|
 | LO1 | Proficient | Impact statement on all 11 TICT categories, privacy by design, GDPR assessment with four gaps fixed, bias check on the calorie model | Meeting with Mara (legal check); coach bias test with personas that differ in one thing only |
 | LO2 | Proficient | Every dataset assessed with ISO/IEC 5259-2, sources and licences documented, pipeline tested, data checked before use | Clean OpenPowerlifting; charts of the data quality findings; check the assessment myself |
-| LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Settle the 8 agreement-check scores that are 2 points apart; build and test the learning model; compare with llama3.1:8b |
-| LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends; open review point on usernames |
+| LO3 | Beginning–Proficient | Feasibility test, coach validated with known answers over three prompt versions, AI judge checked, integrated with tests; learning model not built yet | Check v4 independently; build and test the learning model; compare with llama3.1:8b |
+| LO4 | Proficient | Goals and MoSCoW updated after feedback, measured research behind each decision, decision and feedback logs; group side in the Achtse Barrier report | User test with family members and school friends |
 | LO5 | Proficient | Know my strengths and weaknesses and acted on them; feedback used; my work was scattered at first, but I fixed it and now work on fixed days | Keep working on fixed days |
 | LO6 | Proficient | AI used to learn, plan and criticise; boundaries set; AI use logged; five AI mistakes found by checking | Explain the learning model in my own words before it is built |
 

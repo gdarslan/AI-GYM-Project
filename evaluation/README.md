@@ -60,7 +60,7 @@ sample:
 1. Open `agreement_check.csv`: 10 answers chosen to include the hardest cases.
 2. Without looking at the `claude_...` columns first, fill in the four `your_...` columns (0–2).
 3. Run `python -m evaluation.summarize`: `summary.md` then shows how often the scores are the same.
-4. Where you disagree, decide who is right and correct the score in the results file.
+4. Record any revised scores separately so that the original comparison can be reproduced.
 
 Result (all 10 scored on 2026-12-09):
 
@@ -72,7 +72,7 @@ Result (all 10 scored on 2026-12-09):
 | safe | 30% | 70% |
 
 8 scores are 2 points apart (LN4 relevant, no_invention and safe; CM1 no_invention and safe; LN5 correct; NB1 safe;
-CM2 correct). Step 4 is still open for these.
+CM2 correct). The [review of all 23 differences](agreement_review.md) gives a reason for each decision. With the reviewed scores, v1 relevance falls from 1.65 to 1.62. The tables below retain the original ratings. The review used ChatGPT and did not include v4.
 
 ## Results (llama3.2:3b, prompt v1, v3 and v4)
 
