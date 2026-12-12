@@ -70,7 +70,7 @@ The picture shows where the data goes; the table lists each kind of data. Editab
   consent (recital 32; CJEU *Planet49*, C-673/17), so it now starts empty.
 - **Withdrawing consent:** for the AI coach, one switch. For training data, by deleting the account (art. 7(3): as
   easy as giving it).
-- **Age:** sign-up requires age 16 or older. In the Netherlands 16 is the age of digital consent (art. 8, UAVG).
+- **Age:** sign-up requires age 16 or older. In the Netherlands 16 is the age of digital consent (GDPR art. 8; UAVG art. 5).
 - **Proof:** time and privacy-notice version are stored per user, and changes are recorded in the audit log.
 
 ## 5. Rights of the user

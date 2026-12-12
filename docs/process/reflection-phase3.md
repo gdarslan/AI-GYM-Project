@@ -268,6 +268,7 @@ AI tools: Claude (Anthropic) through Claude Code for development; Llama 3.2 3B i
 | 9 Dec | GDPR assessment (LO1) | Drafted the assessment against the code; fixed the four gaps with tests | Decided to fix all four and to ask users to agree again (notice v1.2) |
 | 9–11 Dec | Impact statement (LO1) | Checked facts and English; made the Word version with a contents table | Wrote all 11 sections myself |
 | 9 Dec | This record (LO5, LO6) | Drafted it from my documents, also the personal parts from my answers | Gave the answers; checked every part |
+| 12 Dec | Phase 3 report update (LO3, LO4) | Updated the Word report with the work since 13 November | Asked for it; **[fill in: read it through and what I changed]** |
 
 ## Reflection
 
