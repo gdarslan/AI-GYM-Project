@@ -250,24 +250,25 @@ and criticise than only to produce.
 
 ## AI-use log
 
-AI tools: Claude (Anthropic) through Claude Code for development; Llama 3.2 3B inside the app.
+I used Claude Code for development and ChatGPT for analysis and editing. The coach in the app runs Llama 3.2 3B locally. One check that changed how I use AI was scoring ten replies myself before looking at Claude’s ratings. I recognised the numbers in a cycling answer but missed that they belonged to rowing.
 
-| Date | Task (LO) | What Claude did | What I did |
+| Date | Task | My decisions and checks | AI contribution |
 |---|---|---|---|
-| 13 Nov | Feasibility test (LO3) | Wrote the notebook | Made it the first step; checked answers against known facts |
-| 13 Nov | Build the app (LO1, LO3) | Wrote API, database, screens, logins, privacy features, tests | Chose what to build and in what order; tested by using the app |
-| 13 Nov | Evaluation set-up (LO3) | Wrote questions, test users, scripts | Chose the four scores; checked the expected answers |
-| 7 Dec | Score the evaluation (LO3) | Scored 80 answers as AI judge | Decided on my own sample check; stated AI-assisted scoring |
-| 8 Dec | Prompt v4 (LO3) | Analysed v3 errors, proposed v4 | Kept the data the same so the effect could be measured |
-| 8 Dec | Exercise levels, consent (LO1) | Wrote the code and tests | Chose the age 50 rule and asking users to agree again |
-| 9 Dec | Injury field (LO1) | Wrote the feature and tests | Teacher's idea; set the rule that the AI never sees it |
-| 9 Dec | Learning model (LO3) | Explained the Kalman filter, drafted the plan | Corrected my claim; made learning opt-in; wrote my own notes |
-| 9 Dec | OpenPowerlifting (LO2) | Downloaded and measured the data | Asked if powerlifters fit my users; kept raw data out of git |
-| 9 Dec | Data quality (LO2) | Drafted the ISO assessment | Asked for a second check; still to check it myself |
-| 9 Dec | GDPR assessment (LO1) | Drafted the assessment against the code; fixed the four gaps with tests | Decided to fix all four and to ask users to agree again (notice v1.2) |
-| 9–11 Dec | Impact statement (LO1) | Checked facts and English; made the Word version with a contents table | Wrote all 11 sections myself |
-| 9 Dec | This record (LO5, LO6) | Drafted it from my documents, also the personal parts from my answers | Gave the answers; checked every part |
-| 12 Dec | Phase 3 report update (LO3, LO4) | Updated the Word report with the work since 13 November | Asked for it; **[fill in: read it through and what I changed]** |
+| 13 Nov | Feasibility (LO3) | I started with a workout history I knew and checked which facts the coach could recover from it. | Claude wrote the feasibility notebook. |
+| 13 Nov | Application (LO1, LO3) | I chose the features, their order and the account permissions. I tried the main workflows in the app. | Claude generated the API, database, screens, login and privacy features, and tests. |
+| 13 Nov | Evaluation design (LO3) | I chose four criteria and checked the expected answers against the test profiles. | Claude drafted the questions, simulated users and evaluation scripts. |
+| 7 Dec | Scoring (LO3) | I decided to check a sample independently. I later scored ten difficult replies and compared all 40 ratings with Claude’s. | Claude scored the 80 saved replies. |
+| 8 Dec | Prompt v4 (LO3) | I kept the training data fixed so I could compare v3 and v4 on the same questions. | Claude analysed v3 errors and proposed changes to the prompt. |
+| 8 Dec | Exercise levels and consent (LO1) | I chose the age threshold for expert exercises and required members to review the updated notice. | Claude implemented and tested the rules. |
+| 9 Dec | Injury field (LO1) | After Hans’s suggestion, I decided to filter targets in the app and leave the injury selection out of the structured summary. | Claude implemented the field and tests. |
+| 9 Dec | Learning model (LO3) | I corrected my explanation of what changes after a workout, wrote my own notes and chose separate opt-in consent for the proposed model. | Claude explained the Kalman filter and drafted the plan. |
+| 9 Dec | OpenPowerlifting (LO2) | I questioned how well competitive lifters represent everyday gym users and kept the raw files out of Git. | Claude downloaded the data and calculated the initial measures. |
+| 9 Dec | Data quality (LO2) | I requested a second check of the ISO assessment. It exposed a score of 0.75 marked as meeting a target of 1.00. My own review of the full table is still pending. | Claude drafted the assessment. |
+| 9 Dec | Privacy review (LO1) | I chose to address all four gaps and ask members to accept notice v1.2 again. | Claude compared the assessment with the code, implemented the changes and added tests. |
+| 9–11 Dec | Impact statement (LO1) | I wrote the 11 sections and considered how my design choices affect different users. | Claude checked facts and English and prepared the Word layout. |
+| 9 Dec | Reflection (LO5, LO6) | I supplied the personal examples and reviewed the draft against my own experience. | Claude organised my project records and answers into a draft. |
+| 12 Dec | Development report (LO3, LO4) | I requested an update covering the work since the November review, including the coach evaluation and privacy changes. | Claude updated the Word report. |
+| 12–13 Dec | Portfolio review (LO4, LO6) | I asked for a clearer link between feedback, decisions and evidence for each outcome. I also requested diagrams to explain the architecture. | ChatGPT edited the reports, adapted diagrams, checked saved scores and documented the [23 rating differences](../../evaluation/agreement_review.md). |
 
 ## Reflection
 
