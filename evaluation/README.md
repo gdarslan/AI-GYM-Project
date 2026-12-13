@@ -1,15 +1,18 @@
-# Coach evaluation
+# Evaluating the AI coach
 
-Measures how far the AI coach can be trusted, and whether each change to the prompt or model made it better.
-The answers are scored with the rubric below. The v1, v3 and v4 runs were scored **AI-assisted** (Claude, an LLM used
-as a judge) and checked by the student on a sample (see *AI-assisted scoring*); the scripts only prepare and
-summarise.
+How reliably does the coach match a recommendation to the right exercise? The evaluation uses simulated training histories with known answers to compare factual accuracy, relevance, invented details and safety.
 
-## What is in here
+Claude assisted with scoring 80 replies across three prompt versions. The student independently scored a sample from v1 and v3. The [agreement review](agreement_review.md) explains the differences. A separate review of v4 is still pending.
+
+[Results](summary.md) · [Test questions](questions.json) · [Model card](../docs/ai-models/model-card-coach.md)
+
+![Next-session targets with a reason for each suggested change](../docs/process/figures/lo3-next-session-targets.png)
+
+## Evaluation files
 
 | File | What it is |
 |---|---|
-| `questions.json` | 28 questions for 5 made-up users (`src/personas.py`), each with the correct answer and keywords for a rough automatic check |
+| `questions.json` | 28 questions for five simulated users (`src/personas.py`), each with the correct answer and keywords for a rough automatic check |
 | `run_eval.py` | Asks every question and saves the answers to `results/<model>_<prompt>.csv` |
 | `summarize.py` | Puts all runs side by side in `summary.md` |
 | `results/` | One CSV per model and prompt version, with empty score columns |

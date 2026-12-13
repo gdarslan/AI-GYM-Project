@@ -1,13 +1,10 @@
-# GDPR assessment
+# Privacy and GDPR assessment
 
-**Status:** draft, 2026-12-09. Checked against the code on that date (`app/`, `src/`). This is a student's
-assessment, not legal advice; the open questions at the end are for the meeting with Mara.
+**Student review · Draft · 9 December 2026**
 
-**In short:** the app processes workout and body data, which can count as health data, so it relies on explicit
-consent (GDPR art. 9(2)(a)). Everything runs on one laptop: no data goes to another company or outside the EU. The
-users' rights (access, correction, erasure, portability) are built in and tested. Four gaps found in this
-assessment were fixed on 2026-12-09 (section 9). Still open: an unencrypted database file and no data-breach
-procedure, both needed only before a real launch.
+This review follows a member’s data from registration through a coaching request to account deletion. The prototype requests explicit consent for training data and separate permission for coaching. Section 9 records four changes made during the review.
+
+The local database remains unencrypted, and a breach response procedure is still outstanding. The final section lists questions for Mara about the proposed legal basis and handling of potentially sensitive data. This document records a student assessment and does not establish compliance.
 
 ## 1. Roles
 

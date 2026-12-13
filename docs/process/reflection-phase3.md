@@ -1,8 +1,10 @@
-# Phase 3 record: learning outcomes and reflection
+# Phase 3 reflection and learning outcomes
 
-Phase 3 ran from 2026-11-13 to 2026-12-09. For each learning outcome I start with the official description, then
-write what I did, which feedback I got and used, and where the evidence is. My levels are in a table at the end.
-All feedback is in the [feedback log](feedback-log.md) and all main decisions in the [decision log](decisions.md).
+**13 November – 9 December 2026**
+
+When I demonstrated the coach, I could show that its answers changed after a workout. Explaining why required a closer look at the summary passed to the model. That distinction between updated context and model training became central to my reflection.
+
+Each section connects a learning outcome to my work, [teacher feedback](feedback-log.md) and [design decisions](decisions.md). My self-assessment follows the evidence.
 
 Claude (Anthropic) drafted this record at my request from my project documents, FeedPulse checkpoints and commit
 history, including the personal parts, from what I told it. I checked and corrected all of it (see the
@@ -169,7 +171,7 @@ keep a project guide with status and open items, a decision log and a feedback l
 STARR form since Hans suggested it.
 
 **Evidence.** Proposal v3 and MoSCoW v3, [decision log](decisions.md), [feedback log](feedback-log.md),
-[project guide](../README.md), [Phase 3 report](reports/), git history, figures 11 and 12.
+[project guide](../README.md), [Phase 3 report](reports/Phase_3_Development_Report_AI_Gym.docx), git history, figures 11 and 12.
 
 ![Decision log](figures/lo4-decision-log.png)
 *Figure 11. Decision log: every main choice with date, reason and evidence.*
@@ -205,7 +207,7 @@ reflection) instead of the hourglass method. For
 the second, I keep the project status visible in one place and wrote my correction down instead of only saying it.
 
 **Evidence.** [Feedback log](feedback-log.md), [decision log](decisions.md),
-[talking points](../../personal/talking-points.md), Sprint 2 record, git history.
+private presentation notes, Sprint 2 record, git history.
 
 ## LO6: AI-Augmented Learning
 
@@ -246,7 +248,7 @@ wrote that I had not kept a log of my AI use. In this phase I kept one (below), 
 and criticise than only to produce.
 
 **Evidence.** The AI-use log below, [coach evaluation](../../evaluation/README.md), `evaluation/agreement_check.csv`,
-[learning model explained](../../personal/learning-model-explained.md), [Phase 3 report](reports/) section 9.
+[learning model design](../ai-models/learning-model/README.md), [Phase 3 report](reports/Phase_3_Development_Report_AI_Gym.docx) section 9.
 
 ## AI-use log
 

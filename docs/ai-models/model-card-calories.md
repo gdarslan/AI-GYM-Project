@@ -1,10 +1,8 @@
-# Model card – calorie prediction experiment
+# Calorie prediction model card
 
-**Decision:** the app does **not** use a trained calorie model. It uses the MET formula with values from the 2024
-Adult Compendium of Physical Activities. The trained models only beat the formula on data that is probably
-synthetic, and all of them fail on a second dataset.
+**The app estimates calories with the MET formula.** Linear regression and random forest performed well on short sessions in the training dataset. On a second dataset, only one of 973 sessions fell within the original duration range. The results offered little support for using either model on longer workouts.
 
-Source of every number below: `notebooks/calorie_model_starter.ipynb` (sections 2–5) and `notebooks/results/model_results.csv`.
+[Experiment notebook](../../notebooks/calorie_model_starter.ipynb) · [Results by feature set](../../notebooks/results/model_results.csv) · [Formula sources](../app-design/formulas.md)
 
 ## Data
 

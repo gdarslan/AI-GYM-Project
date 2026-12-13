@@ -1,8 +1,10 @@
-# Data quality assessment (LO2), linked to ISO/IEC 5259-2:2024
+# Data quality assessment · LO2
 
-Draft, 2026-12-09. This document assesses the data used in this project with the data quality model of
-**ISO/IEC 5259-2:2024**, *Artificial intelligence: Data quality for analytics and machine learning (ML),
-Part 2: Data quality measures*.
+**Draft · 9 December 2026**
+
+A complete dataset can still give misleading predictions. All 15,000 training sessions have calorie labels, yet their durations cover almost none of the second dataset. This assessment examines completeness, consistency and fitness for each intended use.
+
+The assessment uses the public structure of **ISO/IEC 5259-2:2024**. The measures below are project-specific and await comparison with the full standard.
 
 **Sources:**
 - **Characteristic names and clause numbers:** taken from the standard's public table of contents (preview).

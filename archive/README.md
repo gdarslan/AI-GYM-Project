@@ -1,6 +1,6 @@
-# Archive
+# Archived coaching experiments
 
-Files that are no longer used, kept for reference. Nothing in the app, tests or evaluation reads them.
+This folder preserves the unscored v2 responses for comparison with later prompts. The application, test suite and [current evaluation](../evaluation/) run independently of these files.
 
 | File | What it is | Why archived |
 |---|---|---|

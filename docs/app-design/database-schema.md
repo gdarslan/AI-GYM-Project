@@ -1,7 +1,6 @@
-# Database schema
+# Workout and account database
 
-SQLite through SQLAlchemy (`app/db.py`). Generated from the code, so it matches the running app. Deleting a
-user deletes their sessions, workouts, sets, conversations, messages and feedback (right to erasure).
+The diagram traces a user account through sessions, workouts, individual sets and coaching conversations. The [SQLAlchemy definitions](../../app/db.py) specify how SQLite stores each relationship. Account deletion also removes the associated sessions, training records, conversations, messages and feedback.
 
 ```mermaid
 erDiagram
