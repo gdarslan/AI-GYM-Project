@@ -1,13 +1,13 @@
 # AI Gym Coach
 
-Start with the [Overview](process/records/AI_Gym_Coach_Overview.docx) for my self-assessment, teacher feedback and evidence for each learning outcome.
+Start with the [Overview](process/reports/AI_Gym_Coach_Overview.docx) for my self-assessment, teacher feedback and evidence for each learning outcome.
 
 - [Impact Statement](process/reports/Impact_Statement_AI_Gym_Coach.docx)
 - [Phase 3 Development Report](process/reports/Phase_3_Development_Report_AI_Gym_Coach.docx)
 - [Data Quality Assessment](process/reports/Data_Quality_Assessment_AI_Gym_Coach.docx)
 - [AI Coach Evaluation](process/reports/AI_Coach_Evaluation_Report.docx)
-- [Security and GDPR](process/records/Security_and_GDPR_Assessment_AI_Gym_Coach.docx)
-- [Personal Reflection and AI-Augmented Learning](process/records/Personal_Reflection_and_AI_Augmented_Learning.docx)
+- [Security and GDPR](process/reports/Security_and_GDPR_Assessment_AI_Gym_Coach.docx)
+- [Personal Reflection and AI-Augmented Learning](process/reports/Personal_Reflection_and_AI_Augmented_Learning.docx)
 
 ## Folders
 
