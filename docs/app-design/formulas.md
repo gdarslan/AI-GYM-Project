@@ -1,7 +1,10 @@
-# Formulas
+# Training metrics and calculation methods
 
-Every number the app calculates, with its inputs and where it comes from. None of these is AI: they are plain,
-tested code (`src/progress.py`, `src/calories.py`; tests in `tests/`). The AI coach only explains their results.
+A target on the next-session screen starts with a recorded set. This reference traces each calculation back to its inputs and distinguishes published formulas from design assumptions that still need user testing.
+
+[Progress calculations](../../src/progress.py) · [Calorie estimates](../../src/calories.py) · [Automated checks](../../tests/)
+
+![Next-session targets with a reason for each suggested change](../process/figures/lo3-next-session-targets.png)
 
 Each value is marked **sourced** (taken from a published source) or **design choice** (our own decision, with
 the reason). Design choices are the first thing to revisit with real users.

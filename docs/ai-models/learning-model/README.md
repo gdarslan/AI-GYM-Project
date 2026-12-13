@@ -1,12 +1,10 @@
-# Learning progression model: plan
+# Research proposal for individual strength forecasts
 
-**Status:** planned on 2026-12-09; not built yet (checked 2026-12-11). Nothing in this folder exists in the app yet.
+**Design stage · December 2026**
 
-The app gets a small machine-learning model that learns, from each user's own workouts, how fast that user gets
-stronger on each exercise. It predicts their estimated 1-rep max (1RM) a few weeks ahead, with a range, and the
-prediction gets more precise with every workout they log. Because it learns a speed that can change over time, it
-also notices when progress slows down or stalls. The AI coach does not learn: it receives the learned numbers and
-explains them.
+Can a lifter’s recent sessions predict their estimated one-repetition maximum (1RM) four weeks ahead? The proposed model would estimate a trend and an uncertainty range for each exercise. Testing against a simple baseline would show whether updating that trend improves forecasts.
+
+The current app tracks past performance. The [architecture diagram](#architecture) shows the proposed extension, in which a separate model would produce forecasts for the coach to explain.
 
 ## What learns and what does not
 

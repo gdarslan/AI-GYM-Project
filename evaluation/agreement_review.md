@@ -1,6 +1,8 @@
-# Review of the ten double-scored replies
+# Scoring agreement across ten coaching replies
 
-12 December 2026 · ChatGPT review using the [scoring rubric](README.md) and [original comparison](agreement_check.csv).
+**12 December 2026 · AI-assisted review with ChatGPT**
+
+The student and Claude each assessed ten replies from prompts v1 and v3 against four [rubric criteria](README.md). This review examines where the ratings diverged and preserves the [original scores](agreement_check.csv) for comparison.
 
 Of 40 ratings, 17 matched, 15 differed by one point and 8 differed by two. Each row below settles one difference for this analysis. The review is AI-assisted and has no independent human sign-off. The original student and Claude columns remain unchanged.
 

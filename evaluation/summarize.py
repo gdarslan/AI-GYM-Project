@@ -75,10 +75,14 @@ def summarize() -> pd.DataFrame:
             row[f"{c} (0-2)"] = round(scored[c].mean(), 2) if scored[c].notna().any() else None
         rows.append(row)
     table = pd.DataFrame(rows)
-    text = "# Coach evaluation summary\n\n" + table.to_markdown(index=False) + "\n"
-    text += ("\nScores in the v1, v3 and v4 runs are AI-assisted (see the `scored_by` column and evaluation/README.md); "
-             "the student checks a sample of them in agreement_check.csv. The v4 run has 28 answers: the 26 questions "
-             "of the earlier runs plus two experience-level questions (LV1, LV2).\n")
+    text = """# Coaching accuracy by prompt version
+
+The first table compares automated checks with average rubric scores on a 0–2 scale. An expected keyword can appear in an inaccurate answer, so read the match rate alongside the correctness score. See the [evaluation method](README.md) for the scoring criteria.
+
+""" + table.to_markdown(index=False) + "\n"
+    text += """
+Claude assisted with scoring v1, v3 and v4. The [student comparison](agreement_check.csv) covers a sample from v1 and v3. Prompt v4 adds two experience-level questions (LV1 and LV2) to the original 26, which limits direct comparisons.
+"""
     check = agreement()
     if check is not None:
         text += "\n## Student vs AI-assisted scores (sample)\n\n" + check.to_markdown(index=False) + "\n"

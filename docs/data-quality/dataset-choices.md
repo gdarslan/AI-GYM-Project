@@ -1,8 +1,10 @@
-# Dataset choices: why each dataset, what is used, and how it is cleaned (LO2)
+# Dataset selection and preparation · LO2
 
-This document explains, per dataset, where it comes from, why I chose it, which parts I use and which I leave out,
-and what is cleaned. Licences and download steps are in [`data/README.md`](../../data/README.md); the quality
-measures are in [data-quality.md](data-quality.md).
+I needed exercise descriptions for the workout log and recorded sessions for the calorie experiment. The two tasks called for different checks. This document explains which fields I retained, how I cleaned them and why some sources were unsuitable.
+
+[Licences and downloads](../../data/README.md) · [Quality measures](data-quality.md)
+
+![Training volume by muscle group across the last two and four weeks](../process/figures/lo2-volume-per-muscle.png)
 
 ## How I found the datasets
 

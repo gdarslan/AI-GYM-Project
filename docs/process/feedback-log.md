@@ -1,7 +1,6 @@
-# Feedback log
+# Teacher feedback and project revisions
 
-Every piece of feedback on this project, what I did with it, and where the evidence is. Newest at the bottom.
-Quotes are from FeedPulse and the portfolio feedback in Canvas.
+I recorded feedback from FeedPulse and Canvas alongside the changes I made and the evidence for each revision. Entries follow the order in which I received them. The [decision log](decisions.md) gives the technical rationale.
 
 > **Draft.** Claude made this table at my request from my FeedPulse checkpoints, the decision log and the
 > commit history, and filled in the personal parts from my answers; I checked it. Feedback on the group project (Achtse
@@ -22,7 +21,7 @@ Quotes are from FeedPulse and the portfolio feedback in Canvas.
 | 2026-12-08 | Hans (demo) | Add an injury selection | Injured areas field: left out of suggestions, targets and coach advice; never sent to the AI; no diagnosis | [Decision log](decisions.md) (2026-12-09); `INJURY_AREAS` in `src/progress.py`; `tests/test_api.py` | Done |
 | 2026-12-08 | Hans (demo) | Discuss the legal and privacy aspects with Mara | The same open point as 2026-11-13: questions prepared | [GDPR assessment](../security-privacy/gdpr.md) section 10 | **Open** |
 | 2026-12-08 | Hans (demo) | Next steps: LO1 societal impact, privacy, sustainability; LO2 data quality with ISO/IEC 5259-2; LO3 finish the coach validation and look into learning from workout data | LO1: impact statement written (11 sections), GDPR and security assessments. LO2: data quality assessment per ISO characteristic. LO3: coach evaluation up to prompt v4, agreement check started, learning model planned | [Impact statement](reports/Impact_Statement_AI_Gym_Coach.docx); [data quality](../data-quality/data-quality.md); [coach evaluation](../../evaluation/README.md) | In progress |
-| 2026-12-09 | Hans | Nice front end, but the AI model in the back matters most technically: test it and be able to explain it | No new screens. Priority on the learning model and its test on real data (OpenPowerlifting), and on explaining it | [Learning model plan](../ai-models/learning-model/README.md); [the learning model, explained](../../personal/learning-model-explained.md) | In progress |
+| 2026-12-09 | Hans | Nice front end, but the AI model in the back matters most technically: test it and be able to explain it | No new screens. Priority on the learning model and its test on real data (OpenPowerlifting), and on explaining it | [Learning model plan](../ai-models/learning-model/README.md); [proposed architecture](../ai-models/learning-model/architecture.svg) | In progress |
 
 ## Feedback on the portfolio
 

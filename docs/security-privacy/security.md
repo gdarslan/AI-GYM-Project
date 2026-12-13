@@ -1,13 +1,10 @@
-# Security
+# Security controls and residual risks
 
-**Status:** 2026-12-09, checked against the code on that date. What is protected, against whom, how, how it is
-tested, and what is still weak. Personal data, legal basis and users' rights are in the
-[GDPR assessment](gdpr.md); this document is about protecting that data.
+**Code review · 9 December 2026**
 
-**In short:** the app runs only on the laptop, every request goes through one API that checks the login, the input
-and the access rules, and the AI has no way to change or reveal data. The main weaknesses are those of a local
-prototype: no HTTPS, an unencrypted database file and no dependency scan. Each one must be fixed before a real
-launch.
+The FastAPI layer checks identity, input and access permissions before retrieving workout records. This review maps threats to those controls and their tests. It also documents three deployment risks in the local prototype, including unencrypted storage, HTTP traffic and the absence of dependency scanning.
+
+The [privacy assessment](gdpr.md) covers consent, data handling and user rights.
 
 ## 1. What is protected, and against whom
 

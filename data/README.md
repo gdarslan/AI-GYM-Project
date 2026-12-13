@@ -1,4 +1,8 @@
-# Data
+# Datasets and reproducible builds
+
+The application uses an exercise catalogue to map each logged movement to its muscle groups. The calorie experiment uses separate session records. To rebuild both, follow [the download and build instructions](#reproducing-the-data). OpenPowerlifting is reserved for the proposed forecasting study.
+
+![Training volume by muscle group across the last two and four weeks](../docs/process/figures/lo2-volume-per-muscle.png)
 
 | Path | What it is | Committed? |
 |---|---|---|
@@ -19,7 +23,6 @@ is confirmed to allow redistribution. No raw files are committed yet, including 
 | `Gym-Members-Exercise-Dataset/` | `gym_members_exercise_tracking.csv` | [Kaggle: valakhorasani/gym-members-exercise-dataset](https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset) | Apache 2.0 | Yes, with attribution and a copy of the licence |
 | `Gym-Exercise-Dataset/` (megaGym) | `megaGymDataset.csv` | [Kaggle: niharika41298/gym-exercise-data](https://www.kaggle.com/datasets/niharika41298/gym-exercise-data) | CC0: Public Domain (the author says it was scraped from various internet sources) | Yes |
 | `free-exercise-db/` | `free_exercise_db.csv` | [GitHub: yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db), pinned to commit `f00c92c` | The Unlicense (public domain) | Yes |
-
 | `openpowerlifting/` | `openpowerlifting-2026-12-05/openpowerlifting-2026-12-05-80016dd6.csv` (836 MB), plus `README.txt` (column definitions) and `LICENSE.txt` | [OpenPowerlifting](https://www.openpowerlifting.org/data), bulk CSV `openpowerlifting-latest.zip`, snapshot of 2026-12-05, downloaded 2026-12-09 | Public domain: "all CSV data is waived of all copyright and related or neighboring rights" (`LICENSE.txt`, checked 2026-12-09) | Yes (too large to commit) |
 
 Licences were read from the Kaggle dataset metadata (`licenseName`), from the GitHub repository licence, and from
@@ -47,7 +50,7 @@ Run from the project root:
 1. Download the three Kaggle datasets and unzip each into the folder named in the table above.
 2. Download free-exercise-db: `python -m src.download_free_exercise_db`.
    It saves a one-off snapshot and refuses to overwrite it unless `--force` is given.
-3. For the learning model: download
+3. Optional for the proposed learning model. Download
    `https://openpowerlifting.gitlab.io/opl-csv/files/openpowerlifting-latest.zip` and unzip it into
    `data/raw/openpowerlifting/`. The file name contains the snapshot date. The cleaning code will expect the
    2026-12-05 snapshot named above, so that results can be repeated.

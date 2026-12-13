@@ -1,8 +1,10 @@
-# Model card: AI coach
+# AI coach model card
 
-**In short:** the AI coach is a pre-trained language model that explains progress numbers the app has already
-calculated. It does not learn from users and does not calculate anything itself. It answers most questions
-correctly. It still mixes up targets now and then, and it misreads whether there is enough data.
+A user can ask which lift has stalled or what to aim for next. The application calculates the answer from logged sessions and passes a summary to Llama 3.2. The model uses that context to explain the result with fixed weights.
+
+The [evaluation](../../evaluation/README.md) identified two recurring errors. The model can attach a target to the wrong exercise or draw conclusions from too little history.
+
+![A coaching conversation based on a sample workout history](../process/figures/lo1-lo3-coach-answers.png)
 
 ## Model
 
@@ -37,7 +39,7 @@ time and the exact context, so any answer can be checked afterwards.
 
 ## Evaluation
 
-28 questions for 5 made-up users with known correct answers (`evaluation/`), scored 0–2 per criterion. Scoring was
+28 questions for five simulated users with known correct answers (`evaluation/`), scored 0–2 per criterion. Scoring was
 AI-assisted (Claude as judge) and checked by the student on a sample of 10: the same score in 30–60% of cases per
 criterion, at most 1 point apart in 70–90% (see `evaluation/summary.md`).
 
