@@ -62,7 +62,7 @@ GYM Project Code/
 │       ├── reflection-phase3.md   Phase 3 record: LO1 to LO6, AI-use log, reflection
 │       └── reports/               Project reports (Word)
 │
-├── personal/                  My own notes for talking to the teacher
+├── personal/                  My own notes
 ├── archive/                   Files no longer used, kept for reference
 └── logs/                      Output of the running app (not committed)
 ```
